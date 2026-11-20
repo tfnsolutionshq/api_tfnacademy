@@ -32,6 +32,14 @@ return [
     'honeypot_field' => (string) env('TFN_HONEYPOT_FIELD', 'website'),
     'consent_version' => (string) env('TFN_CONSENT_VERSION', 'v1'),
 
+    'mailboxes' => [
+        'admissions' => (string) env('TFN_MAILBOX_ADMISSIONS', 'admissions@tfnacademy.ng'),
+        'contact' => (string) env('TFN_MAILBOX_CONTACT', 'info@tfnacademy.ng'),
+        'corporate' => (string) env('TFN_MAILBOX_CORPORATE', 'corporate@tfnacademy.ng'),
+        'consultations' => (string) env('TFN_MAILBOX_CONSULTATIONS', 'talent@tfnacademy.ng'),
+        'careers' => (string) env('TFN_MAILBOX_CAREERS', 'careers@tfnacademy.ng'),
+    ],
+
     'pagination' => [
         'default' => 15,
         'max' => 100,

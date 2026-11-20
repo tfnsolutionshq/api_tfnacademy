@@ -32,10 +32,19 @@ class LookupOptionSeeder extends Seeder
             throw new RuntimeException("Unable to read spec file: {$kidsPath}");
         }
 
+        $hubPath = base_path('docs/specs/hub.json');
+        $hubRaw = file_get_contents($hubPath);
+
+        if ($hubRaw === false) {
+            throw new RuntimeException("Unable to read spec file: {$hubPath}");
+        }
+
         /** @var array<string, mixed> $lookups */
         $lookups = json_decode($lookupsRaw, true, 512, JSON_THROW_ON_ERROR);
         /** @var array{kids: array{age_groups: list<string>}} $kidsSpec */
         $kidsSpec = json_decode($kidsRaw, true, 512, JSON_THROW_ON_ERROR);
+        /** @var array{budget_ranges: list<string>} $hubSpec */
+        $hubSpec = json_decode($hubRaw, true, 512, JSON_THROW_ON_ERROR);
 
         $simpleGroups = [
             LookupGroup::States->value => (array) $lookups['states'],
@@ -47,6 +56,7 @@ class LookupOptionSeeder extends Seeder
             LookupGroup::ContactTopics->value => (array) $lookups['contact_topics'],
             LookupGroup::EngagementTypes->value => (array) $lookups['engagement_types'],
             LookupGroup::KidsAgeGroups->value => $kidsSpec['kids']['age_groups'],
+            LookupGroup::BudgetRanges->value => $hubSpec['budget_ranges'],
         ];
 
         foreach ($simpleGroups as $group => $items) {

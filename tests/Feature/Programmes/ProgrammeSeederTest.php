@@ -54,7 +54,8 @@ test('stage 1 seeders populate exact counts from spec json files with uuids', fu
         ->and(LookupOption::query()->where('group', LookupGroup::TrainingEnvironments->value)->count())->toBe(2)
         ->and(LookupOption::query()->where('group', LookupGroup::ContactTopics->value)->count())->toBe(9)
         ->and(LookupOption::query()->where('group', LookupGroup::EngagementTypes->value)->count())->toBe(4)
-        ->and(LookupOption::query()->where('group', LookupGroup::KidsAgeGroups->value)->count())->toBe(2);
+        ->and(LookupOption::query()->where('group', LookupGroup::KidsAgeGroups->value)->count())->toBe(2)
+        ->and(LookupOption::query()->where('group', LookupGroup::BudgetRanges->value)->count())->toBe(6);
 
     $frontend = Programme::query()->where('slug', 'frontend')->firstOrFail();
     $frontendCohort = $frontend->openCohort()->firstOrFail();

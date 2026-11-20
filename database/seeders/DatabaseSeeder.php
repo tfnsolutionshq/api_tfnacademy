@@ -26,6 +26,7 @@ class DatabaseSeeder extends Seeder
             FaqSeeder::class,
             ProgrammeSeeder::class,
             ScholarshipSeeder::class,
+            KidsAndCorporateSeeder::class,
         ]);
 
         if (! app()->isProduction()) {

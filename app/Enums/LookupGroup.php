@@ -16,4 +16,5 @@ enum LookupGroup: string
     case ContactTopics = 'contact_topics';
     case EngagementTypes = 'engagement_types';
     case KidsAgeGroups = 'kids_age_groups';
+    case BudgetRanges = 'budget_ranges';
 }

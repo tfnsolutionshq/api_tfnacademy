@@ -66,6 +66,7 @@ test('lookups endpoint returns all form option lists with remote training disabl
                 'contact_topics',
                 'engagement_types',
                 'kids_age_groups',
+                'budget_ranges',
             ],
         ])
         ->assertJsonCount(16, 'data.states')
@@ -76,7 +77,8 @@ test('lookups endpoint returns all form option lists with remote training disabl
         ->assertJsonCount(3, 'data.starting_points')
         ->assertJsonCount(9, 'data.contact_topics')
         ->assertJsonCount(4, 'data.engagement_types')
-        ->assertJsonCount(2, 'data.kids_age_groups');
+        ->assertJsonCount(2, 'data.kids_age_groups')
+        ->assertJsonCount(6, 'data.budget_ranges');
 
     $environments = collect($response->json('data.training_environments'))->keyBy('code');
 

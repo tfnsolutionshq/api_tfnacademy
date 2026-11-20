@@ -4,8 +4,13 @@ declare(strict_types=1);
 
 use App\Http\Controllers\Api\V1\Applications\ApplicationController;
 use App\Http\Controllers\Api\V1\Auth\AuthController;
+use App\Http\Controllers\Api\V1\Careers\CareerApplicationController;
+use App\Http\Controllers\Api\V1\Consultations\ConsultationController;
+use App\Http\Controllers\Api\V1\Contact\ContactMessageController;
+use App\Http\Controllers\Api\V1\Corporate\CorporateController;
 use App\Http\Controllers\Api\V1\Faqs\FaqController;
 use App\Http\Controllers\Api\V1\HealthController;
+use App\Http\Controllers\Api\V1\Kids\KidsController;
 use App\Http\Controllers\Api\V1\Lookups\LookupsController;
 use App\Http\Controllers\Api\V1\Payments\PaymentController;
 use App\Http\Controllers\Api\V1\Payments\PaystackWebhookController;
@@ -50,7 +55,33 @@ Route::middleware('throttle:public-read')->group(function (): void {
 
     Route::get('/scholarships/{code}', [ScholarshipController::class, 'show'])
         ->name('api.v1.scholarships.show');
+
+    Route::get('/kids', [KidsController::class, 'index'])
+        ->name('api.v1.kids.index');
+
+    Route::get('/corporate', [CorporateController::class, 'index'])
+        ->name('api.v1.corporate.index');
 });
+
+Route::post('/kids/registrations', [KidsController::class, 'store'])
+    ->middleware(['throttle:public-form', 'honeypot'])
+    ->name('api.v1.kids.registrations.store');
+
+Route::post('/contact', [ContactMessageController::class, 'store'])
+    ->middleware(['throttle:public-form', 'honeypot'])
+    ->name('api.v1.contact.store');
+
+Route::post('/corporate/requests', [CorporateController::class, 'store'])
+    ->middleware(['throttle:public-form', 'honeypot'])
+    ->name('api.v1.corporate.requests.store');
+
+Route::post('/consultations', [ConsultationController::class, 'store'])
+    ->middleware(['throttle:public-form', 'honeypot'])
+    ->name('api.v1.consultations.store');
+
+Route::post('/careers/applications', [CareerApplicationController::class, 'store'])
+    ->middleware(['throttle:public-form', 'honeypot'])
+    ->name('api.v1.careers.applications.store');
 
 Route::post('/applications', [ApplicationController::class, 'store'])
     ->middleware(['throttle:public-form', 'honeypot'])
