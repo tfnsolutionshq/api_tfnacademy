@@ -39,6 +39,36 @@ return [
         'corporate' => (string) env('TFN_MAILBOX_CORPORATE', 'corporate@tfnacademy.ng'),
         'consultations' => (string) env('TFN_MAILBOX_CONSULTATIONS', 'talent@tfnacademy.ng'),
         'careers' => (string) env('TFN_MAILBOX_CAREERS', 'careers@tfnacademy.ng'),
+        'hub' => (string) env('TFN_MAILBOX_HUB', 'hub@tfnacademy.ng'),
+    ],
+
+    'hub' => [
+        'address' => (string) env(
+            'TFN_HUB_ADDRESS',
+            'Office B31, 4th Floor, Awka Trade Centre Complex, Plot 71 Emeka Anyaoku Boulevard, Aroma Junction, 420110, Awka'
+        ),
+        'plans' => [
+            'hourly' => [
+                'label' => 'Hourly',
+                'unit' => 'hour',
+                'max_units' => 10,
+            ],
+            'daily' => [
+                'label' => 'Daily',
+                'unit' => 'day',
+                'max_units' => 30,
+            ],
+            'monthly' => [
+                'label' => 'Monthly',
+                'unit' => 'month',
+                'max_units' => 12,
+            ],
+            'annual' => [
+                'label' => 'Annually',
+                'unit' => 'year',
+                'max_units' => 5,
+            ],
+        ],
     ],
 
     'pagination' => [

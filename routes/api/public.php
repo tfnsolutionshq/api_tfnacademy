@@ -13,6 +13,7 @@ use App\Http\Controllers\Api\V1\Contact\ContactMessageController;
 use App\Http\Controllers\Api\V1\Corporate\CorporateController;
 use App\Http\Controllers\Api\V1\Faqs\FaqController;
 use App\Http\Controllers\Api\V1\HealthController;
+use App\Http\Controllers\Api\V1\Hub\HubController;
 use App\Http\Controllers\Api\V1\Kids\KidsController;
 use App\Http\Controllers\Api\V1\Lookups\LookupsController;
 use App\Http\Controllers\Api\V1\Payments\PaymentController;
@@ -90,7 +91,23 @@ Route::middleware('throttle:public-read')->group(function (): void {
 
     Route::get('/testimonials', [TestimonialController::class, 'index'])
         ->name('api.v1.testimonials.index');
+
+    Route::get('/hub', [HubController::class, 'index'])
+        ->name('api.v1.hub.index');
+
+    Route::get('/hub/spaces', [HubController::class, 'spaces'])
+        ->name('api.v1.hub.spaces.index');
+
+    Route::get('/hub/spaces/{slug}', [HubController::class, 'showSpace'])
+        ->name('api.v1.hub.spaces.show');
+
+    Route::post('/hub/quote', [HubController::class, 'quote'])
+        ->name('api.v1.hub.quote');
 });
+
+Route::post('/hub/bookings', [HubController::class, 'storeBooking'])
+    ->middleware(['throttle:public-form', 'honeypot'])
+    ->name('api.v1.hub.bookings.store');
 
 Route::get('/certificates/verify/{number}', [CertificateController::class, 'verify'])
     ->middleware('throttle:certificate-verify')
