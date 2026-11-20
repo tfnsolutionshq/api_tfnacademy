@@ -15,9 +15,13 @@ use App\Models\ProgrammeLevel;
 use App\Models\Setting;
 use App\Models\User;
 use App\Observers\ProgrammeCacheObserver;
+use App\Services\Payments\FakeGateway;
+use App\Services\Payments\PaymentGateway;
+use App\Services\Payments\PaystackGateway;
 use Carbon\CarbonImmutable;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Date;
@@ -25,6 +29,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
+use InvalidArgumentException;
 use Laravel\Sanctum\Sanctum;
 
 class AppServiceProvider extends ServiceProvider
@@ -34,7 +39,15 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->bind(PaymentGateway::class, function (Application $app): PaymentGateway {
+            $driver = strtolower(trim((string) config('tfn.payment_gateway', 'paystack')));
+
+            return match ($driver) {
+                'fake' => $app->make(FakeGateway::class),
+                'paystack' => $app->make(PaystackGateway::class),
+                default => throw new InvalidArgumentException("Unsupported payment gateway [{$driver}]."),
+            };
+        });
     }
 
     /**
@@ -101,12 +114,16 @@ class AppServiceProvider extends ServiceProvider
             return Limit::perMinute(10)->by((string) $request->ip());
         });
 
+        RateLimiter::for('application-lookup', function (Request $request): Limit {
+            return Limit::perMinute(10)->by((string) $request->ip());
+        });
+
         RateLimiter::for('promo-check', function (Request $request): Limit {
             return Limit::perMinute(10)->by((string) $request->ip());
         });
 
         RateLimiter::for('payment-init', function (Request $request): Limit {
-            $key = strtolower(trim((string) ($request->input('email') ?? $request->route('application') ?? $request->ip())));
+            $key = strtolower(trim((string) ($request->input('email') ?? $request->route('reference') ?? $request->route('application') ?? $request->ip())));
 
             return Limit::perMinute(5)->by($key);
         });

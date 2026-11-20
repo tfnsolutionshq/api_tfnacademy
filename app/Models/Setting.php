@@ -98,4 +98,48 @@ class Setting extends Model
 
         return (string) config('tfn.currency', 'NGN');
     }
+
+    public static function paymentWindowMinutes(): int
+    {
+        $value = static::getValue('payment_window_minutes');
+
+        if ($value !== null && (int) $value > 0) {
+            return (int) $value;
+        }
+
+        return max(1, (int) config('tfn.payment_window_minutes', 30));
+    }
+
+    /**
+     * @return array{bank_name: string, account_name: string, account_number: string}
+     */
+    public static function bankDetails(): array
+    {
+        $bankName = static::getValue('bank_name');
+        $accountName = static::getValue('bank_account_name');
+        $accountNumber = static::getValue('bank_account_number');
+
+        return [
+            'bank_name' => is_string($bankName) && $bankName !== ''
+                ? $bankName
+                : (string) (config('tfn.bank.name') ?? ''),
+            'account_name' => is_string($accountName) && $accountName !== ''
+                ? $accountName
+                : (string) (config('tfn.bank.account_name') ?? ''),
+            'account_number' => is_string($accountNumber) && $accountNumber !== ''
+                ? $accountNumber
+                : (string) (config('tfn.bank.account_number') ?? ''),
+        ];
+    }
+
+    public static function hubAddress(): string
+    {
+        $value = static::getValue('hub_address');
+
+        if (is_string($value) && trim($value) !== '') {
+            return trim($value);
+        }
+
+        return 'Awka, Nigeria';
+    }
 }

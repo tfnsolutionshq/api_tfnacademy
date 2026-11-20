@@ -2,12 +2,17 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Api\V1\Applications\ApplicationController;
 use App\Http\Controllers\Api\V1\Auth\AuthController;
 use App\Http\Controllers\Api\V1\Faqs\FaqController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\Lookups\LookupsController;
+use App\Http\Controllers\Api\V1\Payments\PaymentController;
+use App\Http\Controllers\Api\V1\Payments\PaystackWebhookController;
+use App\Http\Controllers\Api\V1\Payments\PromoCodeController;
 use App\Http\Controllers\Api\V1\Programmes\ProgrammeCategoryController;
 use App\Http\Controllers\Api\V1\Programmes\ProgrammeController;
+use App\Http\Controllers\Api\V1\Scholarships\ScholarshipController;
 use App\Http\Controllers\Api\V1\Settings\PublicSettingsController;
 use Illuminate\Support\Facades\Route;
 
@@ -39,7 +44,52 @@ Route::middleware('throttle:public-read')->group(function (): void {
 
     Route::get('/lookups', LookupsController::class)
         ->name('api.v1.lookups');
+
+    Route::get('/scholarships', [ScholarshipController::class, 'index'])
+        ->name('api.v1.scholarships.index');
+
+    Route::get('/scholarships/{code}', [ScholarshipController::class, 'show'])
+        ->name('api.v1.scholarships.show');
 });
+
+Route::post('/applications', [ApplicationController::class, 'store'])
+    ->middleware(['throttle:public-form', 'honeypot'])
+    ->name('api.v1.applications.store');
+
+Route::get('/applications/{reference}', [ApplicationController::class, 'show'])
+    ->middleware('throttle:application-lookup')
+    ->name('api.v1.applications.show');
+
+Route::post('/promo-codes/validate', [PromoCodeController::class, 'validateCode'])
+    ->middleware('throttle:promo-check')
+    ->name('api.v1.promo-codes.validate');
+
+Route::post('/applications/{reference}/payments', [PaymentController::class, 'store'])
+    ->middleware('throttle:payment-init')
+    ->name('api.v1.applications.payments.store');
+
+Route::get('/payments/{reference}', [PaymentController::class, 'show'])
+    ->middleware('throttle:application-lookup')
+    ->name('api.v1.payments.show');
+
+Route::post('/payments/{reference}/transfer-made', [PaymentController::class, 'transferMade'])
+    ->middleware('throttle:payment-init')
+    ->name('api.v1.payments.transfer-made');
+
+Route::post('/payments/{reference}/renew', [PaymentController::class, 'renew'])
+    ->middleware('throttle:payment-init')
+    ->name('api.v1.payments.renew');
+
+Route::get('/payments/{reference}/receipt', [PaymentController::class, 'receipt'])
+    ->middleware('throttle:application-lookup')
+    ->name('api.v1.payments.receipt');
+
+Route::get('/payments/{reference}/receipt/download', [PaymentController::class, 'downloadReceipt'])
+    ->middleware(['signed', 'throttle:public-read'])
+    ->name('api.v1.payments.receipt.download');
+
+Route::post('/webhooks/paystack', PaystackWebhookController::class)
+    ->name('api.v1.webhooks.paystack');
 
 Route::prefix('auth')->group(function (): void {
     Route::post('/login', [AuthController::class, 'login'])

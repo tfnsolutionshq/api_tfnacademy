@@ -25,7 +25,12 @@ class DatabaseSeeder extends Seeder
             LookupOptionSeeder::class,
             FaqSeeder::class,
             ProgrammeSeeder::class,
+            ScholarshipSeeder::class,
         ]);
+
+        if (! app()->isProduction()) {
+            $this->call(PromoCodeSeeder::class);
+        }
 
         $email = config('tfn.initial_super_admin.email');
         $password = config('tfn.initial_super_admin.password');
