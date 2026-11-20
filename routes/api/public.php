@@ -3,12 +3,43 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\Api\V1\Auth\AuthController;
+use App\Http\Controllers\Api\V1\Faqs\FaqController;
 use App\Http\Controllers\Api\V1\HealthController;
+use App\Http\Controllers\Api\V1\Lookups\LookupsController;
+use App\Http\Controllers\Api\V1\Programmes\ProgrammeCategoryController;
+use App\Http\Controllers\Api\V1\Programmes\ProgrammeController;
+use App\Http\Controllers\Api\V1\Settings\PublicSettingsController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/health', HealthController::class)
     ->middleware('throttle:public-read')
     ->name('api.v1.health');
+
+Route::middleware('throttle:public-read')->group(function (): void {
+    Route::get('/programme-categories', [ProgrammeCategoryController::class, 'index'])
+        ->name('api.v1.programme-categories.index');
+
+    Route::get('/programmes', [ProgrammeController::class, 'index'])
+        ->name('api.v1.programmes.index');
+
+    Route::get('/programmes/featured', [ProgrammeController::class, 'featured'])
+        ->name('api.v1.programmes.featured');
+
+    Route::get('/programmes/{slug}', [ProgrammeController::class, 'show'])
+        ->name('api.v1.programmes.show');
+
+    Route::get('/programmes/{slug}/syllabus', [ProgrammeController::class, 'syllabus'])
+        ->name('api.v1.programmes.syllabus');
+
+    Route::get('/faqs', [FaqController::class, 'index'])
+        ->name('api.v1.faqs.index');
+
+    Route::get('/settings/public', PublicSettingsController::class)
+        ->name('api.v1.settings.public');
+
+    Route::get('/lookups', LookupsController::class)
+        ->name('api.v1.lookups');
+});
 
 Route::prefix('auth')->group(function (): void {
     Route::post('/login', [AuthController::class, 'login'])

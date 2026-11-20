@@ -21,6 +21,10 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             RolesAndPermissionsSeeder::class,
+            SettingSeeder::class,
+            LookupOptionSeeder::class,
+            FaqSeeder::class,
+            ProgrammeSeeder::class,
         ]);
 
         $email = config('tfn.initial_super_admin.email');

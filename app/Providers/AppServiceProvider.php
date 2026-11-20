@@ -4,8 +4,17 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Models\Certification;
+use App\Models\Cohort;
+use App\Models\LevelModule;
+use App\Models\LevelProject;
 use App\Models\PersonalAccessToken;
+use App\Models\Programme;
+use App\Models\ProgrammeCategory;
+use App\Models\ProgrammeLevel;
+use App\Models\Setting;
 use App\Models\User;
+use App\Observers\ProgrammeCacheObserver;
 use Carbon\CarbonImmutable;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -50,6 +59,25 @@ class AppServiceProvider extends ServiceProvider
         });
 
         $this->configureRateLimiting();
+        $this->registerObservers();
+    }
+
+    private function registerObservers(): void
+    {
+        $models = [
+            ProgrammeCategory::class,
+            Programme::class,
+            ProgrammeLevel::class,
+            LevelModule::class,
+            LevelProject::class,
+            Certification::class,
+            Cohort::class,
+            Setting::class,
+        ];
+
+        foreach ($models as $model) {
+            $model::observe(ProgrammeCacheObserver::class);
+        }
     }
 
     private function configureRateLimiting(): void
