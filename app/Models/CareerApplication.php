@@ -21,6 +21,7 @@ use Illuminate\Notifications\Notifiable;
  * @property string $reference
  * @property CareerApplicationStatus $status
  * @property string $role_code
+ * @property string|null $career_role_id
  * @property string $name
  * @property string $email
  * @property string $phone
@@ -45,6 +46,7 @@ class CareerApplication extends Model
         'reference',
         'status',
         'role_code',
+        'career_role_id',
         'name',
         'email',
         'phone',
@@ -82,5 +84,13 @@ class CareerApplication extends Model
     public function assignee(): BelongsTo
     {
         return $this->belongsTo(User::class, 'assigned_to');
+    }
+
+    /**
+     * @return BelongsTo<CareerRole, $this>
+     */
+    public function careerRole(): BelongsTo
+    {
+        return $this->belongsTo(CareerRole::class, 'career_role_id');
     }
 }

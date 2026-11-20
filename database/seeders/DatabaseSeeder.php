@@ -27,6 +27,11 @@ class DatabaseSeeder extends Seeder
             ProgrammeSeeder::class,
             ScholarshipSeeder::class,
             KidsAndCorporateSeeder::class,
+            TalentProfileSeeder::class,
+            CertificateSeeder::class,
+            BlogSeeder::class,
+            CareerRoleSeeder::class,
+            TestimonialSeeder::class,
         ]);
 
         if (! app()->isProduction()) {

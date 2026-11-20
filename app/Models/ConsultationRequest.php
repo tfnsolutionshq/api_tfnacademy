@@ -29,6 +29,7 @@ use Illuminate\Notifications\Notifiable;
  * @property string $budget_range
  * @property string $message
  * @property string|null $talent_id
+ * @property string|null $talent_profile_id
  * @property string|null $talent_code
  * @property CarbonInterface|null $consent_at
  * @property string|null $consent_version
@@ -56,6 +57,7 @@ class ConsultationRequest extends Model
         'budget_range',
         'message',
         'talent_id',
+        'talent_profile_id',
         'talent_code',
         'consent_at',
         'consent_version',
@@ -81,5 +83,13 @@ class ConsultationRequest extends Model
     public function assignee(): BelongsTo
     {
         return $this->belongsTo(User::class, 'assigned_to');
+    }
+
+    /**
+     * @return BelongsTo<TalentProfile, $this>
+     */
+    public function talentProfile(): BelongsTo
+    {
+        return $this->belongsTo(TalentProfile::class, 'talent_profile_id');
     }
 }

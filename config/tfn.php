@@ -28,6 +28,7 @@ return [
     ],
 
     'whatsapp_number' => (string) env('TFN_WHATSAPP_NUMBER', '2347120033922'),
+    'public_media_disk' => (string) env('TFN_PUBLIC_MEDIA_DISK', 'public'),
     'captcha_secret' => env('CAPTCHA_SECRET'),
     'honeypot_field' => (string) env('TFN_HONEYPOT_FIELD', 'website'),
     'consent_version' => (string) env('TFN_CONSENT_VERSION', 'v1'),

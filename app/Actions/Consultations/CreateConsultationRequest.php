@@ -7,6 +7,7 @@ namespace App\Actions\Consultations;
 use App\Enums\ConsultationStatus;
 use App\Models\ConsultationRequest;
 use App\Models\Programme;
+use App\Models\TalentProfile;
 use App\Notifications\ConsultationConfirmationNotification;
 use App\Notifications\InternalConsultationAlertNotification;
 use App\Support\ReferenceGenerator;
@@ -42,12 +43,18 @@ final class CreateConsultationRequest
 
         $now = CarbonImmutable::now('UTC');
         $hasConsent = filter_var($data['consent'] ?? false, FILTER_VALIDATE_BOOLEAN);
+        $rawTalentProfileId = isset($data['talent_profile_id']) && is_string($data['talent_profile_id'])
+            ? trim($data['talent_profile_id'])
+            : '';
         $rawTalentId = isset($data['talent_id']) && is_string($data['talent_id']) ? trim($data['talent_id']) : '';
         $rawTalentCode = isset($data['talent_code']) && is_string($data['talent_code']) ? trim($data['talent_code']) : '';
+
+        $talentProfile = $this->resolveTalentProfile($rawTalentProfileId, $rawTalentId, $rawTalentCode);
 
         $consultation = DB::transaction(function () use (
             $data,
             $canonicalNeed,
+            $talentProfile,
             $rawTalentId,
             $rawTalentCode,
             $hasConsent,
@@ -72,8 +79,9 @@ final class CreateConsultationRequest
                 'engagement_type' => trim((string) $data['engagement_type']),
                 'budget_range' => trim((string) $data['budget_range']),
                 'message' => trim((string) $data['message']),
-                'talent_id' => $rawTalentId !== '' ? $rawTalentId : null,
-                'talent_code' => $rawTalentCode !== '' ? $rawTalentCode : null,
+                'talent_id' => $rawTalentId !== '' ? $rawTalentId : $talentProfile?->id,
+                'talent_profile_id' => $talentProfile?->id,
+                'talent_code' => $rawTalentCode !== '' ? $rawTalentCode : $talentProfile?->code,
                 'consent_at' => $hasConsent ? $now : null,
                 'consent_version' => $hasConsent ? (string) config('tfn.consent_version', 'v1') : null,
                 'consent_ip' => $hasConsent ? $ipAddress : null,
@@ -89,5 +97,30 @@ final class CreateConsultationRequest
         }
 
         return $consultation;
+    }
+
+    private function resolveTalentProfile(
+        string $talentProfileId,
+        string $talentId,
+        string $talentCode,
+    ): ?TalentProfile {
+        if ($talentProfileId !== '') {
+            return TalentProfile::query()->find($talentProfileId);
+        }
+
+        if ($talentId !== '') {
+            $byId = TalentProfile::query()->find($talentId);
+            if ($byId !== null) {
+                return $byId;
+            }
+        }
+
+        if ($talentCode !== '') {
+            return TalentProfile::query()
+                ->whereRaw('LOWER(code) = ?', [strtolower($talentCode)])
+                ->first();
+        }
+
+        return null;
     }
 }

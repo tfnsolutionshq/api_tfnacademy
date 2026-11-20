@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 use App\Http\Controllers\Api\V1\Applications\ApplicationController;
 use App\Http\Controllers\Api\V1\Auth\AuthController;
+use App\Http\Controllers\Api\V1\Blog\BlogController;
 use App\Http\Controllers\Api\V1\Careers\CareerApplicationController;
+use App\Http\Controllers\Api\V1\Careers\CareerRoleController;
+use App\Http\Controllers\Api\V1\Certificates\CertificateController;
 use App\Http\Controllers\Api\V1\Consultations\ConsultationController;
 use App\Http\Controllers\Api\V1\Contact\ContactMessageController;
 use App\Http\Controllers\Api\V1\Corporate\CorporateController;
@@ -19,6 +22,8 @@ use App\Http\Controllers\Api\V1\Programmes\ProgrammeCategoryController;
 use App\Http\Controllers\Api\V1\Programmes\ProgrammeController;
 use App\Http\Controllers\Api\V1\Scholarships\ScholarshipController;
 use App\Http\Controllers\Api\V1\Settings\PublicSettingsController;
+use App\Http\Controllers\Api\V1\Talent\TalentController;
+use App\Http\Controllers\Api\V1\Testimonials\TestimonialController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/health', HealthController::class)
@@ -61,7 +66,35 @@ Route::middleware('throttle:public-read')->group(function (): void {
 
     Route::get('/corporate', [CorporateController::class, 'index'])
         ->name('api.v1.corporate.index');
+
+    Route::get('/talent', [TalentController::class, 'index'])
+        ->name('api.v1.talent.index');
+
+    Route::get('/talent/{code}', [TalentController::class, 'show'])
+        ->name('api.v1.talent.show');
+
+    Route::get('/blog', [BlogController::class, 'index'])
+        ->name('api.v1.blog.index');
+
+    Route::get('/blog/categories', [BlogController::class, 'categories'])
+        ->name('api.v1.blog.categories');
+
+    Route::get('/blog/{slug}', [BlogController::class, 'show'])
+        ->name('api.v1.blog.show');
+
+    Route::get('/careers/roles', [CareerRoleController::class, 'index'])
+        ->name('api.v1.careers.roles.index');
+
+    Route::get('/careers/roles/{code}', [CareerRoleController::class, 'show'])
+        ->name('api.v1.careers.roles.show');
+
+    Route::get('/testimonials', [TestimonialController::class, 'index'])
+        ->name('api.v1.testimonials.index');
 });
+
+Route::get('/certificates/verify/{number}', [CertificateController::class, 'verify'])
+    ->middleware('throttle:certificate-verify')
+    ->name('api.v1.certificates.verify');
 
 Route::post('/kids/registrations', [KidsController::class, 'store'])
     ->middleware(['throttle:public-form', 'honeypot'])

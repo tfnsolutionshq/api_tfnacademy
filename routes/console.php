@@ -13,3 +13,7 @@ Artisan::command('inspire', function (): void {
 Schedule::command('payments:expire-windows')
     ->everyMinute()
     ->withoutOverlapping();
+
+Schedule::command('blog:publish-scheduled')
+    ->everyMinute()
+    ->withoutOverlapping();

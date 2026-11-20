@@ -24,11 +24,11 @@ class StoreConsultationRequest extends FormRequest
     {
         $updates = [];
 
-        foreach (['talent_id', 'talent_code', 'need', 'engagement_type', 'budget_range', 'message'] as $field) {
+        foreach (['talent_id', 'talent_profile_id', 'talent_code', 'need', 'engagement_type', 'budget_range', 'message'] as $field) {
             $value = $this->input($field);
             if (is_string($value)) {
                 $trimmed = trim($value);
-                if (in_array($field, ['talent_id', 'talent_code'], true) && $trimmed === '') {
+                if (in_array($field, ['talent_id', 'talent_profile_id', 'talent_code'], true) && $trimmed === '') {
                     $updates[$field] = null;
                 } else {
                     $updates[$field] = $trimmed;
@@ -56,6 +56,7 @@ class StoreConsultationRequest extends FormRequest
             'budget_range' => ['required', 'string', Rule::in($this->enabledLabels(LookupGroup::BudgetRanges))],
             'message' => ['required', 'string', 'min:10', 'max:5000'],
             'talent_id' => ['nullable', 'uuid'],
+            'talent_profile_id' => ['nullable', 'uuid', 'exists:talent_profiles,id'],
             'talent_code' => ['nullable', 'string', 'max:30'],
             'consent' => ['nullable', 'boolean'],
         ];

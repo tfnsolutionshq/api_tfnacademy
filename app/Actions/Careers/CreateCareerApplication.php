@@ -6,6 +6,7 @@ namespace App\Actions\Careers;
 
 use App\Enums\CareerApplicationStatus;
 use App\Models\CareerApplication;
+use App\Models\CareerRole;
 use App\Notifications\CareerApplicationConfirmationNotification;
 use App\Notifications\InternalCareerApplicationAlertNotification;
 use App\Services\Storage\CareerCvStorage;
@@ -37,12 +38,18 @@ final class CreateCareerApplication
         $now = CarbonImmutable::now('UTC');
         $hasConsent = filter_var($data['consent'] ?? false, FILTER_VALIDATE_BOOLEAN);
         $rawLink = isset($data['link']) && is_string($data['link']) ? trim($data['link']) : '';
+        $roleCode = strtolower(trim((string) $data['role_code']));
+        $careerRole = $roleCode !== 'general'
+            ? CareerRole::query()->whereRaw('LOWER(code) = ?', [$roleCode])->first()
+            : null;
 
         $storedCvPath = $cv !== null ? $this->cvStorage->store($cv) : null;
 
         try {
             $application = DB::transaction(function () use (
                 $data,
+                $roleCode,
+                $careerRole,
                 $rawLink,
                 $storedCvPath,
                 $hasConsent,
@@ -59,7 +66,8 @@ final class CreateCareerApplication
                 return CareerApplication::query()->create([
                     'reference' => $reference,
                     'status' => CareerApplicationStatus::New,
-                    'role_code' => strtolower(trim((string) $data['role_code'])),
+                    'role_code' => $roleCode,
+                    'career_role_id' => $careerRole?->id,
                     'name' => trim((string) $data['name']),
                     'email' => strtolower(trim((string) $data['email'])),
                     'phone' => trim((string) $data['phone']),
