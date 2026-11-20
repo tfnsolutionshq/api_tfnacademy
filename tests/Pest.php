@@ -1,50 +1,67 @@
 <?php
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Tests\TestCase;
+declare(strict_types=1);
 
-/*
-|--------------------------------------------------------------------------
-| Test Case
-|--------------------------------------------------------------------------
-|
-| The closure you provide to your test functions is always bound to a specific PHPUnit test
-| case class. By default, that class is "PHPUnit\Framework\TestCase". Of course, you may
-| need to change it using the "pest()" function to bind a different classes or traits.
-|
-*/
+use App\Models\Permission;
+use App\Models\Role;
+use App\Models\User;
+use Database\Seeders\RolesAndPermissionsSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Laravel\Sanctum\Sanctum;
+use Spatie\Permission\PermissionRegistrar;
+use Tests\TestCase;
 
 pest()->extend(TestCase::class)
     ->use(RefreshDatabase::class)
     ->in('Feature');
 
-/*
-|--------------------------------------------------------------------------
-| Expectations
-|--------------------------------------------------------------------------
-|
-| When you're writing tests, you often need to check that values meet certain conditions. The
-| "expect()" function gives you access to a set of "expectations" methods that you can use
-| to assert different things. Of course, you may extend the Expectation API at any time.
-|
-*/
-
 expect()->extend('toBeOne', function () {
     return $this->toBe(1);
 });
 
-/*
-|--------------------------------------------------------------------------
-| Functions
-|--------------------------------------------------------------------------
-|
-| While Pest is very powerful out-of-the-box, you may have some testing code specific to your
-| project that you don't want to repeat in every file. Here you can also expose helpers as
-| global functions to help you to reduce the number of lines of code in your test files.
-|
-*/
-
-function something()
+/**
+ * Create and authenticate a user holding the given permission(s) via Sanctum.
+ *
+ * @param  string|list<string>  $permissions
+ */
+function actingAsUserWithPermission(string|array $permissions, ?User $user = null): User
 {
-    // ..
+    $user ??= User::factory()->create();
+    $permissionList = is_array($permissions) ? $permissions : [$permissions];
+
+    app(PermissionRegistrar::class)->forgetCachedPermissions();
+
+    foreach ($permissionList as $permissionName) {
+        $permission = Permission::query()->firstOrCreate([
+            'name' => $permissionName,
+            'guard_name' => RolesAndPermissionsSeeder::GUARD,
+        ]);
+
+        $user->givePermissionTo($permission);
+    }
+
+    Sanctum::actingAs($user, ['*']);
+
+    return $user;
+}
+
+/**
+ * Create and authenticate a super-admin user via Sanctum without assigning explicit permissions.
+ */
+function actingAsSuperAdmin(?User $user = null): User
+{
+    $user ??= User::factory()->create();
+
+    app(PermissionRegistrar::class)->forgetCachedPermissions();
+
+    $role = Role::query()->firstOrCreate([
+        'name' => 'super-admin',
+        'guard_name' => RolesAndPermissionsSeeder::GUARD,
+    ]);
+
+    $user->assignRole($role);
+
+    Sanctum::actingAs($user, ['*']);
+
+    return $user;
 }

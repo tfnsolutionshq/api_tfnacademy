@@ -1,10 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Seeders;
 
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
+use RuntimeException;
 
 class DatabaseSeeder extends Seeder
 {
@@ -15,11 +19,38 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $this->call([
+            RolesAndPermissionsSeeder::class,
         ]);
+
+        $email = config('tfn.initial_super_admin.email');
+        $password = config('tfn.initial_super_admin.password');
+
+        $hasCredentials = is_string($email) && trim($email) !== ''
+            && is_string($password) && trim($password) !== '';
+
+        if (! $hasCredentials) {
+            if (! app()->isLocal()) {
+                throw new RuntimeException(
+                    'INITIAL_SUPER_ADMIN_EMAIL and INITIAL_SUPER_ADMIN_PASSWORD must be configured outside the local environment.'
+                );
+            }
+
+            return;
+        }
+
+        $superAdmin = User::query()->firstOrCreate(
+            ['email' => strtolower(trim($email))],
+            [
+                'name' => 'TFN Super Admin',
+                'password' => Hash::make($password),
+                'email_verified_at' => now(),
+                'is_active' => true,
+            ],
+        );
+
+        if (! $superAdmin->hasRole('super-admin')) {
+            $superAdmin->assignRole('super-admin');
+        }
     }
 }

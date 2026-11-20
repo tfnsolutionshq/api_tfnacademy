@@ -1,0 +1,17 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Enums;
+
+enum ApiErrorCode: string
+{
+    case ValidationFailed = 'VALIDATION_FAILED';
+    case Unauthenticated = 'UNAUTHENTICATED';
+    case Forbidden = 'FORBIDDEN';
+    case NotFound = 'NOT_FOUND';
+    case Conflict = 'CONFLICT';
+    case TooManyRequests = 'RATE_LIMITED';
+    case BadRequest = 'BAD_REQUEST';
+    case InternalError = 'INTERNAL_ERROR';
+}

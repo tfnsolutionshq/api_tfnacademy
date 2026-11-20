@@ -1,8 +1,30 @@
 <?php
 
+declare(strict_types=1);
+
+use App\Enums\ApiErrorCode;
+use App\Http\Middleware\EnsureEmailIsVerified;
+use App\Http\Middleware\RejectHoneypot;
+use App\Http\Middleware\SecurityHeaders;
+use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Auth\AuthenticationException;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Exceptions\ThrottleRequestsException;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
+use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
+use Spatie\Permission\Exceptions\UnauthorizedException as SpatieUnauthorizedException;
+use Spatie\Permission\Middleware\PermissionMiddleware;
+use Spatie\Permission\Middleware\RoleMiddleware;
+use Spatie\Permission\Middleware\RoleOrPermissionMiddleware;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
+use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -13,15 +35,135 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->api(prepend: [
-            \Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful::class,
+            EnsureFrontendRequestsAreStateful::class,
+        ]);
+
+        $middleware->api(append: [
+            SecurityHeaders::class,
         ]);
 
         $middleware->alias([
-            'verified' => \App\Http\Middleware\EnsureEmailIsVerified::class,
+            'verified' => EnsureEmailIsVerified::class,
+            'honeypot' => RejectHoneypot::class,
+            'role' => RoleMiddleware::class,
+            'permission' => PermissionMiddleware::class,
+            'role_or_permission' => RoleOrPermissionMiddleware::class,
         ]);
-
-        //
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        $exceptions->shouldRenderJsonWhen(
+            fn (Request $request): bool => $request->is('api/*') || $request->expectsJson()
+        );
+
+        $exceptions->render(function (ValidationException $e, Request $request): ?JsonResponse {
+            if (! $request->is('api/*') && ! $request->expectsJson()) {
+                return null;
+            }
+
+            return response()->json([
+                'message' => $e->getMessage(),
+                'errors' => $e->errors(),
+                'code' => ApiErrorCode::ValidationFailed->value,
+            ], 422);
+        });
+
+        $exceptions->render(function (AuthenticationException $e, Request $request): ?JsonResponse {
+            if (! $request->is('api/*') && ! $request->expectsJson()) {
+                return null;
+            }
+
+            return response()->json([
+                'message' => 'Unauthenticated.',
+                'errors' => (object) [],
+                'code' => ApiErrorCode::Unauthenticated->value,
+            ], 401);
+        });
+
+        $exceptions->render(function (AuthorizationException|AccessDeniedHttpException|SpatieUnauthorizedException $e, Request $request): ?JsonResponse {
+            if (! $request->is('api/*') && ! $request->expectsJson()) {
+                return null;
+            }
+
+            return response()->json([
+                'message' => $e->getMessage() !== '' ? $e->getMessage() : 'This action is unauthorized.',
+                'errors' => (object) [],
+                'code' => ApiErrorCode::Forbidden->value,
+            ], 403);
+        });
+
+        $exceptions->render(function (ModelNotFoundException|NotFoundHttpException $e, Request $request): ?JsonResponse {
+            if (! $request->is('api/*') && ! $request->expectsJson()) {
+                return null;
+            }
+
+            return response()->json([
+                'message' => 'Resource not found.',
+                'errors' => (object) [],
+                'code' => ApiErrorCode::NotFound->value,
+            ], 404);
+        });
+
+        $exceptions->render(function (ThrottleRequestsException $e, Request $request): ?JsonResponse {
+            if (! $request->is('api/*') && ! $request->expectsJson()) {
+                return null;
+            }
+
+            return response()->json([
+                'message' => 'Too many requests. Please try again shortly.',
+                'errors' => (object) [],
+                'code' => ApiErrorCode::TooManyRequests->value,
+            ], 429, $e->getHeaders());
+        });
+
+        $exceptions->render(function (ConflictHttpException $e, Request $request): ?JsonResponse {
+            if (! $request->is('api/*') && ! $request->expectsJson()) {
+                return null;
+            }
+
+            return response()->json([
+                'message' => $e->getMessage() !== '' ? $e->getMessage() : 'Conflict.',
+                'errors' => (object) [],
+                'code' => ApiErrorCode::Conflict->value,
+            ], 409);
+        });
+
+        $exceptions->render(function (HttpExceptionInterface $e, Request $request): ?JsonResponse {
+            if (! $request->is('api/*') && ! $request->expectsJson()) {
+                return null;
+            }
+
+            $status = $e->getStatusCode();
+            $code = match ($status) {
+                400 => ApiErrorCode::BadRequest,
+                401 => ApiErrorCode::Unauthenticated,
+                403 => ApiErrorCode::Forbidden,
+                404 => ApiErrorCode::NotFound,
+                409 => ApiErrorCode::Conflict,
+                422 => ApiErrorCode::ValidationFailed,
+                429 => ApiErrorCode::TooManyRequests,
+                default => ApiErrorCode::InternalError,
+            };
+
+            return response()->json([
+                'message' => $e->getMessage() !== '' ? $e->getMessage() : 'Request could not be processed.',
+                'errors' => (object) [],
+                'code' => $code->value,
+            ], $status, $e->getHeaders());
+        });
+
+        $exceptions->render(function (Throwable $e, Request $request): ?JsonResponse {
+            if (! $request->is('api/*')) {
+                return null;
+            }
+
+            if ((bool) config('app.debug')) {
+                return null;
+            }
+
+            return response()->json([
+                'message' => 'An unexpected error occurred.',
+                'errors' => (object) [],
+                'code' => ApiErrorCode::InternalError->value,
+            ], 500);
+        });
     })->create();

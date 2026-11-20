@@ -1,0 +1,42 @@
+<?php
+
+declare(strict_types=1);
+
+return [
+    'currency' => 'NGN',
+    'display_timezone' => 'Africa/Lagos',
+
+    'course_fee_kobo' => (int) env('TFN_COURSE_FEE_KOBO', 15_000_000),
+    'payment_window_minutes' => (int) env('TFN_PAYMENT_WINDOW_MINUTES', 30),
+    'scholarship_decision_working_days' => (int) env('TFN_SCHOLARSHIP_DECISION_WORKING_DAYS', 5),
+    'hub_closing_time' => (string) env('TFN_HUB_CLOSING_TIME', '18:00'),
+
+    'payment_gateway' => (string) env('PAYMENT_GATEWAY', 'paystack'),
+
+    'paystack' => [
+        'public_key' => env('PAYSTACK_PUBLIC_KEY'),
+        'secret_key' => env('PAYSTACK_SECRET_KEY'),
+        'webhook_secret' => env('PAYSTACK_WEBHOOK_SECRET'),
+    ],
+
+    'bank' => [
+        'name' => env('TFN_BANK_NAME'),
+        'account_name' => env('TFN_BANK_ACCOUNT_NAME'),
+        'account_number' => env('TFN_BANK_ACCOUNT_NUMBER'),
+    ],
+
+    'whatsapp_number' => (string) env('TFN_WHATSAPP_NUMBER', '2347120033922'),
+    'captcha_secret' => env('CAPTCHA_SECRET'),
+    'honeypot_field' => (string) env('TFN_HONEYPOT_FIELD', 'website'),
+    'consent_version' => (string) env('TFN_CONSENT_VERSION', 'v1'),
+
+    'pagination' => [
+        'default' => 15,
+        'max' => 100,
+    ],
+
+    'initial_super_admin' => [
+        'email' => env('INITIAL_SUPER_ADMIN_EMAIL'),
+        'password' => env('INITIAL_SUPER_ADMIN_PASSWORD'),
+    ],
+];
