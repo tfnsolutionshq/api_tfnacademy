@@ -4,8 +4,13 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Models\BlogCategory;
+use App\Models\BlogPost;
 use App\Models\Certification;
 use App\Models\Cohort;
+use App\Models\HubAmenity;
+use App\Models\HubPrice;
+use App\Models\HubSpace;
 use App\Models\LevelModule;
 use App\Models\LevelProject;
 use App\Models\PersonalAccessToken;
@@ -13,7 +18,9 @@ use App\Models\Programme;
 use App\Models\ProgrammeCategory;
 use App\Models\ProgrammeLevel;
 use App\Models\Setting;
+use App\Models\Testimonial;
 use App\Models\User;
+use App\Observers\HomeCacheObserver;
 use App\Observers\ProgrammeCacheObserver;
 use App\Services\Payments\FakeGateway;
 use App\Services\Payments\PaymentGateway;
@@ -90,6 +97,19 @@ class AppServiceProvider extends ServiceProvider
 
         foreach ($models as $model) {
             $model::observe(ProgrammeCacheObserver::class);
+        }
+
+        $homeModels = [
+            BlogCategory::class,
+            BlogPost::class,
+            Testimonial::class,
+            HubSpace::class,
+            HubPrice::class,
+            HubAmenity::class,
+        ];
+
+        foreach ($homeModels as $homeModel) {
+            $homeModel::observe(HomeCacheObserver::class);
         }
     }
 

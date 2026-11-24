@@ -33,6 +33,7 @@ class DatabaseSeeder extends Seeder
             CareerRoleSeeder::class,
             TestimonialSeeder::class,
             HubSeeder::class,
+            SiteSlotSeeder::class,
         ]);
 
         if (! app()->isProduction()) {

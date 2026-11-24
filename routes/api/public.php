@@ -13,9 +13,11 @@ use App\Http\Controllers\Api\V1\Contact\ContactMessageController;
 use App\Http\Controllers\Api\V1\Corporate\CorporateController;
 use App\Http\Controllers\Api\V1\Faqs\FaqController;
 use App\Http\Controllers\Api\V1\HealthController;
+use App\Http\Controllers\Api\V1\Home\HomeController;
 use App\Http\Controllers\Api\V1\Hub\HubController;
 use App\Http\Controllers\Api\V1\Kids\KidsController;
 use App\Http\Controllers\Api\V1\Lookups\LookupsController;
+use App\Http\Controllers\Api\V1\Media\SiteSlotController;
 use App\Http\Controllers\Api\V1\Payments\PaymentController;
 use App\Http\Controllers\Api\V1\Payments\PaystackWebhookController;
 use App\Http\Controllers\Api\V1\Payments\PromoCodeController;
@@ -103,6 +105,15 @@ Route::middleware('throttle:public-read')->group(function (): void {
 
     Route::post('/hub/quote', [HubController::class, 'quote'])
         ->name('api.v1.hub.quote');
+
+    Route::get('/site/slots', SiteSlotController::class)
+        ->name('api.v1.site.slots');
+
+    Route::get('/home', HomeController::class)
+        ->name('api.v1.home');
+
+    Route::post('/programmes/recommend', [ProgrammeController::class, 'recommend'])
+        ->name('api.v1.programmes.recommend');
 });
 
 Route::post('/hub/bookings', [HubController::class, 'storeBooking'])

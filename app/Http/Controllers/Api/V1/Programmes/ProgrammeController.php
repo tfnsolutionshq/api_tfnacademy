@@ -7,11 +7,14 @@ namespace App\Http\Controllers\Api\V1\Programmes;
 use App\Actions\Programmes\GenerateProgrammeSyllabusPdf;
 use App\Actions\Programmes\ListFeaturedProgrammes;
 use App\Actions\Programmes\ListProgrammes;
+use App\Actions\Programmes\RecommendProgrammes;
 use App\Actions\Programmes\ShowProgramme;
 use App\Http\Controllers\Api\V1\ApiController;
 use App\Http\Requests\Programmes\ListProgrammesRequest;
+use App\Http\Requests\Programmes\RecommendProgrammesRequest;
 use App\Http\Resources\Programmes\ProgrammeCardResource;
 use App\Http\Resources\Programmes\ProgrammeDetailResource;
+use App\Http\Resources\Programmes\RecommendedProgrammeResource;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -67,5 +70,22 @@ class ProgrammeController extends ApiController
             'Content-Type' => 'application/pdf',
             'Content-Disposition' => sprintf('attachment; filename="%s"', $pdf['filename']),
         ]);
+    }
+
+    /**
+     * Recommend top 3 published programmes based on interest and technical level.
+     *
+     * Public endpoint (no permission required).
+     */
+    public function recommend(
+        RecommendProgrammesRequest $request,
+        RecommendProgrammes $action,
+    ): AnonymousResourceCollection {
+        $recommendations = $action->handle(
+            interest: (string) $request->validated('interest'),
+            technicalLevel: (int) $request->validated('technical_level'),
+        );
+
+        return RecommendedProgrammeResource::collection($recommendations);
     }
 }
