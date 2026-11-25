@@ -6,19 +6,22 @@ use Illuminate\Routing\Route as RoutingRoute;
 
 test('every admin list (index) endpoint goes through the shared list mechanism', function (): void {
     actingAsRole('super-admin');
+    userWithRole('support');
 
     $lists = adminRoutes()->filter(
         static fn (RoutingRoute $route): bool => in_array('GET', $route->methods(), true)
-            && ! str_contains($route->uri(), '{')
             && str_ends_with((string) $route->getName(), '.index'),
     );
 
     expect($lists->pluck('uri')->all())->toContain(
         'api/v1/admin/activity', 'api/v1/admin/files', 'api/v1/admin/notifications', 'api/v1/admin/roles', 'api/v1/admin/staff',
+        'api/v1/admin/programmes', 'api/v1/admin/programme-categories', 'api/v1/admin/certifications',
+        'api/v1/admin/programmes/{programme}/versions', 'api/v1/admin/cohorts', 'api/v1/admin/facilitators',
+        'api/v1/admin/cohorts/{cohort}/members', 'api/v1/admin/cohorts/{cohort}/sessions',
     );
 
     foreach ($lists as $route) {
-        $uri = '/'.$route->uri();
+        [, $uri] = resolvedAdminRequest($route);
 
         $this->getJson("{$uri}?sort=__not_allowed__")->assertUnprocessable()->assertJsonValidationErrors(['sort']);
         $this->getJson("{$uri}?filter[__not_allowed__]=1")->assertUnprocessable()->assertJsonValidationErrors(['filter.__not_allowed__']);

@@ -86,11 +86,38 @@ test('every admin mutation route is accounted for as audited', function (): void
         'admin.staff.activate' => 'StaffManagementTest',
         'admin.staff.roles.sync' => 'StaffManagementTest',
         'admin.staff.destroy' => 'StaffManagementTest',
+        'admin.programmes.store' => 'ProgrammesTest',
+        'admin.programmes.update' => 'ProgrammesTest',
+        'admin.programmes.destroy' => 'ProgrammesTest',
+        'admin.programmes.status' => 'ProgrammesTest',
+        'admin.programmes.publish-version' => 'ProgrammesTest',
+        'admin.programmes.curriculum' => 'ProgrammesTest',
+        'admin.programmes.modules.reorder' => 'ProgrammesTest',
+        'admin.programmes.certifications' => 'ProgrammesTest',
+        'admin.programmes.tags' => 'ProgrammesTest',
+        'admin.programmes.tools' => 'ProgrammesTest',
+        'admin.programmes.website' => 'ProgrammesTest',
+        'admin.cohorts.store' => 'CohortsTest',
+        'admin.cohorts.update' => 'CohortsTest',
+        'admin.cohorts.destroy' => 'CohortsTest',
+        'admin.cohorts.open' => 'CohortsTest',
+        'admin.cohorts.close' => 'CohortsTest',
+        'admin.cohorts.start' => 'CohortsTest',
+        'admin.cohorts.complete' => 'CohortsTest',
+        'admin.cohorts.facilitators.store' => 'CohortsTest',
+        'admin.cohorts.facilitators.destroy' => 'CohortsTest',
+        'admin.cohorts.members.move' => 'CohortsTest',
+        'admin.cohorts.sessions.store' => 'SessionsTest',
+        'admin.cohorts.sessions.update' => 'SessionsTest',
+        'admin.cohorts.sessions.destroy' => 'SessionsTest',
+        'admin.cohorts.sessions.attendance' => 'SessionsTest',
     ];
 
     $mutations = adminRoutes()
         ->filter(static fn ($route): bool => array_diff($route->methods(), ['GET', 'HEAD']) !== [])
         ->map(static fn ($route): string => (string) $route->getName())
+        // POST that only renders a preview and writes nothing.
+        ->reject(static fn (string $name): bool => $name === 'admin.programmes.preview')
         ->sort()->values()->all();
 
     $expected = array_keys($audited);

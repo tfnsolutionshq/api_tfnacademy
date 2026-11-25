@@ -10,4 +10,5 @@ enum CohortStatus: string
     case Closed = 'closed';
     case Completed = 'completed';
     case Draft = 'draft';
+    case Running = 'running';
 }

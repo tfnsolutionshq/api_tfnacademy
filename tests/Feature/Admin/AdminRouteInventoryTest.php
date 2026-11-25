@@ -2,7 +2,12 @@
 
 declare(strict_types=1);
 
+use App\Models\ClassSession;
+use App\Models\Cohort;
+use App\Models\Enrolment;
 use App\Models\MediaAsset;
+use App\Models\ProgrammeLevel;
+use App\Models\ProgrammeVersion;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Routing\Route as RoutingRoute;
@@ -66,8 +71,28 @@ function resolvedAdminRequest(RoutingRoute $route): array
         'disk' => 'local', 'path' => 'uploads/test/x.pdf', 'mime_type' => 'application/pdf', 'size_bytes' => 10,
     ]);
 
-    $uri = '/'.$route->uri();
-    $uri = str_replace(['{staff}', '{role}', '{media}', '{notification}'], [$staff->id, $role->id, $media->id, fake()->uuid()], $uri);
+    $cohort = Cohort::query()->first() ?? Cohort::factory()->create();
+    $programme = $cohort->programme()->firstOrFail();
+    $level = ProgrammeLevel::query()->first() ?? ProgrammeLevel::factory()->create(['programme_id' => $programme->id]);
+    $version = ProgrammeVersion::query()->firstOrCreate(['programme_id' => $programme->id, 'version' => 1], ['snapshot' => []]);
+    $session = ClassSession::query()->first() ?? ClassSession::factory()->create(['cohort_id' => $cohort->id]);
+    $enrolment = Enrolment::query()->first() ?? Enrolment::factory()->create(['cohort_id' => $cohort->id]);
+
+    $parameters = [
+        '{staff}' => $staff->id,
+        '{role}' => $role->id,
+        '{media}' => $media->id,
+        '{notification}' => fake()->uuid(),
+        '{programme}' => $programme->id,
+        '{level}' => $level->id,
+        '{version}' => $version->id,
+        '{cohort}' => $cohort->id,
+        '{session}' => $session->id,
+        '{enrolment}' => $enrolment->id,
+        '{facilitator}' => $staff->id,
+    ];
+
+    $uri = str_replace(array_keys($parameters), array_values($parameters), '/'.$route->uri());
 
     $method = collect($route->methods())->first(static fn (string $m): bool => $m !== 'HEAD');
 

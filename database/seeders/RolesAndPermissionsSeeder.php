@@ -56,6 +56,17 @@ class RolesAndPermissionsSeeder extends Seeder
             'cohorts.delete',
             'cohorts.manage-seats',
 
+            // enrolments
+            'enrolments.view-any',
+
+            // sessions
+            'sessions.view-any',
+            'sessions.view',
+            'sessions.create',
+            'sessions.update',
+            'sessions.delete',
+            'sessions.record-attendance',
+
             // applications
             'applications.view-any',
             'applications.view',
@@ -215,8 +226,19 @@ class RolesAndPermissionsSeeder extends Seeder
                 'kids-registrations.view',
                 'kids-registrations.update',
                 'kids-registrations.export',
+                'programmes.view-any',
+                'programmes.view',
                 'cohorts.view-any',
                 'cohorts.view',
+                'cohorts.create',
+                'cohorts.update',
+                'cohorts.manage-seats',
+                'enrolments.view-any',
+                'sessions.view-any',
+                'sessions.view',
+                'sessions.create',
+                'sessions.update',
+                'sessions.record-attendance',
                 'contact-messages.view-any',
                 'contact-messages.view',
                 'contact-messages.reply',

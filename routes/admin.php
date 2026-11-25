@@ -3,10 +3,16 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\Api\V1\Admin\ActivityController;
+use App\Http\Controllers\Api\V1\Admin\Cohorts\CohortController;
+use App\Http\Controllers\Api\V1\Admin\Cohorts\FacilitatorController;
+use App\Http\Controllers\Api\V1\Admin\Cohorts\MemberController;
 use App\Http\Controllers\Api\V1\Admin\FileController;
 use App\Http\Controllers\Api\V1\Admin\NotificationController;
 use App\Http\Controllers\Api\V1\Admin\PingController;
+use App\Http\Controllers\Api\V1\Admin\Programmes\ProgrammeContentController;
+use App\Http\Controllers\Api\V1\Admin\Programmes\ProgrammeController;
 use App\Http\Controllers\Api\V1\Admin\RoleController;
+use App\Http\Controllers\Api\V1\Admin\Sessions\SessionController;
 use App\Http\Controllers\Api\V1\Admin\SettingsController;
 use App\Http\Controllers\Api\V1\Admin\StaffController;
 use Illuminate\Support\Facades\Route;
@@ -124,4 +130,137 @@ Route::prefix('staff')->name('staff.')->group(function (): void {
         ->whereUuid('staff')
         ->middleware('can:delete,staff')
         ->name('destroy');
+});
+
+// Programme reference data
+Route::get('/programme-categories', [ProgrammeController::class, 'categories'])
+    ->middleware('can:programmes.view-any')
+    ->name('programme-categories.index');
+Route::get('/certifications', [ProgrammeController::class, 'certifications'])
+    ->middleware('can:programmes.view-any')
+    ->name('certifications.index');
+
+// Programmes
+Route::prefix('programmes')->name('programmes.')->group(function (): void {
+    Route::get('/', [ProgrammeController::class, 'index'])
+        ->middleware('can:programmes.view-any')
+        ->name('index');
+    Route::post('/', [ProgrammeController::class, 'store'])
+        ->middleware('can:programmes.create')
+        ->name('store');
+
+    Route::prefix('{programme}')->whereUuid(['programme', 'level', 'version'])->scopeBindings()->group(function (): void {
+        Route::get('/', [ProgrammeController::class, 'show'])
+            ->middleware('can:programmes.view')
+            ->name('show');
+        Route::patch('/', [ProgrammeController::class, 'update'])
+            ->middleware('can:programmes.update')
+            ->name('update');
+        Route::delete('/', [ProgrammeController::class, 'destroy'])
+            ->middleware('can:programmes.delete')
+            ->name('destroy');
+        Route::put('/status', [ProgrammeController::class, 'status'])
+            ->middleware('can:programmes.publish')
+            ->name('status');
+        Route::post('/publish-version', [ProgrammeController::class, 'publishVersion'])
+            ->middleware('can:programmes.publish')
+            ->name('publish-version');
+        Route::get('/versions', [ProgrammeController::class, 'versions'])
+            ->middleware('can:programmes.view')
+            ->name('versions.index');
+        Route::get('/versions/{version}', [ProgrammeController::class, 'version'])
+            ->middleware('can:programmes.view')
+            ->name('versions.show');
+        Route::put('/curriculum', [ProgrammeContentController::class, 'curriculum'])
+            ->middleware('can:programmes.update')
+            ->name('curriculum');
+        Route::put('/levels/{level}/modules/order', [ProgrammeContentController::class, 'reorderModules'])
+            ->middleware('can:programmes.update')
+            ->name('modules.reorder');
+        Route::put('/certifications', [ProgrammeContentController::class, 'certifications'])
+            ->middleware('can:programmes.update')
+            ->name('certifications');
+        Route::put('/tags', [ProgrammeContentController::class, 'tags'])
+            ->middleware('can:programmes.update')
+            ->name('tags');
+        Route::put('/tools', [ProgrammeContentController::class, 'tools'])
+            ->middleware('can:programmes.update')
+            ->name('tools');
+        Route::put('/website', [ProgrammeContentController::class, 'website'])
+            ->middleware('can:programmes.update')
+            ->name('website');
+        Route::post('/preview', [ProgrammeContentController::class, 'preview'])
+            ->middleware('can:programmes.update')
+            ->name('preview');
+    });
+});
+
+// Facilitator candidates
+Route::get('/facilitators', [FacilitatorController::class, 'index'])
+    ->middleware('can:cohorts.update')
+    ->name('facilitators.index');
+
+// Cohorts, their facilitators, members and sessions
+Route::prefix('cohorts')->name('cohorts.')->group(function (): void {
+    Route::get('/', [CohortController::class, 'index'])
+        ->middleware('can:cohorts.view-any')
+        ->name('index');
+    Route::post('/', [CohortController::class, 'store'])
+        ->middleware('can:cohorts.create')
+        ->name('store');
+
+    Route::prefix('{cohort}')->whereUuid(['cohort', 'facilitator', 'enrolment', 'session'])->group(function (): void {
+        Route::get('/', [CohortController::class, 'show'])
+            ->middleware('can:cohorts.view')
+            ->name('show');
+        Route::patch('/', [CohortController::class, 'update'])
+            ->middleware('can:cohorts.update')
+            ->name('update');
+        Route::delete('/', [CohortController::class, 'destroy'])
+            ->middleware('can:cohorts.delete')
+            ->name('destroy');
+
+        foreach (['open', 'close', 'start', 'complete'] as $step) {
+            Route::post("/{$step}", [CohortController::class, $step])
+                ->middleware('can:cohorts.update')
+                ->name($step);
+        }
+
+        Route::post('/facilitators', [FacilitatorController::class, 'store'])
+            ->middleware('can:cohorts.update')
+            ->name('facilitators.store');
+        Route::delete('/facilitators/{facilitator}', [FacilitatorController::class, 'destroy'])
+            ->middleware('can:cohorts.update')
+            ->name('facilitators.destroy');
+
+        Route::get('/members', [MemberController::class, 'index'])
+            ->middleware('can:enrolments.view-any')
+            ->name('members.index');
+        // Not scoped to {cohort}: repeating a completed move must succeed (checked in the action).
+        Route::post('/members/{enrolment}/move', [MemberController::class, 'move'])
+            ->middleware('can:cohorts.manage-seats')
+            ->name('members.move');
+
+        Route::get('/sessions', [SessionController::class, 'index'])
+            ->middleware('can:sessions.view-any')
+            ->name('sessions.index');
+        Route::post('/sessions', [SessionController::class, 'store'])
+            ->middleware('can:sessions.create')
+            ->name('sessions.store');
+
+        Route::prefix('sessions/{session}')->name('sessions.')->scopeBindings()->group(function (): void {
+            Route::get('/', [SessionController::class, 'show'])
+                ->middleware('can:sessions.view')
+                ->name('show');
+            Route::patch('/', [SessionController::class, 'update'])
+                ->middleware('can:sessions.update')
+                ->name('update');
+            Route::delete('/', [SessionController::class, 'destroy'])
+                ->middleware('can:sessions.delete')
+                ->name('destroy');
+            Route::put('/attendance', [SessionController::class, 'attendance'])
+                ->middleware('can:sessions.record-attendance')
+                ->name('attendance');
+        });
+    });
 });

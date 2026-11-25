@@ -20,9 +20,12 @@ return [
     ],
     'cohorts' => [
         'label' => 'Cohorts',
-        'read' => ['cohorts.view-any', 'cohorts.view'],
-        'write' => ['cohorts.create', 'cohorts.update', 'cohorts.manage-seats'],
-        'delete' => ['cohorts.delete'],
+        'read' => ['cohorts.view-any', 'cohorts.view', 'enrolments.view-any', 'sessions.view-any', 'sessions.view'],
+        'write' => [
+            'cohorts.create', 'cohorts.update', 'cohorts.manage-seats',
+            'sessions.create', 'sessions.update', 'sessions.record-attendance',
+        ],
+        'delete' => ['cohorts.delete', 'sessions.delete'],
     ],
     'admissions' => [
         'label' => 'Admissions',

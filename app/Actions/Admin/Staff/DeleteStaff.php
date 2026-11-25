@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Actions\Admin\Staff;
 
 use App\Actions\Admin\Audit\AdminAudit;
+use App\Actions\Admin\Cohorts\UnassignFacilitator;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
@@ -17,6 +18,7 @@ final class DeleteStaff
     public function __construct(
         private readonly LastSuperAdminGuard $guard,
         private readonly AdminAudit $audit,
+        private readonly UnassignFacilitator $facilitators,
     ) {}
 
     public function handle(User $actor, User $staff): void
@@ -31,6 +33,7 @@ final class DeleteStaff
             $this->guard->assertNotLast($staff, 'deleted');
 
             $staff->tokens()->delete();
+            $this->facilitators->everywhere($actor, $staff);
             $staff->delete();
 
             $this->audit->record(

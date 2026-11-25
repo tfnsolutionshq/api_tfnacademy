@@ -17,9 +17,11 @@ use App\Models\PersonalAccessToken;
 use App\Models\Programme;
 use App\Models\ProgrammeCategory;
 use App\Models\ProgrammeLevel;
+use App\Models\SeatReservation;
 use App\Models\Setting;
 use App\Models\Testimonial;
 use App\Models\User;
+use App\Observers\EnrolmentSyncObserver;
 use App\Observers\HomeCacheObserver;
 use App\Observers\ProgrammeCacheObserver;
 use App\Services\Payments\FakeGateway;
@@ -88,6 +90,8 @@ class AppServiceProvider extends ServiceProvider
 
     private function registerObservers(): void
     {
+        SeatReservation::observe(EnrolmentSyncObserver::class);
+
         $models = [
             ProgrammeCategory::class,
             Programme::class,

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Enums\CohortMode;
 use App\Enums\CohortStatus;
 use App\Support\Money;
 use Carbon\CarbonInterface;
@@ -26,6 +27,12 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property int $seats_reserved
  * @property int $seats_taken
  * @property CohortStatus $status
+ * @property CohortMode|null $mode
+ * @property string|null $venue
+ * @property list<string>|null $weekly_days
+ * @property string|null $start_time
+ * @property int|null $session_minutes
+ * @property int|null $programme_version
  * @property-read int $seats_available
  */
 class Cohort extends Model
@@ -48,6 +55,12 @@ class Cohort extends Model
         'currency',
         'whatsapp_link',
         'status',
+        'mode',
+        'venue',
+        'weekly_days',
+        'start_time',
+        'session_minutes',
+        'programme_version',
     ];
 
     /**
@@ -63,6 +76,10 @@ class Cohort extends Model
             'seats_taken' => 'integer',
             'fee_kobo' => 'integer',
             'status' => CohortStatus::class,
+            'mode' => CohortMode::class,
+            'weekly_days' => 'array',
+            'session_minutes' => 'integer',
+            'programme_version' => 'integer',
         ];
     }
 
@@ -93,6 +110,38 @@ class Cohort extends Model
     public function seatReservations(): HasMany
     {
         return $this->hasMany(SeatReservation::class);
+    }
+
+    /**
+     * @return HasMany<CohortFacilitator, $this>
+     */
+    public function facilitators(): HasMany
+    {
+        return $this->hasMany(CohortFacilitator::class);
+    }
+
+    /**
+     * @return HasMany<Enrolment, $this>
+     */
+    public function enrolments(): HasMany
+    {
+        return $this->hasMany(Enrolment::class);
+    }
+
+    /**
+     * @return HasMany<ClassSession, $this>
+     */
+    public function sessions(): HasMany
+    {
+        return $this->hasMany(ClassSession::class);
+    }
+
+    /**
+     * @return HasMany<Application, $this>
+     */
+    public function applications(): HasMany
+    {
+        return $this->hasMany(Application::class);
     }
 
     /**

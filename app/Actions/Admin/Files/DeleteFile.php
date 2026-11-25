@@ -6,6 +6,7 @@ namespace App\Actions\Admin\Files;
 
 use App\Actions\Admin\Audit\AdminAudit;
 use App\Models\MediaAsset;
+use App\Models\Programme;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -24,6 +25,10 @@ final class DeleteFile
 
             if ($media->siteSlots()->exists()) {
                 throw new ConflictHttpException('This file is used by a site slot. Replace it there before deleting.');
+            }
+
+            if (Programme::query()->where('syllabus_media_asset_id', $media->getKey())->exists()) {
+                throw new ConflictHttpException('This file is a programme syllabus. Replace it there before deleting.');
             }
 
             $media->delete();
