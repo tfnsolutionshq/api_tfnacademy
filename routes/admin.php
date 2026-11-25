@@ -12,6 +12,7 @@ use App\Http\Controllers\Api\V1\Admin\Finance\FinanceController;
 use App\Http\Controllers\Api\V1\Admin\Finance\PaymentController;
 use App\Http\Controllers\Api\V1\Admin\Finance\PaymentExportController;
 use App\Http\Controllers\Api\V1\Admin\Finance\PromoCodeController;
+use App\Http\Controllers\Api\V1\Admin\Inbox\InboxController;
 use App\Http\Controllers\Api\V1\Admin\NotificationController;
 use App\Http\Controllers\Api\V1\Admin\PingController;
 use App\Http\Controllers\Api\V1\Admin\Programmes\ProgrammeContentController;
@@ -22,6 +23,7 @@ use App\Http\Controllers\Api\V1\Admin\Scholarships\ScholarshipApplicationControl
 use App\Http\Controllers\Api\V1\Admin\Sessions\SessionController;
 use App\Http\Controllers\Api\V1\Admin\SettingsController;
 use App\Http\Controllers\Api\V1\Admin\StaffController;
+use App\Models\InboxRequest;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -394,3 +396,32 @@ Route::get('/finance/kpis', [FinanceController::class, 'kpis'])
 Route::get('/finance/funding-summary', [FinanceController::class, 'fundingSummary'])
     ->middleware('can:payments.view-any')
     ->name('finance.funding-summary');
+
+// Unified inbox. Permissions depend on each request's type (InboxRequestPolicy).
+Route::prefix('requests')->name('requests.')->group(function (): void {
+    Route::get('/', [InboxController::class, 'index'])
+        ->middleware('can:viewAny,'.InboxRequest::class)
+        ->name('index');
+
+    Route::prefix('{inboxRequest}')->whereUuid('inboxRequest')->group(function (): void {
+        Route::get('/', [InboxController::class, 'show'])
+            ->middleware('can:view,inboxRequest')
+            ->name('show');
+        Route::get('/owners', [InboxController::class, 'owners'])
+            ->middleware('can:assign,inboxRequest')
+            ->name('owners');
+        Route::patch('/status', [InboxController::class, 'status'])
+            ->middleware('can:update,inboxRequest')
+            ->name('status');
+        Route::put('/owner', [InboxController::class, 'owner'])
+            ->middleware('can:assign,inboxRequest')
+            ->name('owner');
+        Route::post('/notes', [InboxController::class, 'note'])
+            ->middleware('can:update,inboxRequest')
+            ->name('notes.store');
+        Route::post('/actions/{action}', [InboxController::class, 'action'])
+            ->where('action', '[a-z-]+')
+            ->middleware('can:act,inboxRequest,action')
+            ->name('actions');
+    });
+});

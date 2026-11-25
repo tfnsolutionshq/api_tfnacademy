@@ -7,6 +7,7 @@ use App\Models\ClassSession;
 use App\Models\Cohort;
 use App\Models\DataExport;
 use App\Models\Enrolment;
+use App\Models\InboxRequest;
 use App\Models\MediaAsset;
 use App\Models\Payment;
 use App\Models\ProgrammeLevel;
@@ -96,6 +97,8 @@ function resolvedAdminRequest(RoutingRoute $route): array
         '{enrolment}' => $enrolment->id,
         '{facilitator}' => $staff->id,
         '{application}' => $application->id,
+        '{inboxRequest}' => InboxRequest::query()->firstOrFail()->id,
+        '{action}' => 'approve',
         '{payment}' => (Payment::query()->first() ?? Payment::factory()->create(['application_id' => $application->id]))->id,
         '{promoCode}' => (PromoCode::query()->first() ?? PromoCode::factory()->create())->id,
         '{export}' => (DataExport::query()->first() ?? DataExport::query()->create(['type' => 'payments', 'status' => 'pending']))->id,

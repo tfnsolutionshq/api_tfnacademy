@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Actions\Inbox\DescribeSubmission;
 use App\Models\BlogCategory;
 use App\Models\BlogPost;
 use App\Models\Certification;
@@ -24,6 +25,7 @@ use App\Models\Testimonial;
 use App\Models\User;
 use App\Observers\EnrolmentSyncObserver;
 use App\Observers\HomeCacheObserver;
+use App\Observers\InboxSourceObserver;
 use App\Observers\PaymentObserver;
 use App\Observers\ProgrammeCacheObserver;
 use App\Services\Payments\FakeGateway;
@@ -94,6 +96,10 @@ class AppServiceProvider extends ServiceProvider
     {
         SeatReservation::observe(EnrolmentSyncObserver::class);
         Payment::observe(PaymentObserver::class);
+
+        foreach (DescribeSubmission::SOURCES as $source) {
+            $source::observe(InboxSourceObserver::class);
+        }
 
         $models = [
             ProgrammeCategory::class,
