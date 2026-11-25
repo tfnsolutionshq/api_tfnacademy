@@ -13,7 +13,9 @@ return [
     |
     */
 
-    'default' => env('QUEUE_CONNECTION', 'database'),
+    // APP_ENV=local (developer machines and the test server) sends emails and runs other jobs at once,
+    // so no queue worker is needed there. Every other environment uses QUEUE_CONNECTION.
+    'default' => env('APP_ENV') === 'local' ? 'sync' : env('QUEUE_CONNECTION', 'database'),
 
     /*
     |--------------------------------------------------------------------------
