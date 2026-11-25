@@ -58,7 +58,7 @@ return [
     'certificates' => [
         'label' => 'Certificates',
         'read' => ['certificates.view-any', 'certificates.view'],
-        'write' => ['certificates.issue', 'certificates.import'],
+        'write' => ['certificates.issue', 'certificates.import', 'certificates.assess', 'certificates.manage-rules'],
         'delete' => ['certificates.revoke'],
     ],
     'hub' => [

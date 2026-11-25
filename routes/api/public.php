@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\V1\Blog\BlogController;
 use App\Http\Controllers\Api\V1\Careers\CareerApplicationController;
 use App\Http\Controllers\Api\V1\Careers\CareerRoleController;
 use App\Http\Controllers\Api\V1\Certificates\CertificateController;
+use App\Http\Controllers\Api\V1\Certificates\PublicCertificateController;
 use App\Http\Controllers\Api\V1\Consultations\ConsultationController;
 use App\Http\Controllers\Api\V1\Contact\ContactMessageController;
 use App\Http\Controllers\Api\V1\Corporate\CorporateController;
@@ -124,6 +125,10 @@ Route::post('/hub/bookings', [HubController::class, 'storeBooking'])
 Route::get('/certificates/verify/{number}', [CertificateController::class, 'verify'])
     ->middleware('throttle:certificate-verify')
     ->name('api.v1.certificates.verify');
+
+Route::get('/public/certificates/{number}', [PublicCertificateController::class, 'show'])
+    ->middleware('throttle:certificate-verify')
+    ->name('api.v1.public.certificates.show');
 
 Route::post('/kids/registrations', [KidsController::class, 'store'])
     ->middleware(['throttle:public-form', 'honeypot'])

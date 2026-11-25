@@ -134,6 +134,7 @@ class RolesAndPermissionsSeeder extends Seeder
             'certificates.issue',
             'certificates.revoke',
             'certificates.import',
+            ...AdminCertificatePermissionsSeeder::newPermissions(),
 
             // blog
             'blog.view-any',

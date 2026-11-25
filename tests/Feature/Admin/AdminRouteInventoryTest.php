@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 use App\Models\Application;
+use App\Models\Certificate;
+use App\Models\Certification;
 use App\Models\ClassSession;
 use App\Models\Cohort;
 use App\Models\DataExport;
@@ -15,6 +17,7 @@ use App\Models\ProgrammeVersion;
 use App\Models\PromoCode;
 use App\Models\Role;
 use App\Models\User;
+use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Routing\Route as RoutingRoute;
 use Illuminate\Support\Facades\Route;
 use Laravel\Sanctum\Sanctum;
@@ -91,6 +94,8 @@ function resolvedAdminRequest(RoutingRoute $route): array
         '{notification}' => fake()->uuid(),
         '{programme}' => $programme->id,
         '{level}' => $level->id,
+        '{certificate}' => (Certificate::query()->first() ?? Certificate::factory()->create(['programme_id' => $programme->id]))->id,
+        '{certification}' => (Certification::query()->first() ?? Certification::factory()->create())->id,
         '{version}' => $version->id,
         '{cohort}' => $cohort->id,
         '{session}' => $session->id,
@@ -126,6 +131,9 @@ test('guests get 401 on every admin route', function (): void {
 
 test('facilitator (instructor) and student tokens get 403 on every admin route', function (string $role): void {
     seedRolesAndPermissions();
+
+    // One user calls every route here, which now exceeds the 120/minute admin limit. Only authorisation is under test.
+    $this->withoutMiddleware(ThrottleRequests::class);
 
     $user = userWithRole($role);
     $token = tokenFor($user);

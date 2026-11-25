@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Http\Controllers\Api\V1\Admin\ActivityController;
 use App\Http\Controllers\Api\V1\Admin\Admissions\AdmissionsController;
+use App\Http\Controllers\Api\V1\Admin\Certificates\CertificateController;
 use App\Http\Controllers\Api\V1\Admin\Cohorts\CohortController;
 use App\Http\Controllers\Api\V1\Admin\Cohorts\FacilitatorController;
 use App\Http\Controllers\Api\V1\Admin\Cohorts\MemberController;
@@ -16,6 +17,7 @@ use App\Http\Controllers\Api\V1\Admin\Finance\PromoCodeController;
 use App\Http\Controllers\Api\V1\Admin\Inbox\InboxController;
 use App\Http\Controllers\Api\V1\Admin\NotificationController;
 use App\Http\Controllers\Api\V1\Admin\PingController;
+use App\Http\Controllers\Api\V1\Admin\Programmes\CertificationController;
 use App\Http\Controllers\Api\V1\Admin\Programmes\ProgrammeContentController;
 use App\Http\Controllers\Api\V1\Admin\Programmes\ProgrammeController;
 use App\Http\Controllers\Api\V1\Admin\RoleController;
@@ -154,6 +156,20 @@ Route::get('/programme-categories', [ProgrammeController::class, 'categories'])
 Route::get('/certifications', [ProgrammeController::class, 'certifications'])
     ->middleware('can:programmes.view-any')
     ->name('certifications.index');
+Route::post('/certifications', [CertificationController::class, 'store'])
+    ->middleware('can:programmes.create')
+    ->name('certifications.store');
+Route::prefix('certifications/{certification}')->whereUuid('certification')->name('certifications.')->group(function (): void {
+    Route::get('/', [CertificationController::class, 'show'])
+        ->middleware('can:programmes.view')
+        ->name('show');
+    Route::patch('/', [CertificationController::class, 'update'])
+        ->middleware('can:programmes.update')
+        ->name('update');
+    Route::delete('/', [CertificationController::class, 'destroy'])
+        ->middleware('can:programmes.delete')
+        ->name('destroy');
+});
 
 // Programmes
 Route::prefix('programmes')->name('programmes.')->group(function (): void {
@@ -384,6 +400,48 @@ Route::prefix('scholarship-applications')->name('scholarship-applications.')->gr
         Route::post('/decline', [ScholarshipApplicationController::class, 'decline'])
             ->middleware('can:scholarship-applications.decide')
             ->name('decline');
+    });
+});
+
+// Graduate certificates
+Route::prefix('certificates')->name('certificates.')->group(function (): void {
+    Route::get('/', [CertificateController::class, 'index'])
+        ->middleware('can:certificates.view-any')
+        ->name('index');
+    Route::post('/', [CertificateController::class, 'store'])
+        ->middleware('can:certificates.issue')
+        ->name('store');
+    Route::get('/ready', [CertificateController::class, 'ready'])
+        ->middleware('can:certificates.view-any')
+        ->name('ready.index');
+    Route::get('/rules', [CertificateController::class, 'rules'])
+        ->middleware('can:certificates.view-any')
+        ->name('rules.show');
+    Route::put('/rules', [CertificateController::class, 'updateRules'])
+        ->middleware('can:certificates.manage-rules')
+        ->name('rules.update');
+    Route::get('/assessments/{enrolment}', [CertificateController::class, 'assessment'])
+        ->whereUuid('enrolment')
+        ->middleware('can:certificates.view')
+        ->name('assessments.show');
+    Route::put('/assessments/{enrolment}', [CertificateController::class, 'assess'])
+        ->whereUuid('enrolment')
+        ->middleware('can:certificates.assess')
+        ->name('assessments.update');
+
+    Route::prefix('{certificate}')->whereUuid('certificate')->group(function (): void {
+        Route::get('/', [CertificateController::class, 'show'])
+            ->middleware('can:certificates.view')
+            ->name('show');
+        Route::get('/pdf', [CertificateController::class, 'pdf'])
+            ->middleware('can:certificates.view')
+            ->name('pdf');
+        Route::post('/revoke', [CertificateController::class, 'revoke'])
+            ->middleware('can:certificates.revoke')
+            ->name('revoke');
+        Route::post('/reissue', [CertificateController::class, 'reissue'])
+            ->middleware(['can:certificates.issue', 'can:certificates.revoke'])
+            ->name('reissue');
     });
 });
 

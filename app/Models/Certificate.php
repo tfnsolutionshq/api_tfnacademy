@@ -26,6 +26,12 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property CertificateStatus $status
  * @property CarbonInterface|null $revoked_at
  * @property string|null $revoke_reason
+ * @property string|null $enrolment_id
+ * @property string|null $active_enrolment_id
+ * @property string|null $issued_by
+ * @property string|null $revoked_by
+ * @property string|null $reissued_from_id
+ * @property string|null $pdf_path
  */
 class Certificate extends Model
 {
@@ -51,6 +57,7 @@ class Certificate extends Model
      */
     protected $hidden = [
         'revoke_reason',
+        'pdf_path',
     ];
 
     /**

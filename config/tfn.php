@@ -27,6 +27,9 @@ return [
         'account_number' => env('TFN_BANK_ACCOUNT_NUMBER'),
     ],
 
+    // Public certificate-check page on the website, with `{number}` where the number goes. Empty = no link is sent.
+    'certificate_verify_url' => env('CERTIFICATE_VERIFY_URL'),
+
     'whatsapp_number' => (string) env('TFN_WHATSAPP_NUMBER', '2347120033922'),
     'public_media_disk' => (string) env('TFN_PUBLIC_MEDIA_DISK', 'public'),
     'captcha_secret' => env('CAPTCHA_SECRET'),

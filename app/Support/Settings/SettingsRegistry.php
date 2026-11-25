@@ -13,7 +13,7 @@ use Illuminate\Validation\Rule;
  */
 final class SettingsRegistry
 {
-    public const GROUPS = ['profile', 'branding', 'features', 'scholarships'];
+    public const GROUPS = ['profile', 'branding', 'features', 'scholarships', 'certificates'];
 
     /**
      * @return array<string, array{group: string, type: SettingType, rules: list<mixed>, default: mixed, description: string}>
@@ -52,6 +52,22 @@ final class SettingsRegistry
             'rules' => ['required', 'integer', 'min:5', 'max:180'],
             'default' => 45,
             'description' => 'Aptitude test duration in minutes',
+        ];
+
+        foreach (['min_completion' => 90, 'min_attendance' => 80, 'min_grade' => 60] as $rule => $default) {
+            $definitions["certificates.{$rule}"] = [
+                'type' => SettingType::Integer,
+                'rules' => ['required', 'integer', 'min:0', 'max:100'],
+                'default' => $default,
+                'description' => 'Certificate rule: '.str_replace('_', ' ', $rule).' (percentage)',
+            ];
+        }
+
+        $definitions['certificates.require_capstone'] = [
+            'type' => SettingType::Boolean,
+            'rules' => ['required', 'boolean'],
+            'default' => true,
+            'description' => 'Certificate rule: capstone must be approved',
         ];
 
         return self::withGroups($definitions);
