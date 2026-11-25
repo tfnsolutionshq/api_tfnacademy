@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use Carbon\CarbonInterface;
 use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -16,6 +18,10 @@ use Spatie\Permission\Traits\HasRoles;
 
 /**
  * Staff, admin, or learner user account with UUID keys and RBAC.
+ *
+ * @property string|null $phone
+ * @property bool $must_change_password
+ * @property CarbonInterface|null $last_login_at
  */
 class User extends Authenticatable implements MustVerifyEmail
 {
@@ -33,6 +39,7 @@ class User extends Authenticatable implements MustVerifyEmail
         'name',
         'email',
         'password',
+        'phone',
         'is_active',
     ];
 
@@ -57,6 +64,19 @@ class User extends Authenticatable implements MustVerifyEmail
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'is_active' => 'boolean',
+            'must_change_password' => 'boolean',
+            'last_login_at' => 'datetime',
         ];
+    }
+
+    /**
+     * Staff = users holding at least one role other than `student` (students are managed in the People stage).
+     *
+     * @param  Builder<User>  $query
+     * @return Builder<User>
+     */
+    public function scopeStaff(Builder $query): Builder
+    {
+        return $query->whereHas('roles', static fn (Builder $roles): Builder => $roles->where('name', '!=', 'student'));
     }
 }

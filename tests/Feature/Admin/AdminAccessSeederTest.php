@@ -1,0 +1,100 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Models\Permission;
+use App\Models\Role;
+use Database\Seeders\AdminAccessSeeder;
+use Database\Seeders\RolesAndPermissionsSeeder;
+
+test('the admin access seeder grants the staff pass to staff roles only and never to instructor or student', function (): void {
+    seedRolesAndPermissions();
+
+    foreach (AdminAccessSeeder::staffRoles() as $name) {
+        expect(Role::findByName($name, 'web')->hasPermissionTo('admin.access'))->toBeTrue("{$name} should hold admin.access");
+    }
+
+    foreach (['instructor', 'student'] as $name) {
+        expect(Role::findByName($name, 'web')->hasPermissionTo('admin.access'))->toBeFalse("{$name} must not hold admin.access");
+    }
+
+    expect(Role::findByName('super-admin', 'web')->permissions)->toHaveCount(0);
+});
+
+test('re-running the additive seeder is idempotent and never removes permissions from existing roles', function (): void {
+    seedRolesAndPermissions();
+
+    $role = Role::findByName('support', 'web');
+    $custom = Permission::query()->firstOrCreate(['name' => 'programmes.view-any', 'guard_name' => 'web']);
+    $role->givePermissionTo($custom); // a matrix customisation made on the live site
+    $role->revokePermissionTo('admin.access');
+
+    AdminAccessSeeder::grant();
+    AdminAccessSeeder::grant();
+
+    $role->refresh();
+
+    expect($role->hasPermissionTo('admin.access'))->toBeTrue()
+        ->and($role->hasPermissionTo('programmes.view-any'))->toBeTrue()
+        ->and(Permission::query()->where('name', 'admin.access')->count())->toBe(1);
+});
+
+test('the additive seeder does not create roles that do not exist', function (): void {
+    expect(Role::query()->count())->toBe(0);
+
+    AdminAccessSeeder::grant();
+
+    expect(Role::query()->count())->toBe(0)
+        ->and(Permission::query()->where('name', 'admin.access')->count())->toBe(1);
+});
+
+test('every catalogue permission belongs to exactly one matrix area (admin.access is managed automatically)', function (): void {
+    $areas = config('admin-areas');
+    $seen = [];
+
+    foreach ($areas as $key => $area) {
+        foreach (['read', 'write', 'delete'] as $level) {
+            foreach ($area[$level] as $permission) {
+                $seen[$permission][] = $key;
+            }
+        }
+    }
+
+    $catalogue = array_values(array_diff(RolesAndPermissionsSeeder::permissions(), ['admin.access']));
+
+    expect(array_diff($catalogue, array_keys($seen)))->toBe([], 'permissions missing from config/admin-areas.php')
+        ->and(array_diff(array_keys($seen), $catalogue))->toBe([], 'config/admin-areas.php lists permissions that are not in the catalogue');
+
+    foreach ($seen as $permission => $inAreas) {
+        expect($inAreas)->toHaveCount(1, "{$permission} appears in more than one area");
+    }
+});
+
+test('every admin mutation route is accounted for as audited', function (): void {
+    // Each of these writes an audit row, asserted in the feature test named alongside it.
+    $audited = [
+        'admin.files.store' => 'FilesTest',
+        'admin.files.destroy' => 'FilesTest',
+        'admin.notifications.read' => 'NotificationsTest',
+        'admin.notifications.read-all' => 'NotificationsTest',
+        'admin.settings.update' => 'SettingsTest',
+        'admin.roles.store' => 'RoleMatrixTest',
+        'admin.roles.matrix.update' => 'RoleMatrixTest',
+        'admin.staff.store' => 'StaffManagementTest',
+        'admin.staff.update' => 'StaffManagementTest',
+        'admin.staff.deactivate' => 'StaffManagementTest',
+        'admin.staff.activate' => 'StaffManagementTest',
+        'admin.staff.roles.sync' => 'StaffManagementTest',
+        'admin.staff.destroy' => 'StaffManagementTest',
+    ];
+
+    $mutations = adminRoutes()
+        ->filter(static fn ($route): bool => array_diff($route->methods(), ['GET', 'HEAD']) !== [])
+        ->map(static fn ($route): string => (string) $route->getName())
+        ->sort()->values()->all();
+
+    $expected = array_keys($audited);
+    sort($expected);
+
+    expect($mutations)->toBe($expected, 'A new admin mutation route needs an audit record and a test; add it to this list once both exist.');
+});

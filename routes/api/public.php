@@ -196,7 +196,7 @@ Route::prefix('auth')->group(function (): void {
         ->middleware('throttle:login')
         ->name('api.v1.auth.reset-password');
 
-    Route::middleware(['auth:sanctum', 'throttle:admin-api'])->group(function (): void {
+    Route::middleware(['auth:sanctum', 'active', 'throttle:admin-api'])->group(function (): void {
         Route::get('/me', [AuthController::class, 'me'])->name('api.v1.auth.me');
         Route::post('/logout', [AuthController::class, 'logout'])->name('api.v1.auth.logout');
         Route::post('/logout-all', [AuthController::class, 'logoutAll'])->name('api.v1.auth.logout-all');

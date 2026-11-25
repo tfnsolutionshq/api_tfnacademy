@@ -48,6 +48,15 @@ test('route inventory ensures every non-webhook public POST is throttled, public
         $methods = $route->methods();
         $middlewares = $route->gatherMiddleware();
 
+        // The one deliberate exception: private-file downloads are authorised by a short-lived signed URL bound to the
+        // requesting user (see FileDownloadController), because <img>/<a> tags cannot send a bearer token.
+        if ($name === 'admin.files.download') {
+            expect($middlewares)->toContain('signed')
+                ->and(collect($middlewares)->contains(static fn (string $mw): bool => str_starts_with($mw, 'throttle:')))->toBeTrue();
+
+            continue;
+        }
+
         if (str_starts_with($uri, 'api/v1/admin')) {
             $hasSanctum = in_array('auth:sanctum', $middlewares, true);
             $hasPermission = collect($middlewares)->contains(

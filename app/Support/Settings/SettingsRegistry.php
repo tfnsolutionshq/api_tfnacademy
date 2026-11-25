@@ -1,0 +1,61 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Support\Settings;
+
+use App\Enums\SettingType;
+use Illuminate\Validation\Rule;
+
+/**
+ * Whitelist of admin-editable settings (admin spec section 12): academy profile, branding and feature flags.
+ * Keys are `{group}.{name}`. Existing settings (course fee, bank details, ...) are not managed here.
+ */
+final class SettingsRegistry
+{
+    public const GROUPS = ['profile', 'branding', 'features'];
+
+    /**
+     * @return array<string, array{group: string, type: SettingType, rules: list<mixed>, default: mixed, description: string}>
+     */
+    public static function definitions(): array
+    {
+        $color = ['nullable', 'string', 'regex:/^#[0-9a-fA-F]{6}$/'];
+
+        $definitions = [
+            'profile.name' => ['type' => SettingType::String, 'rules' => ['required', 'string', 'max:120'], 'default' => 'TFN Academy', 'description' => 'Academy name'],
+            'profile.domain' => ['type' => SettingType::String, 'rules' => ['nullable', 'string', 'max:191', 'regex:/^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$/i'], 'default' => null, 'description' => 'Academy domain'],
+            'profile.currency' => ['type' => SettingType::String, 'rules' => ['required', 'string', Rule::in(['NGN'])], 'default' => 'NGN', 'description' => 'Display currency'],
+            'profile.timezone' => ['type' => SettingType::String, 'rules' => ['required', 'string', 'timezone:all'], 'default' => 'Africa/Lagos', 'description' => 'Display timezone'],
+            'branding.logo_media_id' => ['type' => SettingType::String, 'rules' => ['nullable', 'uuid', Rule::exists('media_assets', 'id')->whereNull('deleted_at')], 'default' => null, 'description' => 'Logo (media asset id)'],
+            'branding.primary_color' => ['type' => SettingType::String, 'rules' => $color, 'default' => null, 'description' => 'Primary brand colour'],
+            'branding.secondary_color' => ['type' => SettingType::String, 'rules' => $color, 'default' => null, 'description' => 'Secondary brand colour'],
+        ];
+
+        foreach (['hub', 'corporate', 'kids', 'talent', 'careers'] as $flag) {
+            $definitions["features.{$flag}"] = [
+                'type' => SettingType::Boolean,
+                'rules' => ['required', 'boolean'],
+                'default' => true,
+                'description' => ucfirst($flag).' feature enabled',
+            ];
+        }
+
+        return self::withGroups($definitions);
+    }
+
+    /**
+     * @param  array<string, array{type: SettingType, rules: list<mixed>, default: mixed, description: string}>  $definitions
+     * @return array<string, array{group: string, type: SettingType, rules: list<mixed>, default: mixed, description: string}>
+     */
+    private static function withGroups(array $definitions): array
+    {
+        $result = [];
+
+        foreach ($definitions as $key => $definition) {
+            $result[$key] = ['group' => explode('.', $key, 2)[0], ...$definition];
+        }
+
+        return $result;
+    }
+}

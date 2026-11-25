@@ -26,6 +26,7 @@ final class ChangeUserPassword
     ): void {
         $user->forceFill([
             'password' => Hash::make($newPassword),
+            'must_change_password' => false,
         ])->save();
 
         $currentToken = $user->currentAccessToken();

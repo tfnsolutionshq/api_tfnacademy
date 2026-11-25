@@ -34,6 +34,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use InvalidArgumentException;
@@ -77,6 +78,9 @@ class AppServiceProvider extends ServiceProvider
             /** @var User $notifiable */
             return config('app.frontend_url')."/password-reset/$token?email={$notifiable->getEmailForPasswordReset()}";
         });
+
+        // Admin API: `{staff}` resolves only users holding a non-student role.
+        Route::bind('staff', static fn (string $value): User => User::query()->staff()->findOrFail($value));
 
         $this->configureRateLimiting();
         $this->registerObservers();

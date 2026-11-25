@@ -46,6 +46,8 @@ final class IssueApiToken
         $expirationMinutes = (int) config('sanctum.expiration', 480);
         $expiresAt = CarbonImmutable::now('UTC')->addMinutes($expirationMinutes > 0 ? $expirationMinutes : 480);
 
+        $user->forceFill(['last_login_at' => CarbonImmutable::now('UTC')])->save();
+
         $newAccessToken = $user->createToken($deviceName, ['*'], $expiresAt);
 
         $user->loadMissing(['roles', 'permissions']);

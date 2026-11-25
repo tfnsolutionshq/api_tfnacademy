@@ -3,7 +3,9 @@
 declare(strict_types=1);
 
 use App\Enums\ApiErrorCode;
+use App\Http\Middleware\EnsureActiveUser;
 use App\Http\Middleware\EnsureEmailIsVerified;
+use App\Http\Middleware\EnsurePasswordChanged;
 use App\Http\Middleware\RejectHoneypot;
 use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -15,6 +17,7 @@ use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Validation\ValidationException;
 use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
 use Spatie\Permission\Exceptions\UnauthorizedException as SpatieUnauthorizedException;
@@ -32,6 +35,19 @@ return Application::configure(basePath: dirname(__DIR__))
         api: __DIR__.'/../routes/api.php',
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
+        then: function (): void {
+            // Signed, short-lived file downloads: no bearer token, authorised by the signature (see AdminFileDownloadController).
+            Route::middleware(['api'])
+                ->prefix('api/v1/admin')
+                ->name('admin.')
+                ->group(base_path('routes/admin_signed.php'));
+
+            // Admin API: every route requires a permission (`can:`) on top of the `admin.access` staff pass.
+            Route::middleware(['api', 'auth:sanctum', 'active', 'password.changed', 'can:admin.access', 'throttle:admin-api'])
+                ->prefix('api/v1/admin')
+                ->name('admin.')
+                ->group(base_path('routes/admin.php'));
+        },
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->api(prepend: [
@@ -45,6 +61,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'verified' => EnsureEmailIsVerified::class,
             'honeypot' => RejectHoneypot::class,
+            'active' => EnsureActiveUser::class,
+            'password.changed' => EnsurePasswordChanged::class,
             'role' => RoleMiddleware::class,
             'permission' => PermissionMiddleware::class,
             'role_or_permission' => RoleOrPermissionMiddleware::class,

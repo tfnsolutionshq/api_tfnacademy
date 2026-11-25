@@ -23,6 +23,7 @@ class AuthenticatedUserResource extends JsonResource
             'name' => $this->name,
             'email' => $this->email,
             'is_active' => $this->is_active,
+            'must_change_password' => (bool) $this->must_change_password,
             'roles' => $this->roles->pluck('name')->values()->all(),
             'permissions' => $this->getAllPermissions()
                 ->pluck('name')

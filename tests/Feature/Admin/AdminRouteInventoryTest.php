@@ -1,0 +1,110 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Models\MediaAsset;
+use App\Models\Role;
+use App\Models\User;
+use Illuminate\Routing\Route as RoutingRoute;
+use Illuminate\Support\Facades\Route;
+use Laravel\Sanctum\Sanctum;
+
+test('every admin route sits in the admin group and declares its own permission', function (): void {
+    $routes = adminRoutes();
+
+    expect($routes->count())->toBeGreaterThan(20);
+
+    foreach ($routes as $route) {
+        $middleware = $route->gatherMiddleware();
+        $name = (string) $route->getName();
+
+        foreach (['auth:sanctum', 'active', 'password.changed', 'can:admin.access'] as $required) {
+            expect(in_array($required, $middleware, true))->toBeTrue("[{$name}] is missing group middleware {$required}");
+        }
+
+        expect(str_starts_with($route->uri(), 'api/v1/admin/'))->toBeTrue("[{$name}] must live under /api/v1/admin");
+
+        $ownPermissions = collect($middleware)->filter(
+            static fn (mixed $mw): bool => is_string($mw) && str_starts_with($mw, 'can:') && $mw !== 'can:admin.access',
+        );
+
+        // Only the ping route and the caller-scoped notification routes rely on the staff pass alone.
+        $staffPassOnly = ['admin.ping', 'admin.notifications.index', 'admin.notifications.read', 'admin.notifications.read-all'];
+
+        if (! in_array($name, $staffPassOnly, true)) {
+            expect($ownPermissions->isNotEmpty())->toBeTrue("[{$name}] must declare a specific permission with can:");
+        }
+    }
+});
+
+test('the signed download route is the only unauthenticated admin route and is signed and throttled', function (): void {
+    $route = Route::getRoutes()->getByName('admin.files.download');
+
+    expect($route)->not->toBeNull()
+        ->and($route->gatherMiddleware())->toContain('signed')
+        ->and($route->gatherMiddleware())->not->toContain('auth:sanctum');
+
+    $unauthenticated = collect(Route::getRoutes()->getRoutes())->filter(
+        static fn (RoutingRoute $r): bool => str_starts_with($r->uri(), 'api/v1/admin/')
+            && ! in_array('auth:sanctum', $r->gatherMiddleware(), true),
+    );
+
+    expect($unauthenticated)->toHaveCount(1);
+});
+
+/**
+ * Fills route parameters with real records so model binding succeeds and the 403 comes from the permission check.
+ *
+ * @return array{string, string} [method, uri]
+ */
+function resolvedAdminRequest(RoutingRoute $route): array
+{
+    $staff = User::query()->where('email', 'inventory-staff@example.com')->first()
+        ?? tap(User::factory()->create(['email' => 'inventory-staff@example.com']), fn (User $u) => $u->assignRole('support'));
+    $role = Role::query()->where('name', 'support')->firstOrFail();
+    $media = MediaAsset::query()->first() ?? MediaAsset::query()->create([
+        'disk' => 'local', 'path' => 'uploads/test/x.pdf', 'mime_type' => 'application/pdf', 'size_bytes' => 10,
+    ]);
+
+    $uri = '/'.$route->uri();
+    $uri = str_replace(['{staff}', '{role}', '{media}', '{notification}'], [$staff->id, $role->id, $media->id, fake()->uuid()], $uri);
+
+    $method = collect($route->methods())->first(static fn (string $m): bool => $m !== 'HEAD');
+
+    return [(string) $method, $uri];
+}
+
+test('guests get 401 on every admin route', function (): void {
+    seedRolesAndPermissions();
+
+    foreach (adminRoutes() as $route) {
+        [$method, $uri] = resolvedAdminRequest($route);
+
+        $this->json($method, $uri)->assertUnauthorized();
+    }
+});
+
+test('facilitator (instructor) and student tokens get 403 on every admin route', function (string $role): void {
+    seedRolesAndPermissions();
+
+    $user = userWithRole($role);
+    $token = tokenFor($user);
+
+    foreach (adminRoutes() as $route) {
+        [$method, $uri] = resolvedAdminRequest($route);
+
+        $this->withToken($token)->json($method, $uri)->assertForbidden("{$method} {$uri} should be 403 for {$role}");
+    }
+})->with(['instructor', 'student']);
+
+test('a staff user without the route permission gets 403 on every admin route they lack', function (): void {
+    seedRolesAndPermissions();
+
+    // support holds the staff pass and contact/application read permissions only.
+    $user = userWithRole('support');
+    Sanctum::actingAs($user, ['*']);
+
+    foreach (['staff', 'roles', 'permission-matrix', 'settings', 'activity', 'files'] as $path) {
+        $this->getJson("/api/v1/admin/{$path}")->assertForbidden();
+    }
+});

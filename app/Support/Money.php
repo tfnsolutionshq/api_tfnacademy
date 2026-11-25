@@ -30,6 +30,55 @@ final readonly class Money
         return new self($naira * 100, $currency);
     }
 
+    /**
+     * Decimal-safe naira to kobo conversion for the admin API (frontend sends naira).
+     * Accepts whole numbers, numeric strings and floats with at most 2 decimals; never multiplies floats.
+     *
+     * @throws InvalidArgumentException when the value is not a non-negative amount with at most 2 decimals
+     */
+    public static function fromNairaString(string|int|float $value, string $currency = 'NGN'): self
+    {
+        if (is_int($value)) {
+            $text = (string) $value;
+        } elseif (is_float($value)) {
+            if (! is_finite($value)) {
+                throw new InvalidArgumentException('Amount must be a finite number.');
+            }
+            $text = rtrim(rtrim(sprintf('%.10F', $value), '0'), '.');
+        } else {
+            $text = trim($value);
+        }
+
+        if (preg_match('/^(\d{1,12})(?:\.(\d{1,2}))?$/', $text, $matches) !== 1) {
+            throw new InvalidArgumentException('Amount must be a non-negative number in naira with at most 2 decimal places.');
+        }
+
+        $fraction = str_pad($matches[2] ?? '', 2, '0');
+
+        return new self(((int) $matches[1]) * 100 + (int) $fraction, $currency);
+    }
+
+    public static function tryFromNairaString(mixed $value, string $currency = 'NGN'): ?self
+    {
+        if (! is_string($value) && ! is_int($value) && ! is_float($value)) {
+            return null;
+        }
+
+        try {
+            return self::fromNairaString($value, $currency);
+        } catch (InvalidArgumentException) {
+            return null;
+        }
+    }
+
+    /**
+     * Naira value as a fixed 2-decimal string (e.g. "150000.00") without float arithmetic.
+     */
+    public function nairaString(): string
+    {
+        return sprintf('%d.%02d', intdiv($this->kobo, 100), $this->kobo % 100);
+    }
+
     public function kobo(): int
     {
         return $this->kobo;

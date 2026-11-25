@@ -21,6 +21,9 @@ class RolesAndPermissionsSeeder extends Seeder
     public static function permissions(): array
     {
         return [
+            // admin API access marker (staff pass; see AdminAccessSeeder)
+            'admin.access',
+
             // users
             'users.view-any',
             'users.view',
@@ -198,6 +201,7 @@ class RolesAndPermissionsSeeder extends Seeder
             'admin' => array_values(array_diff($allPermissions, $adminExcluded)),
 
             'admissions-officer' => [
+                'admin.access',
                 'applications.view-any',
                 'applications.view',
                 'applications.update',
@@ -219,6 +223,7 @@ class RolesAndPermissionsSeeder extends Seeder
             ],
 
             'finance-officer' => [
+                'admin.access',
                 'payments.view-any',
                 'payments.view',
                 'payments.confirm-transfer',
@@ -232,6 +237,7 @@ class RolesAndPermissionsSeeder extends Seeder
             ],
 
             'content-manager' => [
+                'admin.access',
                 'programmes.view-any',
                 'programmes.view',
                 'programmes.create',
@@ -254,6 +260,7 @@ class RolesAndPermissionsSeeder extends Seeder
             ],
 
             'hr-manager' => [
+                'admin.access',
                 'careers.view-any',
                 'careers.create',
                 'careers.update',
@@ -265,6 +272,7 @@ class RolesAndPermissionsSeeder extends Seeder
             ],
 
             'hub-manager' => [
+                'admin.access',
                 'hub-spaces.manage',
                 'hub-pricing.manage',
                 'hub-bookings.view-any',
@@ -275,6 +283,7 @@ class RolesAndPermissionsSeeder extends Seeder
             ],
 
             'business-development' => [
+                'admin.access',
                 'consultations.view-any',
                 'consultations.view',
                 'consultations.update',
@@ -303,6 +312,7 @@ class RolesAndPermissionsSeeder extends Seeder
             ],
 
             'support' => [
+                'admin.access',
                 'contact-messages.view-any',
                 'contact-messages.view',
                 'contact-messages.reply',

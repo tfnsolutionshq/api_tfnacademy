@@ -41,6 +41,7 @@ final class ResetUserPassword
                 $user->forceFill([
                     'password' => Hash::make($newPassword),
                     'remember_token' => Str::random(60),
+                    'must_change_password' => false,
                 ])->save();
 
                 $user->tokens()->delete();

@@ -14,4 +14,6 @@ enum ApiErrorCode: string
     case TooManyRequests = 'RATE_LIMITED';
     case BadRequest = 'BAD_REQUEST';
     case InternalError = 'INTERNAL_ERROR';
+    case AccountDeactivated = 'ACCOUNT_DEACTIVATED';
+    case PasswordChangeRequired = 'PASSWORD_CHANGE_REQUIRED';
 }

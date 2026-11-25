@@ -71,6 +71,21 @@ return [
         ],
     ],
 
+    'private_media_disk' => (string) env('TFN_PRIVATE_MEDIA_DISK', 'local'),
+
+    'uploads' => [
+        // Max sizes in kilobytes per kind (admin file uploads).
+        'max_kb' => [
+            'image' => (int) env('TFN_UPLOAD_MAX_IMAGE_KB', 5120),
+            'pdf' => (int) env('TFN_UPLOAD_MAX_PDF_KB', 5120),
+            'video' => (int) env('TFN_UPLOAD_MAX_VIDEO_KB', 102400),
+        ],
+        // Lifetime of signed download links, in minutes.
+        'signed_url_minutes' => (int) env('TFN_SIGNED_URL_MINUTES', 10),
+        // Reject images above this many pixels (decompression-bomb guard).
+        'max_image_pixels' => (int) env('TFN_UPLOAD_MAX_IMAGE_PIXELS', 40_000_000),
+    ],
+
     'pagination' => [
         'default' => 15,
         'max' => 100,
