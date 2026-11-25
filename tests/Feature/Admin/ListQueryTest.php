@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Routing\Route as RoutingRoute;
 
 test('every admin list (index) endpoint goes through the shared list mechanism', function (): void {
@@ -20,7 +21,11 @@ test('every admin list (index) endpoint goes through the shared list mechanism',
         'api/v1/admin/cohorts/{cohort}/members', 'api/v1/admin/cohorts/{cohort}/sessions',
         'api/v1/admin/payments', 'api/v1/admin/promo-codes', 'api/v1/admin/requests', 'api/v1/admin/students',
         'api/v1/admin/certificates', 'api/v1/admin/certificates/ready',
+        'api/v1/admin/hub/spaces', 'api/v1/admin/hub/bookings',
     );
+
+    // One user calls every list several times, which exceeds the 120/minute admin limit.
+    $this->withoutMiddleware(ThrottleRequests::class);
 
     foreach ($lists as $route) {
         [, $uri] = resolvedAdminRequest($route);

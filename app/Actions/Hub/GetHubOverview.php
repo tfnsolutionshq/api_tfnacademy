@@ -8,6 +8,7 @@ use App\Models\HubAmenity;
 use App\Models\HubPlanConfig;
 use App\Models\HubSpace;
 use App\Models\Setting;
+use App\Support\HubHours;
 use Illuminate\Database\Eloquent\Collection;
 
 /**
@@ -18,6 +19,7 @@ final class GetHubOverview
     /**
      * @return array{
      *   address: string,
+     *   opening_time: string,
      *   closing_time: string,
      *   currency: string,
      *   plans: Collection<int, HubPlanConfig>,
@@ -45,7 +47,7 @@ final class GetHubOverview
 
         return [
             'address' => Setting::hubAddress(),
-            'closing_time' => (string) config('tfn.hub_closing_time', '18:00'),
+            ...HubHours::current(),
             'currency' => Setting::currency(),
             'plans' => $plans,
             'spaces' => $spaces,

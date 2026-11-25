@@ -162,6 +162,7 @@ class RolesAndPermissionsSeeder extends Seeder
             'hub-bookings.confirm',
             'hub-bookings.cancel',
             'hub-bookings.export',
+            ...AdminHubPermissionsSeeder::newPermissions(),
 
             // corporate
             'corporate-requests.view-any',
@@ -307,6 +308,7 @@ class RolesAndPermissionsSeeder extends Seeder
 
             'hub-manager' => [
                 'admin.access',
+                ...AdminHubPermissionsSeeder::newPermissions(),
                 'hub-spaces.manage',
                 'hub-pricing.manage',
                 'hub-bookings.view-any',

@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Actions\Admin\Inbox;
 
 use App\Actions\Admin\Audit\AdminAudit;
+use App\Actions\Admin\Hub\CancelHubBooking;
+use App\Actions\Admin\Hub\ConfirmHubBooking;
 use App\Actions\Admin\Scholarships\DeclineScholarship;
 use App\Actions\Admin\Scholarships\SendAptitudeTest;
 use App\Actions\Applications\TransitionApplicationStatus;
@@ -18,7 +20,6 @@ use App\Enums\ConsultationStatus;
 use App\Enums\ContactMessageStatus;
 use App\Enums\CorporateRequestStatus;
 use App\Enums\EnrolmentStatus;
-use App\Enums\HubBookingStatus;
 use App\Enums\InboxAction;
 use App\Enums\InboxType;
 use App\Enums\KidsRegistrationStatus;
@@ -26,6 +27,7 @@ use App\Enums\PaymentStatus;
 use App\Enums\SeatReservationStatus;
 use App\Models\Application;
 use App\Models\Enrolment;
+use App\Models\HubBooking;
 use App\Models\InboxRequest;
 use App\Models\Payment;
 use App\Models\SeatReservation;
@@ -51,6 +53,8 @@ final class PerformInboxAction
         private readonly ExpirePayment $expirePayment,
         private readonly SendAptitudeTest $sendAptitudeTest,
         private readonly DeclineScholarship $declineScholarship,
+        private readonly ConfirmHubBooking $confirmHubBooking,
+        private readonly CancelHubBooking $cancelHubBooking,
     ) {}
 
     public function handle(User $actor, InboxRequest $request, string $actionName, ?string $note = null): InboxRequest
@@ -111,6 +115,14 @@ final class PerformInboxAction
     {
         $now = CarbonImmutable::now('UTC');
 
+        if ($source instanceof HubBooking) {
+            $action === InboxAction::Confirm
+                ? $this->confirmHubBooking->handle($actor, $source)
+                : $this->cancelHubBooking->handle($actor, $source, $note ?? 'Declined from the inbox');
+
+            return null;
+        }
+
         if ($source instanceof Application) {
             if ($type === InboxType::Scholarship) {
                 $action === InboxAction::SendTest
@@ -141,12 +153,6 @@ final class PerformInboxAction
             $type === InboxType::Career => [
                 'status' => $action === InboxAction::Shortlist ? CareerApplicationStatus::Shortlisted : CareerApplicationStatus::Rejected,
             ],
-            $type === InboxType::Hub && $action === InboxAction::Confirm => [
-                'status' => HubBookingStatus::Confirmed,
-                'confirmed_at' => $now,
-                'confirmed_by' => $actor->id,
-            ],
-            $type === InboxType::Hub => ['status' => HubBookingStatus::Cancelled, 'cancelled_at' => $now],
             default => ['status' => KidsRegistrationStatus::Waitlisted],
         };
 

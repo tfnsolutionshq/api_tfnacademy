@@ -44,6 +44,14 @@ use Illuminate\Notifications\Notifiable;
  * @property CarbonInterface|null $confirmed_at
  * @property string|null $confirmed_by
  * @property CarbonInterface|null $cancelled_at
+ * @property CarbonInterface|null $paid_at
+ * @property string|null $payment_method
+ * @property string|null $paid_by
+ * @property CarbonInterface|null $checked_in_at
+ * @property CarbonInterface|null $completed_at
+ * @property string|null $cancel_reason
+ * @property string|null $created_by
+ * @property CarbonInterface|null $created_at
  * @property-read HubSpace $space
  */
 class HubBooking extends Model
@@ -87,6 +95,9 @@ class HubBooking extends Model
     protected $hidden = [
         'consent_ip',
         'confirmed_by',
+        'paid_by',
+        'created_by',
+        'cancel_reason',
     ];
 
     /**
@@ -107,6 +118,9 @@ class HubBooking extends Model
             'consent_at' => 'datetime',
             'confirmed_at' => 'datetime',
             'cancelled_at' => 'datetime',
+            'paid_at' => 'datetime',
+            'checked_in_at' => 'datetime',
+            'completed_at' => 'datetime',
         ];
     }
 

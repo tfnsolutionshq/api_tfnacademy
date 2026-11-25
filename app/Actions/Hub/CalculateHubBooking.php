@@ -10,6 +10,7 @@ use App\Models\HubBooking;
 use App\Models\HubPlanConfig;
 use App\Models\HubPrice;
 use App\Models\HubSpace;
+use App\Support\HubHours;
 use App\Support\Money;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
@@ -41,7 +42,7 @@ final class CalculateHubBooking
      *
      * @throws ValidationException
      */
-    public function handle(array $input, ?HubSpace $lockedSpace = null): array
+    public function handle(array $input, ?HubSpace $lockedSpace = null, bool $walkIn = false): array
     {
         $space = $lockedSpace ?? $this->resolveSpace($input['space'] ?? null);
         if ($space === null) {
@@ -94,8 +95,11 @@ final class CalculateHubBooking
             $errors['start_date'] = ['Start date cannot be in the past.'];
         }
 
-        $closingTimeStr = $this->normalizedClosingTime();
+        $hours = HubHours::current();
+        $closingTimeStr = $hours['closing_time'];
         $closingMinutes = $this->timeToMinutes($closingTimeStr);
+        $openingMinutes = $this->timeToMinutes($hours['opening_time']);
+        $now = CarbonImmutable::now($timezone);
 
         $rawStartTime = is_string($input['start_time'] ?? null) ? trim($input['start_time']) : '';
         $startMinutes = $this->parseTimeMinutes($rawStartTime);
@@ -103,6 +107,11 @@ final class CalculateHubBooking
 
         if ($startMinutes === null) {
             $errors['start_time'] = ['Enter a valid start time in HH:MM format.'];
+        } elseif ($startMinutes < $openingMinutes) {
+            $errors['start_time'] = ["The hub opens at {$hours['opening_time']}."];
+        } elseif (! $walkIn && $startDate !== null && $startDate->equalTo($today) && $startMinutes < ($now->hour * 60) + $now->minute) {
+            // Staff may record a walk-in that already started; the website may not.
+            $errors['start_time'] = ['That time has already passed today.'];
         } elseif ($plan === HubPlan::Hourly) {
             if ($startMinutes >= $closingMinutes) {
                 $errors['start_time'] = ["Start time must be before {$closingTimeStr}."];
@@ -353,16 +362,5 @@ final class CalculateHubBooking
         [$hours, $minutes] = array_map('intval', explode(':', $value));
 
         return ($hours * 60) + $minutes;
-    }
-
-    private function normalizedClosingTime(): string
-    {
-        $configured = trim((string) config('tfn.hub_closing_time', '18:00'));
-
-        if (preg_match('/^(?:[01]\d|2[0-3]):[0-5]\d$/', $configured) === 1) {
-            return $configured;
-        }
-
-        return '18:00';
     }
 }

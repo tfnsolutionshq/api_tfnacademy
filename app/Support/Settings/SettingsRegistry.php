@@ -13,7 +13,7 @@ use Illuminate\Validation\Rule;
  */
 final class SettingsRegistry
 {
-    public const GROUPS = ['profile', 'branding', 'features', 'scholarships', 'certificates'];
+    public const GROUPS = ['profile', 'branding', 'features', 'scholarships', 'certificates', 'hub'];
 
     /**
      * @return array<string, array{group: string, type: SettingType, rules: list<mixed>, default: mixed, description: string}>
@@ -69,6 +69,15 @@ final class SettingsRegistry
             'default' => true,
             'description' => 'Certificate rule: capstone must be approved',
         ];
+
+        foreach (['opening_time' => '08:00', 'closing_time' => '18:00'] as $name => $default) {
+            $definitions["hub.{$name}"] = [
+                'type' => SettingType::String,
+                'rules' => ['required', 'date_format:H:i'],
+                'default' => $default,
+                'description' => 'TFN Hub '.str_replace('_', ' ', $name),
+            ];
+        }
 
         return self::withGroups($definitions);
     }

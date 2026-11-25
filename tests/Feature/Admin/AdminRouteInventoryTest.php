@@ -9,6 +9,8 @@ use App\Models\ClassSession;
 use App\Models\Cohort;
 use App\Models\DataExport;
 use App\Models\Enrolment;
+use App\Models\HubBooking;
+use App\Models\HubSpace;
 use App\Models\InboxRequest;
 use App\Models\MediaAsset;
 use App\Models\Payment;
@@ -94,6 +96,8 @@ function resolvedAdminRequest(RoutingRoute $route): array
         '{notification}' => fake()->uuid(),
         '{programme}' => $programme->id,
         '{level}' => $level->id,
+        '{space}' => (HubSpace::query()->first() ?? HubSpace::factory()->create())->id,
+        '{booking}' => (HubBooking::query()->first() ?? HubBooking::factory()->create())->id,
         '{certificate}' => (Certificate::query()->first() ?? Certificate::factory()->create(['programme_id' => $programme->id]))->id,
         '{certification}' => (Certification::query()->first() ?? Certification::factory()->create())->id,
         '{version}' => $version->id,

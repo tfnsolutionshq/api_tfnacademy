@@ -45,7 +45,7 @@ test('computes end_date accurately across all plans including 31 Jan month-end c
     'monthly 31 Jan + 1 month leap year clamps to 29 Feb - 1 day' => ['monthly', 1, '2028-01-31', '09:00', '2028-02-28', '18:00'],
     'monthly 1 Mar + 1 month' => ['monthly', 1, '2026-03-01', '09:00', '2026-03-31', '18:00'],
     'monthly 31 May + 1 month clamps to 30 Jun - 1 day' => ['monthly', 1, '2026-05-31', '09:00', '2026-06-29', '18:00'],
-    'annual 1 Jan + 1 year' => ['annual', 1, '2026-01-10', '09:00', '2027-01-09', '18:00'],
+    'annual 1 Jan + 1 year' => ['annual', 1, '2026-01-10', '10:00', '2027-01-09', '18:00'],
     'annual 29 Feb leap day + 1 year clamps to 28 Feb - 1 day' => ['annual', 1, '2028-02-29', '09:00', '2029-02-27', '18:00'],
     'annual 28 Feb + 1 leap year' => ['annual', 1, '2027-02-28', '09:00', '2028-02-27', '18:00'],
     'annual 5 units max' => ['annual', 5, '2026-06-15', '08:30', '2031-06-14', '18:00'],

@@ -14,6 +14,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 /**
  * @property array{
  *   address: string,
+ *   opening_time: string,
  *   closing_time: string,
  *   currency: string,
  *   plans: Collection<int, HubPlanConfig>,
@@ -30,6 +31,7 @@ class HubOverviewResource extends JsonResource
     {
         return [
             'address' => $this->resource['address'],
+            'opening_time' => $this->resource['opening_time'],
             'closing_time' => $this->resource['closing_time'],
             'currency' => $this->resource['currency'],
             'plans' => HubPlanResource::collection($this->resource['plans'])->resolve($request),

@@ -17,6 +17,7 @@ use App\Models\Programme;
 use App\Models\Setting;
 use App\Models\Testimonial;
 use App\Support\HomeCache;
+use App\Support\HubHours;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 
@@ -92,7 +93,7 @@ final class GetHomeAggregate
                     'testimonials' => TestimonialResource::collection($testimonials)->resolve($request),
                     'hub_teaser' => [
                         'address' => $hubAddress,
-                        'closing_time' => (string) config('tfn.hub_closing_time', '18:00'),
+                        'closing_time' => HubHours::current()['closing_time'],
                         'currency' => $currency,
                         'spaces' => HubSpaceResource::collection($hubSpaces)->resolve($request),
                         'amenities' => HubAmenityResource::collection($hubAmenities)->resolve($request),

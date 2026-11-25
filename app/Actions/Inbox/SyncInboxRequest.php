@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Actions\Inbox;
 
 use App\Models\Application;
+use App\Models\HubBooking;
 use App\Models\InboxRequest;
 use Illuminate\Database\Eloquent\Model;
 
@@ -24,6 +25,10 @@ final class SyncInboxRequest
     {
         // Recorded by staff for an existing student, so nobody wrote in.
         if ($source instanceof Application && $source->consent_version === Application::CONSENT_ADMIN_RECORDED) {
+            return null;
+        }
+
+        if ($source instanceof HubBooking && $source->created_by !== null) {
             return null;
         }
 

@@ -14,6 +14,8 @@ use App\Http\Controllers\Api\V1\Admin\Finance\FinanceController;
 use App\Http\Controllers\Api\V1\Admin\Finance\PaymentController;
 use App\Http\Controllers\Api\V1\Admin\Finance\PaymentExportController;
 use App\Http\Controllers\Api\V1\Admin\Finance\PromoCodeController;
+use App\Http\Controllers\Api\V1\Admin\Hub\HubBookingController;
+use App\Http\Controllers\Api\V1\Admin\Hub\HubSpaceController;
 use App\Http\Controllers\Api\V1\Admin\Inbox\InboxController;
 use App\Http\Controllers\Api\V1\Admin\NotificationController;
 use App\Http\Controllers\Api\V1\Admin\PingController;
@@ -400,6 +402,58 @@ Route::prefix('scholarship-applications')->name('scholarship-applications.')->gr
         Route::post('/decline', [ScholarshipApplicationController::class, 'decline'])
             ->middleware('can:scholarship-applications.decide')
             ->name('decline');
+    });
+});
+
+// TFN Hub
+Route::prefix('hub')->name('hub.')->group(function (): void {
+    Route::get('/overview', [HubSpaceController::class, 'overview'])
+        ->middleware('can:hub-bookings.view-any')
+        ->name('overview');
+    Route::get('/hours', [HubSpaceController::class, 'hours'])
+        ->middleware('can:hub-bookings.view-any')
+        ->name('hours.show');
+    Route::put('/hours', [HubSpaceController::class, 'updateHours'])
+        ->middleware('can:hub-spaces.manage')
+        ->name('hours.update');
+    Route::get('/spaces', [HubSpaceController::class, 'index'])
+        ->middleware('can:hub-bookings.view-any')
+        ->name('spaces.index');
+    Route::patch('/spaces/{space}', [HubSpaceController::class, 'update'])
+        ->whereUuid('space')
+        ->middleware('can:hub-spaces.manage')
+        ->name('spaces.update');
+    Route::put('/spaces/{space}/rates', [HubSpaceController::class, 'rates'])
+        ->whereUuid('space')
+        ->middleware('can:hub-pricing.manage')
+        ->name('spaces.rates');
+
+    Route::get('/bookings', [HubBookingController::class, 'index'])
+        ->middleware('can:hub-bookings.view-any')
+        ->name('bookings.index');
+    Route::post('/bookings', [HubBookingController::class, 'store'])
+        ->middleware('can:hub-bookings.create')
+        ->name('bookings.store');
+
+    Route::prefix('bookings/{booking}')->whereUuid('booking')->name('bookings.')->group(function (): void {
+        Route::get('/', [HubBookingController::class, 'show'])
+            ->middleware('can:hub-bookings.view')
+            ->name('show');
+        Route::post('/confirm', [HubBookingController::class, 'confirm'])
+            ->middleware('can:hub-bookings.confirm')
+            ->name('confirm');
+        Route::post('/decline', [HubBookingController::class, 'decline'])
+            ->middleware('can:hub-bookings.cancel')
+            ->name('decline');
+        Route::post('/check-in', [HubBookingController::class, 'checkIn'])
+            ->middleware('can:hub-bookings.confirm')
+            ->name('check-in');
+        Route::post('/complete', [HubBookingController::class, 'complete'])
+            ->middleware('can:hub-bookings.confirm')
+            ->name('complete');
+        Route::post('/mark-paid', [HubBookingController::class, 'markPaid'])
+            ->middleware('can:hub-bookings.record-payment')
+            ->name('mark-paid');
     });
 });
 

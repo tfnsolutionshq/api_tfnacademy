@@ -64,7 +64,10 @@ return [
     'hub' => [
         'label' => 'TFN Hub',
         'read' => ['hub-bookings.view-any', 'hub-bookings.view', 'hub-bookings.export'],
-        'write' => ['hub-spaces.manage', 'hub-pricing.manage', 'hub-bookings.confirm', 'hub-bookings.cancel'],
+        'write' => [
+            'hub-spaces.manage', 'hub-pricing.manage', 'hub-bookings.confirm', 'hub-bookings.cancel',
+            'hub-bookings.create', 'hub-bookings.record-payment',
+        ],
         'delete' => [],
     ],
     'website' => [

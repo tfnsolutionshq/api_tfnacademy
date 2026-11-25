@@ -7,6 +7,7 @@ namespace App\Console\Commands;
 use App\Actions\Inbox\DescribeSubmission;
 use App\Actions\Inbox\SyncInboxRequest;
 use App\Models\Application;
+use App\Models\HubBooking;
 use App\Models\InboxRequest;
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Builder;
@@ -36,6 +37,7 @@ class BackfillInboxCommand extends Command
                     ->select('source_id'))
                 ->when($class === Application::class, static fn (Builder $query) => $query
                     ->where('consent_version', '!=', Application::CONSENT_ADMIN_RECORDED))
+                ->when($class === HubBooking::class, static fn (Builder $query) => $query->whereNull('created_by'))
                 ->orderBy($model->getKeyName())
                 ->lazyById(200)
                 ->each(static function (Model $source) use ($sync, $dryRun, &$count): void {
