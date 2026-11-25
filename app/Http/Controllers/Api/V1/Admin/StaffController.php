@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\V1\Admin;
 
+use App\Actions\Admin\People\SendAccountLink;
 use App\Actions\Admin\Staff\CreateStaff;
 use App\Actions\Admin\Staff\DeleteStaff;
 use App\Actions\Admin\Staff\ListStaff;
@@ -15,6 +16,7 @@ use App\Http\Requests\Admin\Staff\SyncStaffRolesRequest;
 use App\Http\Requests\Admin\Staff\UpdateStaffRequest;
 use App\Http\Resources\Admin\StaffResource;
 use App\Models\User;
+use App\Notifications\StaffInvitationNotification;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -76,6 +78,16 @@ class StaffController extends AdminController
     public function activate(Request $request, User $staff, SetStaffActive $setStaffActive): StaffResource
     {
         return new StaffResource($setStaffActive->handle($this->actor($request), $staff, true));
+    }
+
+    /**
+     * Email a new set-password link to a staff member who has not set one. Requires permission: users.update.
+     */
+    public function resendInvite(Request $request, User $staff, SendAccountLink $link): StaffResource
+    {
+        $link->invite($this->actor($request), $staff, 'staff', static fn (string $token): StaffInvitationNotification => new StaffInvitationNotification($token));
+
+        return new StaffResource($staff->load('roles'));
     }
 
     /**

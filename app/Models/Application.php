@@ -55,6 +55,9 @@ class Application extends Model
     /** @use HasFactory<ApplicationFactory> */
     use HasFactory, HasUuids, Notifiable, SoftDeletes;
 
+    /** `consent_version` of applications an admin recorded for a student; they are not inbox requests. */
+    public const CONSENT_ADMIN_RECORDED = 'admin-recorded';
+
     /**
      * @var list<string>
      */

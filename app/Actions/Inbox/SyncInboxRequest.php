@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\Inbox;
 
+use App\Models\Application;
 use App\Models\InboxRequest;
 use Illuminate\Database\Eloquent\Model;
 
@@ -21,6 +22,11 @@ final class SyncInboxRequest
      */
     public function create(Model $source): ?InboxRequest
     {
+        // Recorded by staff for an existing student, so nobody wrote in.
+        if ($source instanceof Application && $source->consent_version === Application::CONSENT_ADMIN_RECORDED) {
+            return null;
+        }
+
         if ($this->find($source) !== null) {
             return null;
         }

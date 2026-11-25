@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace App\Actions\Enrolments;
 
+use App\Actions\Students\LinkStudentEnrolments;
 use App\Enums\ApplicationStatus;
 use App\Enums\EnrolmentStatus;
 use App\Enums\SeatReservationStatus;
 use App\Models\Application;
 use App\Models\Enrolment;
 use App\Models\SeatReservation;
+use App\Models\User;
 
 /**
  * Derives an application's enrolment from its seat reservations (the source of truth for seats).
@@ -55,6 +57,12 @@ final class SyncEnrolmentFromSeats
             'cohort_id' => $cohortId,
             'status' => $status,
         ]);
+
+        // One email is one student account: attach to it if it already exists.
+        $enrolment->user_id ??= User::query()
+            ->students()
+            ->whereRaw('LOWER(email) = ?', [LinkStudentEnrolments::normalise($application->email)])
+            ->first()?->id;
 
         if ($status === EnrolmentStatus::Active && $enrolment->activated_at === null) {
             $enrolment->activated_at = $converted->converted_at ?? now('UTC');

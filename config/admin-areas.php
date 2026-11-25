@@ -103,7 +103,13 @@ return [
         'delete' => [],
     ],
     'people' => [
-        'label' => 'People',
+        'label' => 'Students and facilitators',
+        'read' => ['students.view-any', 'students.view', 'facilitators.view-any', 'facilitators.view'],
+        'write' => ['students.create', 'students.update', 'facilitators.create', 'facilitators.update'],
+        'delete' => [],
+    ],
+    'staff' => [
+        'label' => 'Staff accounts',
         'read' => ['users.view-any', 'users.view'],
         'write' => ['users.create', 'users.update', 'users.assign-roles'],
         'delete' => ['users.delete'],

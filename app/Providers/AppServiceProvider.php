@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use App\Actions\Inbox\DescribeSubmission;
+use App\Models\Application as ApplicationRecord;
 use App\Models\BlogCategory;
 use App\Models\BlogPost;
 use App\Models\Certification;
@@ -28,6 +29,7 @@ use App\Observers\HomeCacheObserver;
 use App\Observers\InboxSourceObserver;
 use App\Observers\PaymentObserver;
 use App\Observers\ProgrammeCacheObserver;
+use App\Observers\StudentAccountObserver;
 use App\Services\Payments\FakeGateway;
 use App\Services\Payments\PaymentGateway;
 use App\Services\Payments\PaystackGateway;
@@ -87,6 +89,8 @@ class AppServiceProvider extends ServiceProvider
 
         // Admin API: `{staff}` resolves only users holding a non-student role.
         Route::bind('staff', static fn (string $value): User => User::query()->staff()->findOrFail($value));
+        Route::bind('student', static fn (string $value): User => User::query()->students()->findOrFail($value));
+        Route::bind('instructor', static fn (string $value): User => User::query()->facilitators()->findOrFail($value));
 
         $this->configureRateLimiting();
         $this->registerObservers();
@@ -96,6 +100,7 @@ class AppServiceProvider extends ServiceProvider
     {
         SeatReservation::observe(EnrolmentSyncObserver::class);
         Payment::observe(PaymentObserver::class);
+        ApplicationRecord::observe(StudentAccountObserver::class);
 
         foreach (DescribeSubmission::SOURCES as $source) {
             $source::observe(InboxSourceObserver::class);

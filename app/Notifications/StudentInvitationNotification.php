@@ -11,7 +11,7 @@ use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
 /**
- * Invites an auto-created student to set their password after award or admin-created enrolment.
+ * Invites a new student account to set its password (paid, awarded or admin-created students).
  */
 final class StudentInvitationNotification extends Notification implements ShouldQueue
 {
@@ -19,7 +19,7 @@ final class StudentInvitationNotification extends Notification implements Should
 
     public function __construct(
         private readonly string $token,
-        private readonly Application $application,
+        private readonly ?Application $application = null,
     ) {}
 
     /**
@@ -35,13 +35,16 @@ final class StudentInvitationNotification extends Notification implements Should
         $email = (string) data_get($notifiable, 'email');
         $url = rtrim((string) config('app.frontend_url'), '/').'/password-reset/'.$this->token.'?email='.urlencode($email);
 
-        $programmeName = $this->application->programme->name ?? 'TFN Academy';
+        $programmeName = $this->application?->programme->name;
+        $context = $programmeName !== null
+            ? sprintf('A student account has been created for you in connection with your %s application.', $programmeName)
+            : 'A student account has been created for you at TFN Academy.';
 
         return (new MailMessage)
             ->subject('Your TFN Academy student account')
-            ->greeting(sprintf('Welcome, %s!', $this->application->name))
-            ->line(sprintf('A student account has been created for you in connection with your %s application.', $programmeName))
-            ->line('Set your password to access your student portal and track your application.')
+            ->greeting(sprintf('Welcome, %s!', (string) data_get($notifiable, 'name')))
+            ->line($context)
+            ->line('Set your password to access your student portal.')
             ->action('Set your password', $url)
             ->line('This link expires in 60 minutes. If it has expired, use "Forgot password" on the sign-in page.');
     }

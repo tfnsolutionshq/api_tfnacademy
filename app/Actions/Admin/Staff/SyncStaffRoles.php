@@ -45,6 +45,11 @@ final class SyncStaffRoles
                 throw new ConflictHttpException('You cannot remove your own super-admin role.');
             }
 
+            // `student` is not a staff role and cannot be sent here, so changing staff roles must not drop it.
+            if (in_array('student', $before, true)) {
+                $roles[] = 'student';
+            }
+
             $staff->syncRoles($roles);
 
             $after = collect($roles)->sort()->values()->all();

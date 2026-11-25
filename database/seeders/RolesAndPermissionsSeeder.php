@@ -24,6 +24,9 @@ class RolesAndPermissionsSeeder extends Seeder
             // admin API access marker (staff pass; see AdminAccessSeeder)
             'admin.access',
 
+            // students and facilitators
+            ...AdminPeoplePermissionsSeeder::newPermissions(),
+
             // users
             'users.view-any',
             'users.view',
@@ -214,6 +217,7 @@ class RolesAndPermissionsSeeder extends Seeder
 
             'admissions-officer' => [
                 'admin.access',
+                ...AdminPeoplePermissionsSeeder::newPermissions(),
                 'applications.view-any',
                 'applications.view',
                 'applications.update',

@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 
 /**
- * Activates or deactivates a staff account. Deactivation revokes every API token immediately.
+ * Activates or deactivates an account (staff, or a student/facilitator named by `$subject`). Deactivation revokes every API token immediately.
  */
 final class SetStaffActive
 {
@@ -21,9 +21,9 @@ final class SetStaffActive
         private readonly UnassignFacilitator $facilitators,
     ) {}
 
-    public function handle(User $actor, User $staff, bool $active): User
+    public function handle(User $actor, User $staff, bool $active, string $subject = 'staff'): User
     {
-        return DB::transaction(function () use ($actor, $staff, $active): User {
+        return DB::transaction(function () use ($actor, $staff, $active, $subject): User {
             $staff = User::query()->whereKey($staff->getKey())->lockForUpdate()->firstOrFail();
 
             if ($staff->is_active === $active) {
@@ -47,10 +47,10 @@ final class SetStaffActive
 
             $this->audit->record(
                 actor: $actor,
-                action: $active ? 'staff.activated' : 'staff.deactivated',
+                action: $subject.($active ? '.activated' : '.deactivated'),
                 target: $staff,
                 metadata: ['email' => $staff->email],
-                text: ($active ? 'Activated' : 'Deactivated')." staff account for {$staff->name}",
+                text: ($active ? 'Activated' : 'Deactivated')." {$subject} account for {$staff->name}",
             );
 
             return $staff->load('roles');

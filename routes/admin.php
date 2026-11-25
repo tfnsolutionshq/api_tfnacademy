@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\V1\Admin\Admissions\AdmissionsController;
 use App\Http\Controllers\Api\V1\Admin\Cohorts\CohortController;
 use App\Http\Controllers\Api\V1\Admin\Cohorts\FacilitatorController;
 use App\Http\Controllers\Api\V1\Admin\Cohorts\MemberController;
+use App\Http\Controllers\Api\V1\Admin\Facilitators\FacilitatorController as PeopleFacilitatorController;
 use App\Http\Controllers\Api\V1\Admin\FileController;
 use App\Http\Controllers\Api\V1\Admin\Finance\FinanceController;
 use App\Http\Controllers\Api\V1\Admin\Finance\PaymentController;
@@ -23,6 +24,7 @@ use App\Http\Controllers\Api\V1\Admin\Scholarships\ScholarshipApplicationControl
 use App\Http\Controllers\Api\V1\Admin\Sessions\SessionController;
 use App\Http\Controllers\Api\V1\Admin\SettingsController;
 use App\Http\Controllers\Api\V1\Admin\StaffController;
+use App\Http\Controllers\Api\V1\Admin\Students\StudentController;
 use App\Models\InboxRequest;
 use Illuminate\Support\Facades\Route;
 
@@ -131,6 +133,10 @@ Route::prefix('staff')->name('staff.')->group(function (): void {
         ->whereUuid('staff')
         ->middleware('can:update,staff')
         ->name('activate');
+    Route::post('/{staff}/resend-invite', [StaffController::class, 'resendInvite'])
+        ->whereUuid('staff')
+        ->middleware('can:update,staff')
+        ->name('resend-invite');
     Route::put('/{staff}/roles', [StaffController::class, 'syncRoles'])
         ->whereUuid('staff')
         ->middleware('can:assignRoles,staff')
@@ -204,10 +210,61 @@ Route::prefix('programmes')->name('programmes.')->group(function (): void {
     });
 });
 
-// Facilitator candidates
-Route::get('/facilitators', [FacilitatorController::class, 'index'])
-    ->middleware('can:cohorts.update')
-    ->name('facilitators.index');
+// Students
+Route::prefix('students')->name('students.')->group(function (): void {
+    Route::get('/', [StudentController::class, 'index'])
+        ->middleware('can:students.view-any')
+        ->name('index');
+    Route::post('/', [StudentController::class, 'store'])
+        ->middleware('can:students.create')
+        ->name('store');
+
+    Route::prefix('{student}')->whereUuid('student')->group(function (): void {
+        Route::get('/', [StudentController::class, 'show'])
+            ->middleware('can:students.view')
+            ->name('show');
+        Route::post('/enrolments', [StudentController::class, 'enrol'])
+            ->middleware(['can:students.update', 'can:cohorts.manage-seats'])
+            ->name('enrolments.store');
+        Route::post('/reset-password', [StudentController::class, 'resetPassword'])
+            ->middleware('can:students.update')
+            ->name('reset-password');
+        Route::post('/activate', [StudentController::class, 'activate'])
+            ->middleware('can:students.update')
+            ->name('activate');
+        Route::post('/deactivate', [StudentController::class, 'deactivate'])
+            ->middleware('can:students.update')
+            ->name('deactivate');
+    });
+});
+
+// Facilitators. `{instructor}` because `{facilitator}` is already a plain id on the cohort routes.
+Route::prefix('facilitators')->name('facilitators.')->group(function (): void {
+    Route::get('/', [PeopleFacilitatorController::class, 'index'])
+        ->middleware('can:facilitators.view-any')
+        ->name('index');
+    Route::post('/', [PeopleFacilitatorController::class, 'store'])
+        ->middleware('can:facilitators.create')
+        ->name('store');
+
+    Route::prefix('{instructor}')->whereUuid('instructor')->group(function (): void {
+        Route::get('/', [PeopleFacilitatorController::class, 'show'])
+            ->middleware('can:facilitators.view')
+            ->name('show');
+        Route::post('/resend-invite', [PeopleFacilitatorController::class, 'resendInvite'])
+            ->middleware('can:facilitators.update')
+            ->name('resend-invite');
+        Route::post('/activate', [PeopleFacilitatorController::class, 'activate'])
+            ->middleware('can:facilitators.update')
+            ->name('activate');
+        Route::post('/deactivate', [PeopleFacilitatorController::class, 'deactivate'])
+            ->middleware('can:facilitators.update')
+            ->name('deactivate');
+        Route::post('/assignments', [PeopleFacilitatorController::class, 'assign'])
+            ->middleware(['can:facilitators.update', 'can:cohorts.update'])
+            ->name('assignments.store');
+    });
+});
 
 // Cohorts, their facilitators, members and sessions
 Route::prefix('cohorts')->name('cohorts.')->group(function (): void {

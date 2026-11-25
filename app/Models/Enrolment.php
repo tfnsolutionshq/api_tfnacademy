@@ -50,6 +50,14 @@ class Enrolment extends Model
     }
 
     /**
+     * @return BelongsTo<Programme, $this>
+     */
+    public function programme(): BelongsTo
+    {
+        return $this->belongsTo(Programme::class);
+    }
+
+    /**
      * @return BelongsTo<Cohort, $this>
      */
     public function cohort(): BelongsTo

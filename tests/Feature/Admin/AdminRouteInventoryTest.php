@@ -96,6 +96,9 @@ function resolvedAdminRequest(RoutingRoute $route): array
         '{session}' => $session->id,
         '{enrolment}' => $enrolment->id,
         '{facilitator}' => $staff->id,
+        '{student}' => (User::query()->students()->first() ?? userWithRole('student'))->id,
+        '{instructor}' => (User::query()->facilitators()->where('email', 'inventory-instructor@example.com')->first()
+            ?? userWithRole('instructor', ['email' => 'inventory-instructor@example.com']))->id,
         '{application}' => $application->id,
         '{inboxRequest}' => InboxRequest::query()->firstOrFail()->id,
         '{action}' => 'approve',
