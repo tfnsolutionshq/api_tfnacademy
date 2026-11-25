@@ -115,4 +115,12 @@ return [
         'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),
     ],
 
+    // Shared email layout. The admin settings (academy name, primary colour) override these.
+    'brand' => [
+        'name' => env('MAIL_BRAND_NAME', 'TFN Academy'),
+        'color' => env('MAIL_BRAND_COLOR', '#0f172a'),
+        // A publicly reachable image. Left empty, the header shows the name as text.
+        'logo_url' => env('MAIL_BRAND_LOGO_URL'),
+    ],
+
 ];
