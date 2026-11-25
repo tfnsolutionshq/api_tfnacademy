@@ -113,7 +113,7 @@ final class MarkPaymentPaid
                 ], static fn (mixed $v): bool => $v !== null),
             ]);
 
-            $this->convertSeat($lockedPayment, $application, $resolvedPaidAt);
+            $seatPlaced = $this->convertSeat($lockedPayment, $application, $resolvedPaidAt);
 
             if (! in_array($application->status, [ApplicationStatus::Paid, ApplicationStatus::Enrolled], true)) {
                 if ($application->status !== ApplicationStatus::AwaitingPayment) {
@@ -127,9 +127,21 @@ final class MarkPaymentPaid
                     );
                 }
 
-                $this->transitionApplicationStatus->handle(
+                $application = $this->transitionApplicationStatus->handle(
                     $application,
                     ApplicationStatus::Paid,
+                    $actor,
+                    null,
+                    $ipAddress,
+                    $userAgent,
+                );
+            }
+
+            // Per spec §4: preferred cohort with free seats → Active (Enrolled) immediately.
+            if ($seatPlaced && $application->status === ApplicationStatus::Paid) {
+                $this->transitionApplicationStatus->handle(
+                    $application,
+                    ApplicationStatus::Enrolled,
                     $actor,
                     null,
                     $ipAddress,
@@ -197,7 +209,7 @@ final class MarkPaymentPaid
         Payment $payment,
         Application $application,
         CarbonImmutable $convertedAt,
-    ): void {
+    ): bool {
         $reservation = SeatReservation::query()
             ->where('payment_id', $payment->id)
             ->where('status', SeatReservationStatus::Held)
@@ -229,11 +241,11 @@ final class MarkPaymentPaid
                 'converted_at' => $convertedAt,
             ]);
 
-            return;
+            return true;
         }
 
         if ($application->cohort_id === null) {
-            return;
+            return false;
         }
 
         $alreadyConverted = SeatReservation::query()
@@ -243,7 +255,7 @@ final class MarkPaymentPaid
             ->exists();
 
         if ($alreadyConverted) {
-            return;
+            return true;
         }
 
         /** @var Cohort $cohort */
@@ -266,5 +278,7 @@ final class MarkPaymentPaid
             'status' => SeatReservationStatus::Converted,
             'converted_at' => $convertedAt,
         ]);
+
+        return true;
     }
 }

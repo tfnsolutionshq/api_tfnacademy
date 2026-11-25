@@ -32,7 +32,7 @@ use Illuminate\Notifications\Notifiable;
  * @property StartingPoint $starting_point
  * @property string $name
  * @property string $gender
- * @property CarbonInterface $dob
+ * @property CarbonInterface|null $dob
  * @property string|null $guardian_name
  * @property string|null $guardian_phone
  * @property string $email

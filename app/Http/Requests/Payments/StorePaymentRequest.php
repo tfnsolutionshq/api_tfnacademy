@@ -44,7 +44,7 @@ class StorePaymentRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'method' => ['required', 'string', Rule::enum(PaymentMethod::class)],
+            'method' => ['required', 'string', Rule::in([PaymentMethod::Online->value, PaymentMethod::Transfer->value])],
             'promo_code' => ['nullable', 'string', 'max:50'],
             'callback_url' => ['nullable', 'url:http,https', 'max:500'],
             'email' => ['nullable', 'string', 'max:255', new EmailAddress],

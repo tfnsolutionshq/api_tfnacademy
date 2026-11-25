@@ -45,10 +45,17 @@ final class ApplicantPaymentConfirmedNotification extends Notification implement
             ->greeting(sprintf('Hello %s,', $this->application->name))
             ->line(sprintf('Your payment of %s for %s has been confirmed.', $amountFormatted, $programmeName))
             ->line(sprintf('Payment Reference: %s', $this->payment->reference))
-            ->line(sprintf('Application Reference: %s', $this->application->reference))
-            ->line('Your seat in the cohort is now confirmed.');
+            ->line(sprintf('Application Reference: %s', $this->application->reference));
 
-        if ($this->whatsappLink !== null && $this->whatsappLink !== '' && $this->whatsappLink !== 'PLACEHOLDER') {
+        $hasCohort = $this->application->cohort_id !== null;
+
+        if ($hasCohort) {
+            $mail->line('Your seat in the cohort is now confirmed.');
+        } else {
+            $mail->line('Your payment has been received. Our admissions team will assign you to a cohort shortly and you will receive a confirmation email.');
+        }
+
+        if ($hasCohort && $this->whatsappLink !== null && $this->whatsappLink !== '' && $this->whatsappLink !== 'PLACEHOLDER') {
             $mail->line('Join your cohort WhatsApp community using the link below:')
                 ->action('Join Cohort WhatsApp Group', $this->whatsappLink);
         }

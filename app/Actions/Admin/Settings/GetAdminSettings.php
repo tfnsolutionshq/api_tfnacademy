@@ -24,8 +24,8 @@ final class GetAdminSettings
             ->get()
             ->keyBy('key');
 
+        /** @var array<string, array<string, mixed>> $grouped */
         $grouped = array_fill_keys(SettingsRegistry::GROUPS, []);
-
         foreach ($definitions as $key => $definition) {
             [$group, $name] = explode('.', $key, 2);
             $row = $stored->get($key);

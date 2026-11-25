@@ -46,6 +46,24 @@ final class ReserveSeat
                 throw new ConflictHttpException('A seat has already been confirmed for this application.');
             }
 
+            // Adopt an admin-created hold (no payment) so this payment takes ownership.
+            $existingHold = SeatReservation::query()
+                ->where('application_id', $application->id)
+                ->where('cohort_id', $lockedCohort->id)
+                ->whereNull('payment_id')
+                ->where('status', SeatReservationStatus::Held)
+                ->lockForUpdate()
+                ->first();
+
+            if ($existingHold !== null) {
+                $existingHold->update([
+                    'payment_id' => $payment?->id,
+                    'expires_at' => $expiresAt,
+                ]);
+
+                return $existingHold;
+            }
+
             if ($lockedCohort->seats_available <= 0) {
                 throw new ConflictHttpException('No seats are currently available in this cohort.');
             }

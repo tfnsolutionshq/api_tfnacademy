@@ -161,7 +161,7 @@ test('end-to-end enrolment journey: browse -> apply -> promo -> transfer -> tran
     $cohort->refresh();
 
     expect($onlinePayment->status)->toBe(PaymentStatus::Paid)
-        ->and($app2->status)->toBe(ApplicationStatus::Paid)
+        ->and($app2->status)->toBe(ApplicationStatus::Enrolled)
         ->and($cohort->seats_reserved)->toBe(1)
         ->and($cohort->seats_taken)->toBe(1)
         ->and($cohort->seats_available)->toBe($initialSeats - 2)

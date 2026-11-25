@@ -6,6 +6,7 @@ use App\Models\AuditLog;
 use App\Models\Permission;
 use App\Models\Role;
 use App\Models\User;
+use Database\Seeders\AdminAdmissionsPermissionsSeeder;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Routing\Route;
@@ -76,6 +77,7 @@ function seedRolesAndPermissions(): void
 {
     if (Role::query()->doesntExist()) {
         app(RolesAndPermissionsSeeder::class)->run();
+        AdminAdmissionsPermissionsSeeder::grant();
     }
 }
 

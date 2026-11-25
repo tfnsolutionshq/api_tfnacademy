@@ -20,6 +20,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  *
  * @property string $id
  * @property string $code
+ * @property string $kind
+ * @property string|null $bound_email
+ * @property string|null $application_id
  * @property PromoCodeType $type
  * @property int $value
  * @property string|null $label
@@ -39,6 +42,9 @@ class PromoCode extends Model
      */
     protected $fillable = [
         'code',
+        'kind',
+        'bound_email',
+        'application_id',
         'type',
         'value',
         'label',

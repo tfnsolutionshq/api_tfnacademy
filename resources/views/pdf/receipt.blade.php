@@ -134,7 +134,12 @@
         <table>
             <tr>
                 <th>Payment Method</th>
-                <td>{{ $payment->method->value === 'transfer' ? 'Bank Transfer' : 'Online Gateway' }}</td>
+                <td>@switch($payment->method->value)
+                    @case('transfer') Bank Transfer @break
+                    @case('cash') Cash @break
+                    @case('scholarship_full') Scholarship (full) @break
+                    @default Online Gateway
+                @endswitch</td>
             </tr>
             <tr>
                 <th>Payment Status</th>

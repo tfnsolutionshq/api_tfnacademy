@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Models\Application;
 use App\Models\ClassSession;
 use App\Models\Cohort;
 use App\Models\Enrolment;
@@ -72,6 +73,7 @@ function resolvedAdminRequest(RoutingRoute $route): array
     ]);
 
     $cohort = Cohort::query()->first() ?? Cohort::factory()->create();
+    $application = Application::query()->first() ?? Application::factory()->create(['programme_id' => $cohort->programme_id]);
     $programme = $cohort->programme()->firstOrFail();
     $level = ProgrammeLevel::query()->first() ?? ProgrammeLevel::factory()->create(['programme_id' => $programme->id]);
     $version = ProgrammeVersion::query()->firstOrCreate(['programme_id' => $programme->id, 'version' => 1], ['snapshot' => []]);
@@ -90,6 +92,7 @@ function resolvedAdminRequest(RoutingRoute $route): array
         '{session}' => $session->id,
         '{enrolment}' => $enrolment->id,
         '{facilitator}' => $staff->id,
+        '{application}' => $application->id,
     ];
 
     $uri = str_replace(array_keys($parameters), array_values($parameters), '/'.$route->uri());

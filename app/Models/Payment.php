@@ -38,6 +38,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property array<string, mixed>|null $gateway_payload
  * @property string|null $receipt_path
  * @property string|null $confirmed_by
+ * @property string|null $collected_by
+ * @property string|null $note
  */
 class Payment extends Model
 {
@@ -65,6 +67,8 @@ class Payment extends Model
         'gateway_payload',
         'receipt_path',
         'confirmed_by',
+        'collected_by',
+        'note',
     ];
 
     /**
@@ -114,6 +118,14 @@ class Payment extends Model
     public function confirmedBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'confirmed_by');
+    }
+
+    /**
+     * @return BelongsTo<User, $this>
+     */
+    public function collectedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'collected_by');
     }
 
     /**

@@ -1,0 +1,45 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Requests\Admin\Admissions;
+
+use App\Rules\NairaAmount;
+use App\Support\Money;
+use Illuminate\Foundation\Http\FormRequest;
+
+class RecordCashPaymentRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    protected function prepareForValidation(): void
+    {
+        // Keep raw amount string for validation; conversion happens in amountKobo().
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function rules(): array
+    {
+        return [
+            'amount' => ['required', new NairaAmount],
+            'note' => ['nullable', 'string', 'max:500'],
+        ];
+    }
+
+    public function amountKobo(): int
+    {
+        return Money::fromNairaString((string) $this->validated('amount'))->kobo();
+    }
+
+    public function note(): ?string
+    {
+        $note = $this->validated('note');
+
+        return is_string($note) && trim($note) !== '' ? trim($note) : null;
+    }
+}

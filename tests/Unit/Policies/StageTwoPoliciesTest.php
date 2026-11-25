@@ -35,7 +35,7 @@ test('stage 2 policies enforce granular permissions and allow super-admin', func
         ->and(Gate::forUser($admissions)->allows('viewAny', Application::class))->toBeTrue()
         ->and(Gate::forUser($admissions)->allows('changeStatus', $application))->toBeTrue()
         ->and(Gate::forUser($admissions)->allows('reviewScholarship', $application))->toBeTrue()
-        ->and(Gate::forUser($admissions)->allows('decideScholarship', $application))->toBeFalse()
+        ->and(Gate::forUser($admissions)->allows('decideScholarship', $application))->toBeTrue()
         ->and(Gate::forUser($support)->allows('view', $application))->toBeTrue()
         ->and(Gate::forUser($support)->allows('changeStatus', $application))->toBeFalse()
         ->and(Gate::forUser($superAdmin)->allows('update', $scholarship))->toBeTrue()

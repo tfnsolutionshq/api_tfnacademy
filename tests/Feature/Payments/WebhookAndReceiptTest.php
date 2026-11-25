@@ -135,7 +135,7 @@ test('valid webhook marks paid, converts seat, generates receipt, sends notifica
     expect($payment->status)->toBe(PaymentStatus::Paid)
         ->and($payment->paid_at)->not->toBeNull()
         ->and($payment->receipt_path)->not->toBeNull()
-        ->and($application->fresh()?->status)->toBe(ApplicationStatus::Paid)
+        ->and($application->fresh()?->status)->toBe(ApplicationStatus::Enrolled)
         ->and($cohort->fresh()?->seats_reserved)->toBe(0)
         ->and($cohort->fresh()?->seats_taken)->toBe(1)
         ->and($reservation->status)->toBe(SeatReservationStatus::Converted)

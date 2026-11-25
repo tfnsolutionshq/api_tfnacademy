@@ -13,7 +13,7 @@ use Illuminate\Validation\Rule;
  */
 final class SettingsRegistry
 {
-    public const GROUPS = ['profile', 'branding', 'features'];
+    public const GROUPS = ['profile', 'branding', 'features', 'scholarships'];
 
     /**
      * @return array<string, array{group: string, type: SettingType, rules: list<mixed>, default: mixed, description: string}>
@@ -40,6 +40,19 @@ final class SettingsRegistry
                 'description' => ucfirst($flag).' feature enabled',
             ];
         }
+
+        $definitions['scholarships.test_pass_mark'] = [
+            'type' => SettingType::Integer,
+            'rules' => ['required', 'integer', 'min:1', 'max:100'],
+            'default' => 70,
+            'description' => 'Aptitude test pass mark (percentage)',
+        ];
+        $definitions['scholarships.test_minutes'] = [
+            'type' => SettingType::Integer,
+            'rules' => ['required', 'integer', 'min:5', 'max:180'],
+            'default' => 45,
+            'description' => 'Aptitude test duration in minutes',
+        ];
 
         return self::withGroups($definitions);
     }

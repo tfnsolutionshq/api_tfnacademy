@@ -14,6 +14,10 @@ Schedule::command('payments:expire-windows')
     ->everyMinute()
     ->withoutOverlapping();
 
+Schedule::command('enrolments:expire-holds')
+    ->everyMinute()
+    ->withoutOverlapping();
+
 Schedule::command('blog:publish-scheduled')
     ->everyMinute()
     ->withoutOverlapping();

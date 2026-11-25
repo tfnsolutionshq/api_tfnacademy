@@ -111,6 +111,17 @@ test('every admin mutation route is accounted for as audited', function (): void
         'admin.cohorts.sessions.update' => 'SessionsTest',
         'admin.cohorts.sessions.destroy' => 'SessionsTest',
         'admin.cohorts.sessions.attendance' => 'SessionsTest',
+        'admin.admissions.allocate' => 'AdmissionsTest',
+        'admin.admissions.collect-cash' => 'AdmissionsTest',
+        'admin.admissions.mark-transfer-paid' => 'AdmissionsTest',
+        'admin.admissions.reassign-cohort' => 'AdmissionsTest',
+        'admin.admissions.remind' => 'AdmissionsTest',
+        'admin.admissions.renew-hold' => 'AdmissionsTest',
+        'admin.scholarship-applications.award' => 'ScholarshipsTest',
+        'admin.scholarship-applications.decline' => 'ScholarshipsTest',
+        'admin.scholarship-applications.score' => 'ScholarshipsTest',
+        'admin.scholarship-applications.send-test' => 'ScholarshipsTest',
+        'admin.scholarship-test.update' => 'ScholarshipsTest',
     ];
 
     $mutations = adminRoutes()

@@ -8,4 +8,6 @@ enum PaymentMethod: string
 {
     case Online = 'online';
     case Transfer = 'transfer';
+    case Cash = 'cash';
+    case ScholarshipFull = 'scholarship_full';
 }

@@ -50,7 +50,7 @@ return [
             'promo-codes.view-any',
         ],
         'write' => [
-            'payments.confirm-transfer', 'payments.refund',
+            'payments.confirm-transfer', 'payments.record-cash', 'payments.refund',
             'promo-codes.create', 'promo-codes.update',
         ],
         'delete' => ['promo-codes.delete'],

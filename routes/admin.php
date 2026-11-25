@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\Api\V1\Admin\ActivityController;
+use App\Http\Controllers\Api\V1\Admin\Admissions\AdmissionsController;
 use App\Http\Controllers\Api\V1\Admin\Cohorts\CohortController;
 use App\Http\Controllers\Api\V1\Admin\Cohorts\FacilitatorController;
 use App\Http\Controllers\Api\V1\Admin\Cohorts\MemberController;
@@ -12,6 +13,8 @@ use App\Http\Controllers\Api\V1\Admin\PingController;
 use App\Http\Controllers\Api\V1\Admin\Programmes\ProgrammeContentController;
 use App\Http\Controllers\Api\V1\Admin\Programmes\ProgrammeController;
 use App\Http\Controllers\Api\V1\Admin\RoleController;
+use App\Http\Controllers\Api\V1\Admin\Scholarships\AptitudeTestSettingsController;
+use App\Http\Controllers\Api\V1\Admin\Scholarships\ScholarshipApplicationController;
 use App\Http\Controllers\Api\V1\Admin\Sessions\SessionController;
 use App\Http\Controllers\Api\V1\Admin\SettingsController;
 use App\Http\Controllers\Api\V1\Admin\StaffController;
@@ -264,3 +267,67 @@ Route::prefix('cohorts')->name('cohorts.')->group(function (): void {
         });
     });
 });
+
+// Admissions queue management
+Route::prefix('admissions')->name('admissions.')->group(function (): void {
+    Route::get('/awaiting-payment', [AdmissionsController::class, 'awaitingPayment'])
+        ->middleware('can:applications.view-any')
+        ->name('awaiting-payment');
+    Route::get('/allocation-queue', [AdmissionsController::class, 'allocationQueue'])
+        ->middleware('can:applications.view-any')
+        ->name('allocation-queue');
+
+    Route::prefix('{application}')->whereUuid('application')->group(function (): void {
+        Route::post('/allocate', [AdmissionsController::class, 'allocate'])
+            ->middleware('can:cohorts.manage-seats')
+            ->name('allocate');
+        Route::post('/reassign-cohort', [AdmissionsController::class, 'reassignCohort'])
+            ->middleware('can:cohorts.manage-seats')
+            ->name('reassign-cohort');
+        Route::post('/remind', [AdmissionsController::class, 'remind'])
+            ->middleware('can:applications.update')
+            ->name('remind');
+        Route::post('/renew-hold', [AdmissionsController::class, 'renewHold'])
+            ->middleware('can:cohorts.manage-seats')
+            ->name('renew-hold');
+        Route::post('/collect-cash', [AdmissionsController::class, 'collectCash'])
+            ->middleware('can:payments.record-cash')
+            ->name('collect-cash');
+        Route::post('/mark-transfer-paid', [AdmissionsController::class, 'markTransferPaid'])
+            ->middleware('can:payments.confirm-transfer')
+            ->name('mark-transfer-paid');
+    });
+});
+
+// Scholarship applications
+Route::prefix('scholarship-applications')->name('scholarship-applications.')->group(function (): void {
+    Route::get('/', [ScholarshipApplicationController::class, 'index'])
+        ->middleware('can:scholarship-applications.view-any')
+        ->name('index');
+
+    Route::prefix('{application}')->whereUuid('application')->group(function (): void {
+        Route::get('/', [ScholarshipApplicationController::class, 'show'])
+            ->middleware('can:scholarship-applications.view')
+            ->name('show');
+        Route::post('/send-test', [ScholarshipApplicationController::class, 'sendTest'])
+            ->middleware('can:scholarship-applications.review')
+            ->name('send-test');
+        Route::post('/score', [ScholarshipApplicationController::class, 'score'])
+            ->middleware('can:scholarship-applications.review')
+            ->name('score');
+        Route::post('/award', [ScholarshipApplicationController::class, 'award'])
+            ->middleware('can:scholarship-applications.decide')
+            ->name('award');
+        Route::post('/decline', [ScholarshipApplicationController::class, 'decline'])
+            ->middleware('can:scholarship-applications.decide')
+            ->name('decline');
+    });
+});
+
+// Aptitude test settings
+Route::get('/scholarship-test', [AptitudeTestSettingsController::class, 'show'])
+    ->middleware('can:scholarships.view')
+    ->name('scholarship-test.show');
+Route::put('/scholarship-test', [AptitudeTestSettingsController::class, 'update'])
+    ->middleware('can:scholarships.update')
+    ->name('scholarship-test.update');
