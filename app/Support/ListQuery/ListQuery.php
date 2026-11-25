@@ -25,8 +25,27 @@ final class ListQuery
      */
     public static function paginate(Builder $query, Request $request, ListDefinition $definition): LengthAwarePaginator
     {
+        self::apply($query, $request, $definition);
+
         $max = (int) config('tfn.pagination.max', 100);
         $default = (int) config('tfn.pagination.default', 15);
+
+        $perPage = max(1, min($max, (int) ($request->query('per_page') ?? $default)));
+        $page = max(1, (int) ($request->query('page') ?? 1));
+
+        return $query->paginate(perPage: $perPage, page: $page)->withQueryString();
+    }
+
+    /**
+     * Validates the request against the definition and applies search, filters and sort (no pagination).
+     *
+     * @param  Builder<*>  $query
+     *
+     * @throws ValidationException
+     */
+    public static function apply(Builder $query, Request $request, ListDefinition $definition): void
+    {
+        $max = (int) config('tfn.pagination.max', 100);
 
         $rules = [
             'page' => ['nullable', 'integer', 'min:1'],
@@ -98,11 +117,6 @@ final class ListQuery
 
         // Deterministic tie-breaker so pages never overlap.
         $query->orderBy($query->getModel()->getQualifiedKeyName());
-
-        $perPage = max(1, min($max, (int) ($request->query('per_page') ?? $default)));
-        $page = max(1, (int) ($request->query('page') ?? 1));
-
-        return $query->paginate(perPage: $perPage, page: $page)->withQueryString();
     }
 
     private static function searchTerm(Request $request): ?string

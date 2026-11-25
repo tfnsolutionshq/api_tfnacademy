@@ -19,6 +19,7 @@ use App\Http\Controllers\Api\V1\Kids\KidsController;
 use App\Http\Controllers\Api\V1\Lookups\LookupsController;
 use App\Http\Controllers\Api\V1\Media\SiteSlotController;
 use App\Http\Controllers\Api\V1\Payments\PaymentController;
+use App\Http\Controllers\Api\V1\Payments\PaymentVerificationController;
 use App\Http\Controllers\Api\V1\Payments\PaystackWebhookController;
 use App\Http\Controllers\Api\V1\Payments\PromoCodeController;
 use App\Http\Controllers\Api\V1\Programmes\ProgrammeCategoryController;
@@ -167,6 +168,10 @@ Route::get('/payments/{reference}', [PaymentController::class, 'show'])
 Route::post('/payments/{reference}/transfer-made', [PaymentController::class, 'transferMade'])
     ->middleware('throttle:payment-init')
     ->name('api.v1.payments.transfer-made');
+
+Route::post('/payments/{reference}/verify', PaymentVerificationController::class)
+    ->middleware('throttle:application-lookup')
+    ->name('api.v1.payments.verify');
 
 Route::post('/payments/{reference}/renew', [PaymentController::class, 'renew'])
     ->middleware('throttle:payment-init')

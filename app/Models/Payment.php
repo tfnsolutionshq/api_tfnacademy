@@ -40,6 +40,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string|null $confirmed_by
  * @property string|null $collected_by
  * @property string|null $note
+ * @property int|null $base_fee_kobo
+ * @property list<array{type: string, label: string, code: string|null, percent: int|null, amount_kobo: int}>|null $discount_lines
+ * @property CarbonInterface|null $created_at
  */
 class Payment extends Model
 {
@@ -69,6 +72,8 @@ class Payment extends Model
         'confirmed_by',
         'collected_by',
         'note',
+        'base_fee_kobo',
+        'discount_lines',
     ];
 
     /**
@@ -93,6 +98,8 @@ class Payment extends Model
             'expires_at' => 'datetime',
             'paid_at' => 'datetime',
             'gateway_payload' => 'encrypted:array',
+            'base_fee_kobo' => 'integer',
+            'discount_lines' => 'array',
         ];
     }
 

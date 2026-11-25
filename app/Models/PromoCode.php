@@ -31,11 +31,16 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property int|null $max_redemptions
  * @property int $redemptions_count
  * @property bool $is_active
+ * @property CarbonInterface|null $created_at
  */
 class PromoCode extends Model
 {
     /** @use HasFactory<PromoCodeFactory> */
     use HasFactory, HasUuids, SoftDeletes;
+
+    public const KIND_CAMPAIGN = 'campaign';
+
+    public const KIND_SCHOLARSHIP = 'scholarship';
 
     /**
      * @var list<string>
@@ -108,7 +113,22 @@ class PromoCode extends Model
         return $this->hasMany(Payment::class);
     }
 
-    public function isValidAt(?CarbonInterface $at = null): bool
+    public function isScholarship(): bool
+    {
+        return $this->kind === self::KIND_SCHOLARSHIP;
+    }
+
+    /**
+     * A scholarship code belongs to one applicant: same application and same email.
+     */
+    public function belongsToApplicant(Application $application): bool
+    {
+        return $this->application_id === $application->id
+            && $this->bound_email !== null
+            && $application->matchesEmail($this->bound_email);
+    }
+
+    public function isValidAt(?CarbonInterface $at = null, bool $checkLimit = true): bool
     {
         $now = $at ?? CarbonImmutable::now('UTC');
 
@@ -124,7 +144,7 @@ class PromoCode extends Model
             return false;
         }
 
-        if ($this->max_redemptions !== null && $this->redemptions_count >= $this->max_redemptions) {
+        if ($checkLimit && $this->max_redemptions !== null && $this->redemptions_count >= $this->max_redemptions) {
             return false;
         }
 

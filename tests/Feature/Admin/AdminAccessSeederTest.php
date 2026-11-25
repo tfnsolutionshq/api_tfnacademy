@@ -122,6 +122,12 @@ test('every admin mutation route is accounted for as audited', function (): void
         'admin.scholarship-applications.score' => 'ScholarshipsTest',
         'admin.scholarship-applications.send-test' => 'ScholarshipsTest',
         'admin.scholarship-test.update' => 'ScholarshipsTest',
+        'admin.payments.confirm-transfer' => 'FinanceTest',
+        'admin.payments.exports.store' => 'FinanceTest',
+        'admin.promo-codes.store' => 'PromoCodesTest',
+        'admin.promo-codes.update' => 'PromoCodesTest',
+        'admin.promo-codes.toggle' => 'PromoCodesTest',
+        'admin.promo-codes.destroy' => 'PromoCodesTest',
     ];
 
     $mutations = adminRoutes()

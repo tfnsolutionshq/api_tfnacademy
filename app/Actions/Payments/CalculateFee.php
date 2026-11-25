@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Actions\Payments;
 
-use App\Actions\Scholarships\ComputeScholarshipCoverage;
 use App\Enums\ApplicationType;
 use App\Enums\PromoCodeType;
 use App\Models\Application;
@@ -18,10 +17,6 @@ use App\Support\Money;
  */
 final class CalculateFee
 {
-    public function __construct(
-        private readonly ComputeScholarshipCoverage $computeScholarshipCoverage,
-    ) {}
-
     /**
      * @return array{
      *     base_fee: Money,
@@ -29,7 +24,8 @@ final class CalculateFee
      *     fee: Money,
      *     discount: Money,
      *     amount_due: Money,
-     *     currency: string
+     *     currency: string,
+     *     discount_lines: list<array{type: string, label: string, code: string|null, percent: int|null, amount_kobo: int}>
      * }
      */
     public function handle(Application $application, ?PromoCode $promoCode = null): array
@@ -43,17 +39,36 @@ final class CalculateFee
         $baseFeeKobo = $application->cohort?->effectiveFeeKobo() ?? Setting::courseFeeKobo();
         $baseFee = Money::fromKobo($baseFeeKobo, $currency);
 
+        $scholarshipCoverage = Money::fromKobo(0, $currency);
+        $fee = $baseFee;
+        $discountLines = [];
+
         if ($application->type === ApplicationType::Scholarship && $application->scholarship !== null) {
-            $computed = $this->computeScholarshipCoverage->handle(
-                $application->scholarship,
-                $baseFee->kobo(),
-                $currency,
-            );
-            $scholarshipCoverage = $computed['coverage'];
-            $fee = $computed['balance'];
-        } else {
-            $scholarshipCoverage = Money::fromKobo(0, $currency);
-            $fee = $baseFee;
+            $application->loadMissing('scholarshipDetail');
+
+            $code = PromoCode::query()
+                ->where('kind', PromoCode::KIND_SCHOLARSHIP)
+                ->where('application_id', $application->id)
+                ->latest()
+                ->first();
+
+            // A code finance has switched off revokes the award's discount.
+            if ($code === null || $code->is_active) {
+                // The percentage granted at award time wins over later changes to the scheme.
+                $percent = max(0, min(100, $application->scholarshipDetail->awarded_percent ?? $application->scholarship->percent));
+                $scholarshipCoverage = $baseFee->percentage($percent);
+                $fee = $baseFee->subtractCapped($scholarshipCoverage);
+
+                if ($scholarshipCoverage->kobo() > 0) {
+                    $discountLines[] = [
+                        'type' => 'scholarship',
+                        'label' => $application->scholarship->name,
+                        'code' => $code?->code,
+                        'percent' => $percent,
+                        'amount_kobo' => $scholarshipCoverage->kobo(),
+                    ];
+                }
+            }
         }
 
         $discount = Money::fromKobo(0, $currency);
@@ -66,6 +81,16 @@ final class CalculateFee
 
         $amountDue = $fee->subtractCapped($discount);
 
+        if ($promoCode !== null && $discount->kobo() > 0) {
+            $discountLines[] = [
+                'type' => 'promo',
+                'label' => $promoCode->label ?? $promoCode->code,
+                'code' => $promoCode->code,
+                'percent' => $promoCode->type === PromoCodeType::Percent ? (int) $promoCode->value : null,
+                'amount_kobo' => $discount->kobo(),
+            ];
+        }
+
         return [
             'base_fee' => $baseFee,
             'scholarship_coverage' => $scholarshipCoverage,
@@ -73,6 +98,7 @@ final class CalculateFee
             'discount' => $discount,
             'amount_due' => $amountDue,
             'currency' => $currency,
+            'discount_lines' => $discountLines,
         ];
     }
 }

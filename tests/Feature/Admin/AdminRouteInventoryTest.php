@@ -5,10 +5,13 @@ declare(strict_types=1);
 use App\Models\Application;
 use App\Models\ClassSession;
 use App\Models\Cohort;
+use App\Models\DataExport;
 use App\Models\Enrolment;
 use App\Models\MediaAsset;
+use App\Models\Payment;
 use App\Models\ProgrammeLevel;
 use App\Models\ProgrammeVersion;
+use App\Models\PromoCode;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Routing\Route as RoutingRoute;
@@ -93,6 +96,9 @@ function resolvedAdminRequest(RoutingRoute $route): array
         '{enrolment}' => $enrolment->id,
         '{facilitator}' => $staff->id,
         '{application}' => $application->id,
+        '{payment}' => (Payment::query()->first() ?? Payment::factory()->create(['application_id' => $application->id]))->id,
+        '{promoCode}' => (PromoCode::query()->first() ?? PromoCode::factory()->create())->id,
+        '{export}' => (DataExport::query()->first() ?? DataExport::query()->create(['type' => 'payments', 'status' => 'pending']))->id,
     ];
 
     $uri = str_replace(array_keys($parameters), array_values($parameters), '/'.$route->uri());

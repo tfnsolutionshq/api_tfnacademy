@@ -29,7 +29,7 @@ enum AuditKind: string
     {
         return match ($this) {
             self::Request => ['request', 'contact', 'consultation', 'corporate', 'kids', 'career'],
-            self::Payment => ['payment', 'promo', 'discount'],
+            self::Payment => ['payment', 'payments', 'promo', 'discount'],
             self::Admissions => ['application', 'scholarship', 'enrolment'],
             self::Cohort => ['cohort', 'programme', 'session'],
             self::People => ['user', 'staff', 'role', 'permission', 'student', 'facilitator'],

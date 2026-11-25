@@ -12,6 +12,7 @@ use App\Enums\SeatReservationStatus;
 use App\Models\Payment;
 use App\Models\PaymentEvent;
 use App\Models\SeatReservation;
+use App\Services\Payments\GatewayWebhookEvent;
 use App\Services\Payments\PaymentGateway;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -43,7 +44,9 @@ final class ProcessPaystackWebhookJob implements ShouldQueue
     ): void {
         $event = $gateway->parseWebhookEvent($this->payload);
 
-        if ($event->eventId !== '' && PaymentEvent::query()->where('gateway_event_id', $event->eventId)->exists()) {
+        $key = $event->dedupeKey();
+
+        if ($key !== null && PaymentEvent::query()->where('gateway_event_id', $key)->exists()) {
             return;
         }
 
@@ -54,17 +57,21 @@ final class ProcessPaystackWebhookJob implements ShouldQueue
 
         if ($event->eventType === 'charge.success') {
             if ($event->amountKobo === null || $event->amountKobo < $payment->amount_due_kobo) {
+                $this->recordAttempt($payment, $event, 'amount_mismatch');
+
                 return;
             }
 
             if ($event->currency !== null && strtoupper($event->currency) !== strtoupper($payment->currency)) {
+                $this->recordAttempt($payment, $event, 'currency_mismatch');
+
                 return;
             }
 
             $markPaymentPaid->handle(
                 payment: $payment,
                 gatewayPayload: $this->payload,
-                gatewayEventId: $event->eventId !== '' ? $event->eventId : null,
+                gatewayEventId: $key,
                 paidAt: $event->paidAt,
             );
 
@@ -72,18 +79,20 @@ final class ProcessPaystackWebhookJob implements ShouldQueue
         }
 
         if ($event->eventType === 'charge.failed') {
-            DB::transaction(function () use ($payment, $event, $releaseSeat): void {
+            DB::transaction(function () use ($payment, $event, $releaseSeat, $key): void {
                 /** @var Payment $locked */
                 $locked = Payment::query()
                     ->whereKey($payment->id)
                     ->lockForUpdate()
                     ->firstOrFail();
 
-                if ($event->eventId !== '' && PaymentEvent::query()->where('gateway_event_id', $event->eventId)->exists()) {
+                if ($key !== null && PaymentEvent::query()->where('gateway_event_id', $key)->exists()) {
                     return;
                 }
 
                 if ($locked->status !== PaymentStatus::Pending) {
+                    $this->recordAttempt($locked, $event, null);
+
                     return;
                 }
 
@@ -100,7 +109,7 @@ final class ProcessPaystackWebhookJob implements ShouldQueue
                     'event' => PaymentEventType::Failed,
                     'from_status' => PaymentStatus::Pending->value,
                     'to_status' => PaymentStatus::Failed->value,
-                    'gateway_event_id' => $event->eventId !== '' ? $event->eventId : null,
+                    'gateway_event_id' => $key,
                     'metadata' => [
                         'event_type' => $event->eventType,
                         'gateway_reference' => $event->gatewayReference,
@@ -120,19 +129,40 @@ final class ProcessPaystackWebhookJob implements ShouldQueue
             return;
         }
 
-        if ($event->eventId !== '') {
-            PaymentEvent::query()->create([
-                'payment_id' => $payment->id,
-                'event' => PaymentEventType::WebhookReceived,
-                'from_status' => $payment->status->value,
-                'to_status' => $payment->status->value,
-                'gateway_event_id' => $event->eventId,
-                'metadata' => [
-                    'event_type' => $event->eventType,
-                    'gateway_reference' => $event->gatewayReference,
-                ],
-            ]);
+        if ($key !== null) {
+            $this->recordAttempt($payment, $event, null);
         }
+    }
+
+    /**
+     * Stores a gateway event that did not change the payment, so failed attempts stay visible to finance.
+     */
+    private function recordAttempt(Payment $payment, GatewayWebhookEvent $event, ?string $needsReview): void
+    {
+        $key = $event->dedupeKey();
+
+        // A rejected success must not block a later, valid success carrying the same id.
+        if ($key !== null && $needsReview !== null) {
+            $key = substr('rejected:'.$key, 0, 120);
+        }
+
+        if ($key !== null && PaymentEvent::query()->where('gateway_event_id', $key)->exists()) {
+            return;
+        }
+
+        PaymentEvent::query()->create([
+            'payment_id' => $payment->id,
+            'event' => PaymentEventType::WebhookReceived,
+            'from_status' => $payment->status->value,
+            'to_status' => $payment->status->value,
+            'gateway_event_id' => $key,
+            'metadata' => array_filter([
+                'event_type' => $event->eventType,
+                'gateway_reference' => $event->gatewayReference,
+                'amount_kobo' => $event->amountKobo,
+                'needs_review' => $needsReview,
+            ], static fn (mixed $v): bool => $v !== null),
+        ]);
     }
 
     private function findPayment(?string $gatewayReference, ?string $paymentReference): ?Payment

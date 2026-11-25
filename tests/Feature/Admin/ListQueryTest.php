@@ -18,6 +18,7 @@ test('every admin list (index) endpoint goes through the shared list mechanism',
         'api/v1/admin/programmes', 'api/v1/admin/programme-categories', 'api/v1/admin/certifications',
         'api/v1/admin/programmes/{programme}/versions', 'api/v1/admin/cohorts', 'api/v1/admin/facilitators',
         'api/v1/admin/cohorts/{cohort}/members', 'api/v1/admin/cohorts/{cohort}/sessions',
+        'api/v1/admin/payments', 'api/v1/admin/promo-codes',
     );
 
     foreach ($lists as $route) {

@@ -33,7 +33,8 @@ final class RedeemPromoCode
 
             $now = CarbonImmutable::now('UTC');
 
-            if (! $locked->isValidAt($now)) {
+            // Scholarship codes are never redeemed as a second discount.
+            if ($locked->isScholarship() || ! $locked->isValidAt($now)) {
                 throw ValidationException::withMessages([
                     'promo_code' => ["That code isn't valid or has expired."],
                 ]);

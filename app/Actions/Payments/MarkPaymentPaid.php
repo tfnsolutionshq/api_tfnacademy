@@ -6,7 +6,9 @@ namespace App\Actions\Payments;
 
 use App\Actions\Applications\TransitionApplicationStatus;
 use App\Actions\Audit\RecordAuditLog;
+use App\Actions\Enrolments\SyncEnrolmentFromSeats;
 use App\Enums\ApplicationStatus;
+use App\Enums\CohortStatus;
 use App\Enums\PaymentEventType;
 use App\Enums\PaymentStatus;
 use App\Enums\SeatReservationStatus;
@@ -23,6 +25,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
+use Throwable;
 
 /**
  * Atomically marks a payment as paid, records the PaymentEvent, converts the held seat,
@@ -34,6 +37,7 @@ final class MarkPaymentPaid
         private readonly TransitionApplicationStatus $transitionApplicationStatus,
         private readonly GeneratePaymentReceiptPdf $generateReceiptPdf,
         private readonly RecordAuditLog $auditLog,
+        private readonly SyncEnrolmentFromSeats $syncEnrolment,
     ) {}
 
     /**
@@ -98,6 +102,20 @@ final class MarkPaymentPaid
 
             $lockedPayment->update($updates);
 
+            // Money has arrived for an application that is no longer live: record it, change nothing else.
+            $applicationClosed = in_array($application->status, [
+                ApplicationStatus::Rejected,
+                ApplicationStatus::Withdrawn,
+                ApplicationStatus::Declined,
+                ApplicationStatus::Expired,
+            ], true);
+
+            $duplicate = Payment::query()
+                ->where('application_id', $application->id)
+                ->whereKeyNot($lockedPayment->id)
+                ->where('status', PaymentStatus::Paid->value)
+                ->exists();
+
             PaymentEvent::query()->create([
                 'payment_id' => $lockedPayment->id,
                 'event' => PaymentEventType::Paid,
@@ -110,16 +128,28 @@ final class MarkPaymentPaid
                     'amount_due_kobo' => $lockedPayment->amount_due_kobo,
                     'gateway_reference' => $lockedPayment->gateway_reference,
                     'narration' => $lockedPayment->narration,
+                    'needs_review' => $applicationClosed ? 'application_closed' : ($duplicate ? 'duplicate_payment' : null),
                 ], static fn (mixed $v): bool => $v !== null),
             ]);
 
-            $seatPlaced = $this->convertSeat($lockedPayment, $application, $resolvedPaidAt);
+            if (! $applicationClosed) {
+                $seatPlaced = $this->convertSeat($lockedPayment, $application, $resolvedPaidAt);
 
-            if (! in_array($application->status, [ApplicationStatus::Paid, ApplicationStatus::Enrolled], true)) {
-                if ($application->status !== ApplicationStatus::AwaitingPayment) {
+                if (! in_array($application->status, [ApplicationStatus::Paid, ApplicationStatus::Enrolled], true)) {
+                    if ($application->status !== ApplicationStatus::AwaitingPayment) {
+                        $application = $this->transitionApplicationStatus->handle(
+                            $application,
+                            ApplicationStatus::AwaitingPayment,
+                            $actor,
+                            null,
+                            $ipAddress,
+                            $userAgent,
+                        );
+                    }
+
                     $application = $this->transitionApplicationStatus->handle(
                         $application,
-                        ApplicationStatus::AwaitingPayment,
+                        ApplicationStatus::Paid,
                         $actor,
                         null,
                         $ipAddress,
@@ -127,26 +157,19 @@ final class MarkPaymentPaid
                     );
                 }
 
-                $application = $this->transitionApplicationStatus->handle(
-                    $application,
-                    ApplicationStatus::Paid,
-                    $actor,
-                    null,
-                    $ipAddress,
-                    $userAgent,
-                );
-            }
+                // Per spec §4: preferred cohort with free seats → Active (Enrolled) immediately.
+                if ($seatPlaced && $application->status === ApplicationStatus::Paid) {
+                    $application = $this->transitionApplicationStatus->handle(
+                        $application,
+                        ApplicationStatus::Enrolled,
+                        $actor,
+                        null,
+                        $ipAddress,
+                        $userAgent,
+                    );
+                }
 
-            // Per spec §4: preferred cohort with free seats → Active (Enrolled) immediately.
-            if ($seatPlaced && $application->status === ApplicationStatus::Paid) {
-                $this->transitionApplicationStatus->handle(
-                    $application,
-                    ApplicationStatus::Enrolled,
-                    $actor,
-                    null,
-                    $ipAddress,
-                    $userAgent,
-                );
+                $this->syncEnrolmentSafely($application);
             }
 
             if ($actor !== null) {
@@ -264,8 +287,12 @@ final class MarkPaymentPaid
             ->lockForUpdate()
             ->firstOrFail();
 
-        if ($cohort->seats_available <= 0) {
-            throw new ConflictHttpException('No seats are currently available in this cohort.');
+        // The hold is gone and the cohort filled or closed: the applicant joins the allocation queue (spec §4).
+        if ($cohort->status !== CohortStatus::Open || $cohort->seats_available <= 0) {
+            $application->update(['cohort_id' => null]);
+            $application->unsetRelation('cohort');
+
+            return false;
         }
 
         $cohort->seats_taken += 1;
@@ -280,5 +307,17 @@ final class MarkPaymentPaid
         ]);
 
         return true;
+    }
+
+    /**
+     * The seat observer does not fire when someone is queued without a seat. A failure here must not undo a payment.
+     */
+    private function syncEnrolmentSafely(Application $application): void
+    {
+        try {
+            DB::transaction(fn () => $this->syncEnrolment->handle($application->refresh()));
+        } catch (Throwable $e) {
+            report($e);
+        }
     }
 }

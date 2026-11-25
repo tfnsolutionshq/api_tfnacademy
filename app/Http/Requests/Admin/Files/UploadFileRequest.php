@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Admin\Files;
 
+use App\Models\DataExport;
 use Illuminate\Foundation\Http\FormRequest;
 
 class UploadFileRequest extends FormRequest
@@ -23,7 +24,7 @@ class UploadFileRequest extends FormRequest
 
         return [
             'file' => ['required', 'file', "max:{$ceiling}"],
-            'collection' => ['nullable', 'string', 'max:50', 'regex:/^[a-z0-9_-]+$/'],
+            'collection' => ['nullable', 'string', 'max:50', 'regex:/^[a-z0-9_-]+$/', 'not_in:'.DataExport::COLLECTION],
             'alt_text' => ['nullable', 'string', 'max:255'],
         ];
     }

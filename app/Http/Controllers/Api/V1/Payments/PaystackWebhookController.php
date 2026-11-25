@@ -36,7 +36,9 @@ class PaystackWebhookController extends ApiController
         /** @var array<string, mixed> $payload */
         $event = $gateway->parseWebhookEvent($payload);
 
-        if ($event->eventId !== '' && PaymentEvent::query()->where('gateway_event_id', $event->eventId)->exists()) {
+        $key = $event->dedupeKey();
+
+        if ($key !== null && PaymentEvent::query()->where('gateway_event_id', $key)->exists()) {
             return $this->ok(['received' => true, 'duplicate' => true]);
         }
 

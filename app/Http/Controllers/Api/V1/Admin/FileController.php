@@ -9,6 +9,7 @@ use App\Actions\Admin\Files\ListFiles;
 use App\Actions\Admin\Files\UploadFile;
 use App\Http\Requests\Admin\Files\UploadFileRequest;
 use App\Http\Resources\Admin\MediaAssetResource;
+use App\Models\DataExport;
 use App\Models\MediaAsset;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -30,6 +31,8 @@ class FileController extends AdminController
      */
     public function show(MediaAsset $media): MediaAssetResource
     {
+        $this->hideExports($media);
+
         return new MediaAssetResource($media);
     }
 
@@ -56,8 +59,14 @@ class FileController extends AdminController
      */
     public function destroy(Request $request, MediaAsset $media, DeleteFile $deleteFile): JsonResponse
     {
+        $this->hideExports($media);
         $deleteFile->handle($this->actor($request), $media);
 
         return $this->noContent();
+    }
+
+    private function hideExports(MediaAsset $media): void
+    {
+        abort_if($media->collection === DataExport::COLLECTION, 404);
     }
 }

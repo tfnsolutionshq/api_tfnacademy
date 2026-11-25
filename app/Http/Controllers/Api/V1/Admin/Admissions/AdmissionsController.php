@@ -132,6 +132,7 @@ class AdmissionsController extends AdminController
             $application,
             $request->amountKobo(),
             $request->note(),
+            $request->collectedBy(),
         );
 
         return $this->created([

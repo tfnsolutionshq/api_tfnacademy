@@ -13,6 +13,7 @@ use App\Models\HubPrice;
 use App\Models\HubSpace;
 use App\Models\LevelModule;
 use App\Models\LevelProject;
+use App\Models\Payment;
 use App\Models\PersonalAccessToken;
 use App\Models\Programme;
 use App\Models\ProgrammeCategory;
@@ -23,6 +24,7 @@ use App\Models\Testimonial;
 use App\Models\User;
 use App\Observers\EnrolmentSyncObserver;
 use App\Observers\HomeCacheObserver;
+use App\Observers\PaymentObserver;
 use App\Observers\ProgrammeCacheObserver;
 use App\Services\Payments\FakeGateway;
 use App\Services\Payments\PaymentGateway;
@@ -91,6 +93,7 @@ class AppServiceProvider extends ServiceProvider
     private function registerObservers(): void
     {
         SeatReservation::observe(EnrolmentSyncObserver::class);
+        Payment::observe(PaymentObserver::class);
 
         $models = [
             ProgrammeCategory::class,

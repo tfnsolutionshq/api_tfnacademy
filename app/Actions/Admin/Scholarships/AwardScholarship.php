@@ -10,6 +10,7 @@ use App\Actions\Enrolments\SyncEnrolmentFromSeats;
 use App\Actions\Payments\CalculateFee;
 use App\Enums\ApplicationStatus;
 use App\Enums\CohortStatus;
+use App\Enums\PaymentEventType;
 use App\Enums\PaymentMethod;
 use App\Enums\PaymentStatus;
 use App\Enums\PromoCodeType;
@@ -18,6 +19,7 @@ use App\Enums\SeatReservationStatus;
 use App\Models\Application;
 use App\Models\Cohort;
 use App\Models\Payment;
+use App\Models\PaymentEvent;
 use App\Models\PromoCode;
 use App\Models\Scholarship;
 use App\Models\SeatReservation;
@@ -118,7 +120,7 @@ final class AwardScholarship
         ?string $note,
     ): Application {
         // Create a zero-amount scholarship_full payment.
-        Payment::query()->create([
+        $payment = Payment::query()->create([
             'reference' => 'SCH-FULL-'.strtoupper(Str::random(8)),
             'application_id' => $application->id,
             'method' => PaymentMethod::ScholarshipFull,
@@ -126,10 +128,27 @@ final class AwardScholarship
             'fee_kobo' => $awardedKobo,
             'discount_kobo' => $awardedKobo,
             'amount_due_kobo' => 0,
+            'base_fee_kobo' => $awardedKobo,
+            'discount_lines' => [[
+                'type' => 'scholarship',
+                'label' => $scholarship->name,
+                'code' => null,
+                'percent' => 100,
+                'amount_kobo' => $awardedKobo,
+            ]],
             'currency' => $currency,
             'paid_at' => CarbonImmutable::now('UTC'),
             'confirmed_by' => $actor->id,
             'note' => $note,
+        ]);
+
+        PaymentEvent::query()->create([
+            'payment_id' => $payment->id,
+            'event' => PaymentEventType::Paid,
+            'from_status' => null,
+            'to_status' => PaymentStatus::Paid->value,
+            'actor_id' => $actor->id,
+            'metadata' => ['method' => PaymentMethod::ScholarshipFull->value, 'amount_due_kobo' => 0],
         ]);
 
         if ($detail !== null) {
@@ -214,7 +233,7 @@ final class AwardScholarship
         $tag = strtoupper(substr($scholarship->code, 0, 6));
         $codeStr = "SCH-{$tag}-{$suffix}";
 
-        // Stored as inactive so it can't be typed in publicly; it acts as a voucher reference.
+        // Bound to this applicant. The discount comes from the award; switching the code off revokes it.
         PromoCode::query()->create([
             'code' => $codeStr,
             'kind' => 'scholarship',
@@ -224,7 +243,7 @@ final class AwardScholarship
             'value' => $percent,
             'label' => $scholarship->name.' discount ('.$percent.'%)',
             'max_redemptions' => 1,
-            'is_active' => false,
+            'is_active' => true,
         ]);
 
         if ($detail !== null) {

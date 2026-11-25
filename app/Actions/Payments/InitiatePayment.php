@@ -75,7 +75,7 @@ final class InitiatePayment
 
         $this->assertApplicationEligible($application);
 
-        $promoCode = $this->resolvePromoCode($promoCodeString);
+        $promoCode = $this->resolvePromoCode($promoCodeString, $application);
 
         /** @var Payment $payment */
         $payment = DB::transaction(function () use ($application, $method, $promoCode): Payment {
@@ -132,7 +132,8 @@ final class InitiatePayment
             );
 
             $narration = null;
-            $expiresAt = null;
+            // Both methods hold the seat for the payment window; a late gateway success is still recorded.
+            $expiresAt = CarbonImmutable::now('UTC')->addMinutes(Setting::paymentWindowMinutes());
 
             if ($method === PaymentMethod::Transfer) {
                 $narration = ReferenceGenerator::generate(
@@ -141,7 +142,6 @@ final class InitiatePayment
                         ->where('narration', $candidate)
                         ->exists(),
                 );
-                $expiresAt = CarbonImmutable::now('UTC')->addMinutes(Setting::paymentWindowMinutes());
             }
 
             $payment = Payment::query()->create([
@@ -152,6 +152,8 @@ final class InitiatePayment
                 'fee_kobo' => $amounts['fee']->kobo(),
                 'discount_kobo' => $amounts['discount']->kobo(),
                 'amount_due_kobo' => $amounts['amount_due']->kobo(),
+                'base_fee_kobo' => $amounts['base_fee']->kobo(),
+                'discount_lines' => $amounts['discount_lines'],
                 'promo_code_id' => $promoCode?->id,
                 'currency' => $amounts['currency'],
                 'narration' => $narration,
@@ -189,7 +191,7 @@ final class InitiatePayment
                     'amount_due_kobo' => $payment->amount_due_kobo,
                     'promo_code' => $promoCode?->code,
                     'narration' => $narration,
-                    'expires_at' => $expiresAt?->toIso8601String(),
+                    'expires_at' => $expiresAt->toIso8601String(),
                 ], static fn (mixed $v): bool => $v !== null),
             ]);
 
@@ -264,7 +266,11 @@ final class InitiatePayment
         }
     }
 
-    private function resolvePromoCode(?string $promoCodeString): ?PromoCode
+    /**
+     * Returns the campaign code to apply. The applicant's own scholarship code is accepted but returns null,
+     * because the award's discount is already part of the fee.
+     */
+    private function resolvePromoCode(?string $promoCodeString, Application $application): ?PromoCode
     {
         if ($promoCodeString === null || trim($promoCodeString) === '') {
             return null;
@@ -272,13 +278,24 @@ final class InitiatePayment
 
         $promoCode = PromoCode::query()->byCode($promoCodeString)->first();
 
-        if ($promoCode === null || ! $promoCode->isValidAt(CarbonImmutable::now('UTC'))) {
+        // A use held by this applicant's own unpaid attempt is freed before the new one is redeemed.
+        $holdsUse = $promoCode !== null && Payment::query()
+            ->where('application_id', $application->id)
+            ->where('status', PaymentStatus::Pending->value)
+            ->where('promo_code_id', $promoCode->id)
+            ->exists();
+
+        $usable = $promoCode !== null
+            && $promoCode->isValidAt(CarbonImmutable::now('UTC'), checkLimit: ! $holdsUse)
+            && (! $promoCode->isScholarship() || $promoCode->belongsToApplicant($application));
+
+        if (! $usable) {
             throw ValidationException::withMessages([
                 'promo_code' => ["That code isn't valid or has expired."],
             ]);
         }
 
-        return $promoCode;
+        return $promoCode->isScholarship() ? null : $promoCode;
     }
 
     private function markInitializationFailed(Payment $payment): void

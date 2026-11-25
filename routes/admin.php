@@ -8,6 +8,10 @@ use App\Http\Controllers\Api\V1\Admin\Cohorts\CohortController;
 use App\Http\Controllers\Api\V1\Admin\Cohorts\FacilitatorController;
 use App\Http\Controllers\Api\V1\Admin\Cohorts\MemberController;
 use App\Http\Controllers\Api\V1\Admin\FileController;
+use App\Http\Controllers\Api\V1\Admin\Finance\FinanceController;
+use App\Http\Controllers\Api\V1\Admin\Finance\PaymentController;
+use App\Http\Controllers\Api\V1\Admin\Finance\PaymentExportController;
+use App\Http\Controllers\Api\V1\Admin\Finance\PromoCodeController;
 use App\Http\Controllers\Api\V1\Admin\NotificationController;
 use App\Http\Controllers\Api\V1\Admin\PingController;
 use App\Http\Controllers\Api\V1\Admin\Programmes\ProgrammeContentController;
@@ -331,3 +335,62 @@ Route::get('/scholarship-test', [AptitudeTestSettingsController::class, 'show'])
 Route::put('/scholarship-test', [AptitudeTestSettingsController::class, 'update'])
     ->middleware('can:scholarships.update')
     ->name('scholarship-test.update');
+
+// Payments
+Route::prefix('payments')->name('payments.')->group(function (): void {
+    Route::get('/', [PaymentController::class, 'index'])
+        ->middleware('can:payments.view-any')
+        ->name('index');
+    Route::post('/exports', [PaymentExportController::class, 'store'])
+        ->middleware('can:payments.export')
+        ->name('exports.store');
+    Route::get('/exports/{export}', [PaymentExportController::class, 'show'])
+        ->whereUuid('export')
+        ->middleware('can:payments.export')
+        ->name('exports.show');
+
+    Route::prefix('{payment}')->whereUuid('payment')->group(function (): void {
+        Route::get('/', [PaymentController::class, 'show'])
+            ->middleware('can:payments.view')
+            ->name('show');
+        Route::post('/confirm-transfer', [PaymentController::class, 'confirmTransfer'])
+            ->middleware('can:payments.confirm-transfer')
+            ->name('confirm-transfer');
+        Route::get('/receipt', [PaymentController::class, 'receipt'])
+            ->middleware('can:payments.view-receipt')
+            ->name('receipt');
+    });
+});
+
+// Discount codes
+Route::prefix('promo-codes')->name('promo-codes.')->group(function (): void {
+    Route::get('/', [PromoCodeController::class, 'index'])
+        ->middleware('can:promo-codes.view-any')
+        ->name('index');
+    Route::post('/', [PromoCodeController::class, 'store'])
+        ->middleware('can:promo-codes.create')
+        ->name('store');
+
+    Route::prefix('{promoCode}')->whereUuid('promoCode')->group(function (): void {
+        Route::get('/', [PromoCodeController::class, 'show'])
+            ->middleware('can:promo-codes.view-any')
+            ->name('show');
+        Route::patch('/', [PromoCodeController::class, 'update'])
+            ->middleware('can:promo-codes.update')
+            ->name('update');
+        Route::post('/toggle', [PromoCodeController::class, 'toggle'])
+            ->middleware('can:promo-codes.update')
+            ->name('toggle');
+        Route::delete('/', [PromoCodeController::class, 'destroy'])
+            ->middleware('can:promo-codes.delete')
+            ->name('destroy');
+    });
+});
+
+// Finance figures
+Route::get('/finance/kpis', [FinanceController::class, 'kpis'])
+    ->middleware('can:payments.view-any')
+    ->name('finance.kpis');
+Route::get('/finance/funding-summary', [FinanceController::class, 'fundingSummary'])
+    ->middleware('can:payments.view-any')
+    ->name('finance.funding-summary');

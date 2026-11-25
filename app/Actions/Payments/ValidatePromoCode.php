@@ -46,13 +46,16 @@ final class ValidatePromoCode
 
         $promoCode = PromoCode::query()->byCode($code)->first();
 
-        if ($promoCode === null || ! $promoCode->isValidAt(CarbonImmutable::now('UTC'))) {
+        if ($promoCode === null
+            || ! $promoCode->isValidAt(CarbonImmutable::now('UTC'))
+            || ($promoCode->isScholarship() && ! $promoCode->belongsToApplicant($application))) {
             throw ValidationException::withMessages([
                 'code' => ["That code isn't valid or has expired."],
             ]);
         }
 
-        $amounts = $this->calculateFee->handle($application, $promoCode);
+        // The owner's scholarship discount is already in the fee, so it is not applied twice.
+        $amounts = $this->calculateFee->handle($application, $promoCode->isScholarship() ? null : $promoCode);
 
         return [
             'promo_code' => $promoCode,

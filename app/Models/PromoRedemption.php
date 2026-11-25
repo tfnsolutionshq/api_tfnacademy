@@ -20,6 +20,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $application_id
  * @property int $discount_kobo
  * @property CarbonInterface $redeemed_at
+ * @property CarbonInterface|null $released_at
  */
 class PromoRedemption extends Model
 {
@@ -35,6 +36,7 @@ class PromoRedemption extends Model
         'application_id',
         'discount_kobo',
         'redeemed_at',
+        'released_at',
     ];
 
     /**
@@ -45,6 +47,7 @@ class PromoRedemption extends Model
         return [
             'discount_kobo' => 'integer',
             'redeemed_at' => 'datetime',
+            'released_at' => 'datetime',
         ];
     }
 

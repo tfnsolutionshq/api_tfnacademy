@@ -221,7 +221,7 @@ test('100% award with a full preferred cohort puts applicant in the queue', func
 
 // ── award — partial path ─────────────────────────────────────────────────────
 
-test('partial award creates an inactive scholarship promo code and returns to awaiting_payment', function (): void {
+test('partial award creates an email-bound scholarship promo code and returns to awaiting_payment', function (): void {
     Notification::fake();
     actingAsRole('admissions-officer');
     $scholarship = Scholarship::factory()->create(['percent' => 50, 'code' => 'women-grant']);
@@ -235,7 +235,7 @@ test('partial award creates an inactive scholarship promo code and returns to aw
     $code = PromoCode::query()->where('application_id', $app->id)->first();
     expect($code)->not->toBeNull()
         ->and($code?->kind)->toBe('scholarship')
-        ->and($code?->is_active)->toBeFalse()
+        ->and($code?->is_active)->toBeTrue()
         ->and($code?->bound_email)->toBe(strtolower($app->email))
         ->and($code?->value)->toBe(50);
 

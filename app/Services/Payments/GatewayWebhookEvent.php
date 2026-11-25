@@ -24,4 +24,19 @@ final readonly class GatewayWebhookEvent
         public ?CarbonImmutable $paidAt = null,
         public array $rawPayload = [],
     ) {}
+
+    /**
+     * Replay key. A gateway can reuse one transaction id for a failure and a later success,
+     * so only successes keep the bare id.
+     */
+    public function dedupeKey(): ?string
+    {
+        if ($this->eventId === '') {
+            return null;
+        }
+
+        return $this->eventType === 'charge.success'
+            ? $this->eventId
+            : substr($this->eventType.':'.$this->eventId, 0, 120);
+    }
 }

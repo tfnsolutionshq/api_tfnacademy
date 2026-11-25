@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\Admin\Files;
 
+use App\Models\DataExport;
 use App\Models\MediaAsset;
 use App\Support\ListQuery\Filter;
 use App\Support\ListQuery\ListDefinition;
@@ -16,7 +17,10 @@ final class ListFiles
      */
     public function query(): Builder
     {
-        return MediaAsset::query();
+        // Export files hold financial data and are reached only through their export.
+        return MediaAsset::query()->where(static fn (Builder $query) => $query
+            ->whereNull('collection')
+            ->orWhere('collection', '!=', DataExport::COLLECTION));
     }
 
     public function definition(): ListDefinition

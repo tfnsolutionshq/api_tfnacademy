@@ -15,7 +15,7 @@ use Illuminate\Console\Command;
 /**
  * Releases expired seat holds that were created by admin without a payment,
  * and also those tied to expired/failed payments that the main job may have missed.
- * Online holds (expires_at null) are intentionally left so late gateway callbacks can still convert.
+ * Online checkouts expire here too; a late gateway success is still recorded (seat if free, else queued).
  */
 class ExpireEnrolmentHoldsCommand extends Command
 {
