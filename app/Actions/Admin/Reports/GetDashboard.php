@@ -23,6 +23,7 @@ use App\Models\User;
 use App\Support\Features;
 use App\Support\Money;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Each block is included only when the caller holds the permission for that data, so the dashboard never shows
@@ -88,6 +89,11 @@ final class GetDashboard
 
         if ($user->can('certificates.view-any')) {
             $attention[] = ['key' => 'ready_for_certificates', 'count' => $this->certificates->scopeReady(Enrolment::query())->count()];
+        }
+
+        // Background work that gave up (see `php artisan queue:failed`).
+        if ($user->can('settings.view')) {
+            $attention[] = ['key' => 'failed_jobs', 'count' => DB::table((string) config('queue.failed.table', 'failed_jobs'))->count()];
         }
 
         $dashboard = ['kpis' => $kpis, 'needs_attention' => $attention];

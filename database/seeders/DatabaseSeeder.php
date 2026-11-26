@@ -27,17 +27,20 @@ class DatabaseSeeder extends Seeder
             ProgrammeSeeder::class,
             ScholarshipSeeder::class,
             KidsAndCorporateSeeder::class,
-            TalentProfileSeeder::class,
-            CertificateSeeder::class,
             BlogSeeder::class,
             CareerRoleSeeder::class,
-            TestimonialSeeder::class,
             HubSeeder::class,
             SiteSlotSeeder::class,
         ]);
 
+        // Made-up samples: fake graduates, quotes, certificates (which would verify as genuine) and discounts.
         if (! app()->isProduction()) {
-            $this->call(PromoCodeSeeder::class);
+            $this->call([
+                TalentProfileSeeder::class,
+                CertificateSeeder::class,
+                TestimonialSeeder::class,
+                PromoCodeSeeder::class,
+            ]);
         }
 
         $email = config('tfn.initial_super_admin.email');

@@ -48,7 +48,7 @@ final class RenewHold
                 throw new ConflictHttpException('No pending transfer payment found for this application.');
             }
 
-            $windowMinutes = (int) (Setting::query()->where('key', 'payment.window_minutes')->value('value') ?? config('tfn.payment_window_minutes', 30));
+            $windowMinutes = Setting::paymentWindowMinutes();
             $newExpiry = CarbonImmutable::now('UTC')->addMinutes($windowMinutes);
 
             $payment->update(['expires_at' => $newExpiry]);

@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use App\Actions\Inbox\DescribeSubmission;
+use App\Listeners\AlertOnFailedJob;
+use App\Listeners\AlertOnFailedScheduledTask;
 use App\Models\Application as ApplicationRecord;
 use App\Models\BlogCategory;
 use App\Models\BlogPost;
@@ -41,11 +43,15 @@ use App\Services\WhatsApp\WhatsAppSender;
 use Carbon\CarbonImmutable;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Console\Events\ScheduledTaskFailed;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
+use Illuminate\Queue\Events\JobFailed;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\URL;
@@ -100,7 +106,23 @@ class AppServiceProvider extends ServiceProvider
         Route::bind('instructor', static fn (string $value): User => User::query()->facilitators()->findOrFail($value));
 
         $this->configureRateLimiting();
+
+        $this->configureQueueDefaults();
+
+        Event::listen(JobFailed::class, AlertOnFailedJob::class);
+        Event::listen(ScheduledTaskFailed::class, AlertOnFailedScheduledTask::class);
         $this->registerObservers();
+    }
+
+    /**
+     * Jobs and notifications without their own rule are tried three times, 1 and then 5 minutes apart.
+     */
+    private function configureQueueDefaults(): void
+    {
+        Queue::createPayloadUsing(static fn (string $connection, ?string $queue, array $payload): array => [
+            'maxTries' => $payload['maxTries'] ?? 3,
+            'backoff' => $payload['backoff'] ?? '60,300',
+        ]);
     }
 
     private function registerObservers(): void
@@ -179,6 +201,20 @@ class AppServiceProvider extends ServiceProvider
             $key = strtolower(trim((string) ($request->input('email') ?? $request->route('reference') ?? $request->route('application') ?? $request->ip())));
 
             return Limit::perMinute(5)->by($key);
+        });
+
+        // Staff uploads: only requests that actually carry a file count.
+        RateLimiter::for('admin-uploads', function (Request $request): array {
+            if ($request->allFiles() === []) {
+                return [Limit::none()];
+            }
+
+            $key = (string) ($request->user()?->getKey() ?? $request->ip());
+
+            return [
+                Limit::perMinute(20)->by("minute:{$key}"),
+                Limit::perDay(200)->by("day:{$key}"),
+            ];
         });
 
         RateLimiter::for('public-read', function (Request $request): Limit {

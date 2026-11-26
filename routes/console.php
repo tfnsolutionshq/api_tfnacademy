@@ -18,6 +18,13 @@ Schedule::command('enrolments:expire-holds')
     ->everyMinute()
     ->withoutOverlapping();
 
+Schedule::command('data:prune')
+    ->dailyAt('02:30')
+    ->withoutOverlapping();
+
+Schedule::command('alerts:health')
+    ->everyFiveMinutes();
+
 Schedule::command('reminders:send')
     ->everyMinute()
     ->withoutOverlapping();

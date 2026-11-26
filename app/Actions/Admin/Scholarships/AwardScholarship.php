@@ -23,6 +23,7 @@ use App\Models\PaymentEvent;
 use App\Models\PromoCode;
 use App\Models\Scholarship;
 use App\Models\SeatReservation;
+use App\Models\Setting;
 use App\Models\User;
 use App\Notifications\ScholarshipAwardedNotification;
 use Carbon\CarbonImmutable;
@@ -90,6 +91,13 @@ final class AwardScholarship
         $result = DB::transaction(function () use (
             $actor, $application, $scholarship, $detail, $percent, $awardedKobo, $baseFeeKobo, $currency, $note
         ): Application {
+            // Locked and re-checked so two submissions cannot both award.
+            $current = Application::query()->whereKey($application->id)->lockForUpdate()->firstOrFail();
+
+            if ($current->status !== ApplicationStatus::Assessed) {
+                throw new ConflictHttpException('This application has already been decided.');
+            }
+
             if ($percent === 100) {
                 return $this->awardFull($actor, $application, $scholarship, $detail, $awardedKobo, $currency, $note);
             }
@@ -258,7 +266,7 @@ final class AwardScholarship
         }
 
         // Set back to AwaitingPayment with a fresh 30-min hold if cohort available.
-        $windowMinutes = (int) config('tfn.payment_window_minutes', 30);
+        $windowMinutes = Setting::paymentWindowMinutes();
         $expiresAt = CarbonImmutable::now('UTC')->addMinutes($windowMinutes);
 
         $application->update(['status' => ApplicationStatus::AwaitingPayment]);

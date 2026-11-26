@@ -9,6 +9,7 @@ use App\Enums\CohortStatus;
 use App\Enums\SeatReservationStatus;
 use App\Models\Cohort;
 use App\Models\CohortFacilitator;
+use App\Models\Setting;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 
@@ -27,6 +28,15 @@ class CohortResource extends AdminResource
         $this->withPending = true;
 
         return $this;
+    }
+
+    private function standardFeeKobo(Request $request): int
+    {
+        if (! $request->attributes->has('standard_fee_kobo')) {
+            $request->attributes->set('standard_fee_kobo', Setting::courseFeeKobo());
+        }
+
+        return (int) $request->attributes->get('standard_fee_kobo');
     }
 
     /**
@@ -60,7 +70,7 @@ class CohortResource extends AdminResource
             'seats_left' => $this->seats_available,
             'is_full' => $full,
             ...$fee,
-            ...$this->money('effective_fee', $this->effectiveFeeKobo(), $this->currency),
+            ...$this->money('effective_fee', $this->effectiveFeeKobo($this->standardFeeKobo($request)), $this->currency),
             'currency' => $this->currency,
             'venue' => $this->venue,
             'whatsapp_link' => $this->whatsapp_link,

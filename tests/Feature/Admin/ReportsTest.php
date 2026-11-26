@@ -185,6 +185,7 @@ test('the dashboard computes figures from records and shows only what the caller
         ->and($data['kpis']['seats_open'])->toBeGreaterThanOrEqual(15)
         ->and($data['kpis']['new_requests'])->toBeGreaterThanOrEqual(1)
         ->and($attention['hub_requests'])->toBe(1)
+        ->and($attention['failed_jobs'])->toBe(0)
         ->and($attention)->toHaveKeys(['requests', 'allocation_queue', 'transfers_to_confirm', 'ready_for_certificates'])
         ->and(collect($data['cohorts'])->firstWhere('id', $open->id)['seats_left'])->toBe(15)
         ->and($data)->toHaveKey('recent_activity');

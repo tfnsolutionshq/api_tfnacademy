@@ -6,11 +6,12 @@ namespace App\Notifications;
 
 use App\Enums\TemplateKey;
 use App\Models\Application;
+use Illuminate\Contracts\Queue\ShouldBeEncrypted;
 
 /**
  * Invites a new student account to set its password (paid, awarded or admin-created students).
  */
-final class StudentInvitationNotification extends TemplatedNotification
+final class StudentInvitationNotification extends TemplatedNotification implements ShouldBeEncrypted
 {
     public function __construct(
         private readonly string $token,

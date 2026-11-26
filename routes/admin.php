@@ -81,7 +81,7 @@ Route::prefix('files')->name('files.')->group(function (): void {
         ->middleware('can:media.view-any')
         ->name('index');
     Route::post('/', [FileController::class, 'store'])
-        ->middleware('can:media.upload')
+        ->middleware(['can:media.upload', 'throttle:admin-uploads'])
         ->name('store');
     Route::get('/{media}', [FileController::class, 'show'])
         ->whereUuid('media')
@@ -332,7 +332,7 @@ Route::prefix('cohorts')->name('cohorts.')->group(function (): void {
                 ->middleware('can:classrooms.view-any')
                 ->name('index');
             Route::post('/', [ClassroomPostController::class, 'store'])
-                ->middleware('can:classrooms.post')
+                ->middleware(['can:classrooms.post', 'throttle:admin-uploads'])
                 ->name('store');
             Route::post('/{classroomPost}/pin', [ClassroomPostController::class, 'pin'])
                 ->middleware('can:classrooms.pin')
@@ -666,7 +666,7 @@ Route::prefix('content')->name('content.')->group(function (): void {
             $route('post', "{$item}/unpublish", 'unpublish', 'publish')->name('unpublish');
 
             if ($collection->mediaKind() !== null) {
-                $route('post', "{$item}/media", 'media', 'update')->name('media');
+                $route('post', "{$item}/media", 'media', 'update')->middleware('throttle:admin-uploads')->name('media');
             }
         });
     }

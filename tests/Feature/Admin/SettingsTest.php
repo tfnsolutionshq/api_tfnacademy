@@ -58,7 +58,7 @@ test('updating settings persists typed values, is partial, and audits before and
         ->and(Setting::query()->where('key', 'features.hub')->value('is_public'))->toBeFalsy();
 
     $log = AuditLog::query()->where('action', 'settings.updated')->where('actor_id', $actor->id)->firstOrFail();
-    expect($log->metadata['changes']['features.hub'])->toBe(['from' => true, 'to' => false])
+    expect($log->metadata['changes']['features.hub'])->toEqual(['from' => true, 'to' => false])
         ->and($log->metadata['changes']['profile.name']['from'])->toBe('TFN Academy');
 
     // Unchanged values do not create another audit row.

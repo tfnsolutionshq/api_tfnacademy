@@ -179,3 +179,24 @@ test('a staff user without the route permission gets 403 on every admin route th
         $this->getJson("/api/v1/admin/{$path}")->assertForbidden();
     }
 });
+
+test('staff holding no permission beyond the staff pass are refused on every admin route', function (): void {
+    seedRolesAndPermissions();
+    $this->withoutMiddleware(ThrottleRequests::class);
+
+    actingAsUserWithPermission('admin.access');
+
+    // Own-notification routes and the dashboard (which filters its own blocks) rely on the staff pass alone.
+    $open = ['admin.ping', 'admin.dashboard', 'admin.notifications.index', 'admin.notifications.read', 'admin.notifications.read-all'];
+
+    foreach (adminRoutes() as $route) {
+        if (in_array($route->getName(), $open, true)) {
+            continue;
+        }
+
+        [$method, $uri] = resolvedAdminRequest($route);
+        $this->json($method, $uri)->assertForbidden("{$method} {$uri} is open without a permission");
+    }
+
+    expect($this->getJson('/api/v1/admin/dashboard')->assertOk()->json('data.kpis'))->toBe([]);
+});

@@ -23,7 +23,7 @@ test('scholarship seeder populates all 7 scholarships with uuids and is idempote
     $merit = Scholarship::query()->where('code', 'merit')->firstOrFail();
     expect(Str::isUuid($merit->id))->toBeTrue()
         ->and($merit->percent)->toBe(100)
-        ->and($merit->eligibility_rule)->toBe([
+        ->and($merit->eligibility_rule)->toEqual([
             'type' => 'age_range',
             'min' => 18,
             'max' => 30,

@@ -9,6 +9,7 @@ use App\Http\Middleware\EnsureFeatureEnabled;
 use App\Http\Middleware\EnsurePasswordChanged;
 use App\Http\Middleware\RejectHoneypot;
 use App\Http\Middleware\SecurityHeaders;
+use App\Services\Alerts\GoogleChatAlerter;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Auth\Middleware\Authorize;
@@ -75,6 +76,11 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        // Unexpected errors also go to Google Chat. Validation, 404 and permission errors are never reported.
+        $exceptions->report(function (Throwable $e): void {
+            app(GoogleChatAlerter::class)->exception($e);
+        });
+
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request): bool => $request->is('api/*') || $request->expectsJson()
         );

@@ -16,6 +16,11 @@ use Illuminate\Http\Request;
 class CertificationCandidateResource extends AdminResource
 {
     /**
+     * Request attribute under which a list puts figures worked out for the whole page.
+     */
+    public const PRELOADED = 'certificate_eligibility';
+
+    /**
      * @return array<string, mixed>
      */
     public function toArray(Request $request): array
@@ -28,7 +33,8 @@ class CertificationCandidateResource extends AdminResource
             'reference' => $this->application?->reference,
             'programme' => ['id' => $this->programme_id, 'name' => $this->programme?->name],
             'cohort' => $this->cohort !== null ? ['id' => $this->cohort->id, 'name' => $this->cohort->name] : null,
-            ...app(CertificateEligibility::class)->evaluate($this->resource),
+            ...$request->attributes->get(self::PRELOADED, [])[$this->resource->id]
+                ?? app(CertificateEligibility::class)->evaluate($this->resource),
         ];
     }
 }

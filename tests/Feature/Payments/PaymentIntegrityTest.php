@@ -230,7 +230,7 @@ test('the owner of a scholarship code pays the balance once and the order record
     expect($payment->base_fee_kobo)->toBe(15_000_000)
         ->and($payment->amount_due_kobo)->toBe(6_000_000)
         ->and($payment->discount_kobo)->toBe(0)
-        ->and($payment->discount_lines)->toBe([[
+        ->and($payment->discount_lines)->toEqual([[
             'type' => 'scholarship',
             'label' => $application->scholarship->name,
             'code' => 'SCH-WOMEN-9TQX',

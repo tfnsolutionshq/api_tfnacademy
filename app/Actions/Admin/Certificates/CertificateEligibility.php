@@ -12,6 +12,7 @@ use App\Models\Enrolment;
 use App\Models\EnrolmentAssessment;
 use App\Models\SessionAttendance;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Collection;
 
 /**
  * Eligibility (admin spec section 8): "ready" = every rule met OR facilitator-recommended.
@@ -30,7 +31,7 @@ final class CertificateEligibility
     /**
      * @return array{min_completion: int, min_attendance: int, min_grade: int, require_capstone: bool}
      */
-    public function rules(): array
+    public function thresholds(): array
     {
         $rules = $this->settings->handle()['certificates'] ?? [];
 
@@ -52,40 +53,72 @@ final class CertificateEligibility
      */
     public function evaluate(Enrolment $enrolment): array
     {
-        $rules = $this->rules();
-        $assessment = EnrolmentAssessment::query()->where('enrolment_id', $enrolment->id)->first();
+        return $this->evaluateMany(collect([$enrolment]))[$enrolment->id];
+    }
 
-        $recorded = $enrolment->cohort_id === null ? 0 : ClassSession::query()
-            ->where('cohort_id', $enrolment->cohort_id)
+    /**
+     * The figures for several learners with a fixed number of queries.
+     *
+     * @param  Collection<int, Enrolment>  $enrolments
+     * @return array<string, array{
+     *     completion_percent: int|null, attendance_percent: float|null, average_grade: int|null,
+     *     capstone_approved: bool, facilitator_recommended: bool,
+     *     sessions_recorded: int, sessions_attended: int,
+     *     rules_met: bool, ready: bool
+     * }> keyed by enrolment id
+     */
+    public function evaluateMany(Collection $enrolments): array
+    {
+        $rules = $this->thresholds();
+        $assessments = EnrolmentAssessment::query()->whereIn('enrolment_id', $enrolments->pluck('id'))->get()->keyBy('enrolment_id');
+
+        // Sessions of the learners' cohorts where attendance was taken.
+        $sessions = ClassSession::query()
+            ->whereIn('cohort_id', $enrolments->pluck('cohort_id')->filter()->unique())
             ->whereHas('attendances')
-            ->count();
+            ->get(['id', 'cohort_id'])
+            ->groupBy('cohort_id');
 
-        $attended = $recorded === 0 ? 0 : SessionAttendance::query()
-            ->where('enrolment_id', $enrolment->id)
+        $present = SessionAttendance::query()
+            ->whereIn('enrolment_id', $enrolments->pluck('id'))
             ->where('present', true)
-            ->whereIn('class_session_id', ClassSession::query()->where('cohort_id', $enrolment->cohort_id)->select('id'))
-            ->count();
+            ->whereIn('class_session_id', $sessions->flatten()->pluck('id'))
+            ->get(['enrolment_id', 'class_session_id'])
+            ->groupBy('enrolment_id');
 
         $meets = static fn (?int $value, int $minimum): bool => $minimum === 0 || ($value !== null && $value >= $minimum);
+        $results = [];
 
-        $rulesMet = $meets($assessment?->completion_percent, $rules['min_completion'])
-            && $meets($assessment?->average_grade, $rules['min_grade'])
-            && ($rules['min_attendance'] === 0 || ($recorded > 0 && $attended * 100 >= $rules['min_attendance'] * $recorded))
-            && (! $rules['require_capstone'] || (bool) $assessment?->capstone_approved);
+        foreach ($enrolments as $enrolment) {
+            $assessment = $assessments->get($enrolment->id);
+            $own = $enrolment->cohort_id !== null ? $sessions->get($enrolment->cohort_id) : null;
+            $recorded = $own?->count() ?? 0;
+            // Only the current cohort's sessions count, even if the learner was moved.
+            $attended = $recorded === 0
+                ? 0
+                : ($present->get($enrolment->id)?->whereIn('class_session_id', $own->pluck('id')->all())->count() ?? 0);
 
-        $recommended = (bool) $assessment?->facilitator_recommended;
+            $rulesMet = $meets($assessment?->completion_percent, $rules['min_completion'])
+                && $meets($assessment?->average_grade, $rules['min_grade'])
+                && ($rules['min_attendance'] === 0 || ($recorded > 0 && $attended * 100 >= $rules['min_attendance'] * $recorded))
+                && (! $rules['require_capstone'] || (bool) $assessment?->capstone_approved);
 
-        return [
-            'completion_percent' => $assessment?->completion_percent,
-            'attendance_percent' => $recorded === 0 ? null : round($attended * 100 / $recorded, 1),
-            'average_grade' => $assessment?->average_grade,
-            'capstone_approved' => (bool) $assessment?->capstone_approved,
-            'facilitator_recommended' => $recommended,
-            'sessions_recorded' => $recorded,
-            'sessions_attended' => $attended,
-            'rules_met' => $rulesMet,
-            'ready' => in_array($enrolment->status, self::STATUSES, true) && ($rulesMet || $recommended),
-        ];
+            $recommended = (bool) $assessment?->facilitator_recommended;
+
+            $results[$enrolment->id] = [
+                'completion_percent' => $assessment?->completion_percent,
+                'attendance_percent' => $recorded === 0 ? null : round($attended * 100 / $recorded, 1),
+                'average_grade' => $assessment?->average_grade,
+                'capstone_approved' => (bool) $assessment?->capstone_approved,
+                'facilitator_recommended' => $recommended,
+                'sessions_recorded' => $recorded,
+                'sessions_attended' => $attended,
+                'rules_met' => $rulesMet,
+                'ready' => in_array($enrolment->status, self::STATUSES, true) && ($rulesMet || $recommended),
+            ];
+        }
+
+        return $results;
     }
 
     /**
@@ -96,7 +129,7 @@ final class CertificateEligibility
      */
     public function scopeReady(Builder $query): Builder
     {
-        $rules = $this->rules();
+        $rules = $this->thresholds();
         $assessments = static fn () => EnrolmentAssessment::query()
             ->whereColumn('enrolment_assessments.enrolment_id', 'enrolments.id');
 

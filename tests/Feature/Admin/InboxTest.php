@@ -30,7 +30,6 @@ use Database\Seeders\SettingSeeder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
-use Illuminate\Support\Facades\Schema;
 
 const INBOX = '/api/v1/admin/requests';
 
@@ -119,10 +118,10 @@ test('the notification appears in the staff notification list', function (): voi
 });
 
 test('an inbox failure never fails the submission', function (): void {
-    Schema::drop('request_notes');
-    Schema::drop('inbox_requests');
+    InboxRequest::creating(static fn () => throw new RuntimeException('inbox unavailable'));
 
-    expect(submission('contact')->exists)->toBeTrue();
+    expect(submission('contact')->exists)->toBeTrue()
+        ->and(InboxRequest::query()->count())->toBe(0);
 });
 
 test('status follows the original record when it changes elsewhere', function (): void {

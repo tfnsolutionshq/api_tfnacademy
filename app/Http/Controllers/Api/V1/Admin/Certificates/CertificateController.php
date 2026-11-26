@@ -23,9 +23,11 @@ use App\Http\Resources\Admin\CertificationCandidateResource;
 use App\Jobs\Admin\GenerateCertificatePdf;
 use App\Models\Certificate;
 use App\Models\Enrolment;
+use App\Support\ListQuery\ListQuery;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\Response;
@@ -52,9 +54,14 @@ class CertificateController extends AdminController
     /**
      * Learners ready to certify. Requires permission: certificates.view-any.
      */
-    public function ready(Request $request, ListReadyToCertify $list): AnonymousResourceCollection
+    public function ready(Request $request, ListReadyToCertify $list, CertificateEligibility $eligibility): AnonymousResourceCollection
     {
-        return $this->paginated($list->query(), $request, $list->definition(), CertificationCandidateResource::class);
+        $page = ListQuery::paginate($list->query(), $request, $list->definition());
+        /** @var Collection<int, Enrolment> $learners */
+        $learners = collect($page->items());
+        $request->attributes->set(CertificationCandidateResource::PRELOADED, $eligibility->evaluateMany($learners));
+
+        return CertificationCandidateResource::collection($page);
     }
 
     /**
@@ -150,7 +157,7 @@ class CertificateController extends AdminController
      */
     public function rules(CertificateEligibility $eligibility): JsonResponse
     {
-        return $this->ok($eligibility->rules());
+        return $this->ok($eligibility->thresholds());
     }
 
     /**
@@ -179,7 +186,7 @@ class CertificateController extends AdminController
 
         $update->handle($this->actor($request), $values);
 
-        return $this->ok($eligibility->rules());
+        return $this->ok($eligibility->thresholds());
     }
 
     private function candidate(Enrolment $enrolment): CertificationCandidateResource

@@ -41,12 +41,24 @@ final class AllocateToCohort
             throw new UnprocessableEntityHttpException('The cohort does not belong to the same programme as this application.');
         }
 
+        // Placed learners are moved, not allocated again: allocating would take a second seat.
+        if ($application->status === ApplicationStatus::Enrolled && $application->cohort_id !== null && $application->cohort_id !== $cohort->id) {
+            throw new ConflictHttpException('This learner is already in a cohort. Move them instead.');
+        }
+
         // Idempotent: already in this cohort and active.
         if ($application->cohort_id === $cohort->id && $application->status === ApplicationStatus::Enrolled) {
             return $application;
         }
 
         $result = DB::transaction(function () use ($actor, $application, $cohort): Application {
+            // Re-read under a lock: another request may have placed them since the checks above.
+            $application = Application::query()->whereKey($application->id)->lockForUpdate()->firstOrFail();
+
+            if ($application->status === ApplicationStatus::Enrolled && $application->cohort_id !== null) {
+                throw new ConflictHttpException('This learner is already in a cohort.');
+            }
+
             /** @var Cohort $lockedCohort */
             $lockedCohort = Cohort::query()->whereKey($cohort->id)->lockForUpdate()->firstOrFail();
 
