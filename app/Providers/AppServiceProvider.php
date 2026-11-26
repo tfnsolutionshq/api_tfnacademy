@@ -22,13 +22,16 @@ use App\Models\ProgrammeCategory;
 use App\Models\ProgrammeLevel;
 use App\Models\SeatReservation;
 use App\Models\Setting;
+use App\Models\TalentProfile;
 use App\Models\Testimonial;
 use App\Models\User;
+use App\Models\Video;
 use App\Observers\EnrolmentSyncObserver;
 use App\Observers\HomeCacheObserver;
 use App\Observers\InboxSourceObserver;
 use App\Observers\PaymentObserver;
 use App\Observers\ProgrammeCacheObserver;
+use App\Observers\PublicMediaObserver;
 use App\Observers\StudentAccountObserver;
 use App\Services\Payments\FakeGateway;
 use App\Services\Payments\PaymentGateway;
@@ -119,6 +122,10 @@ class AppServiceProvider extends ServiceProvider
 
         foreach ($models as $model) {
             $model::observe(ProgrammeCacheObserver::class);
+        }
+
+        foreach ([BlogPost::class, Testimonial::class, TalentProfile::class, Video::class] as $mediaModel) {
+            $mediaModel::observe(PublicMediaObserver::class);
         }
 
         $homeModels = [

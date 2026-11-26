@@ -2,12 +2,17 @@
 
 declare(strict_types=1);
 
+use App\Enums\ContentCollection;
 use App\Http\Controllers\Api\V1\Admin\ActivityController;
 use App\Http\Controllers\Api\V1\Admin\Admissions\AdmissionsController;
 use App\Http\Controllers\Api\V1\Admin\Certificates\CertificateController;
+use App\Http\Controllers\Api\V1\Admin\Classrooms\ClassroomPostController;
 use App\Http\Controllers\Api\V1\Admin\Cohorts\CohortController;
 use App\Http\Controllers\Api\V1\Admin\Cohorts\FacilitatorController;
 use App\Http\Controllers\Api\V1\Admin\Cohorts\MemberController;
+use App\Http\Controllers\Api\V1\Admin\Content\BlogCategoryController;
+use App\Http\Controllers\Api\V1\Admin\Content\ContentController;
+use App\Http\Controllers\Api\V1\Admin\Content\TalentConsentController;
 use App\Http\Controllers\Api\V1\Admin\Facilitators\FacilitatorController as PeopleFacilitatorController;
 use App\Http\Controllers\Api\V1\Admin\FileController;
 use App\Http\Controllers\Api\V1\Admin\Finance\FinanceController;
@@ -293,7 +298,7 @@ Route::prefix('cohorts')->name('cohorts.')->group(function (): void {
         ->middleware('can:cohorts.create')
         ->name('store');
 
-    Route::prefix('{cohort}')->whereUuid(['cohort', 'facilitator', 'enrolment', 'session'])->group(function (): void {
+    Route::prefix('{cohort}')->whereUuid(['cohort', 'facilitator', 'enrolment', 'session', 'classroomPost'])->group(function (): void {
         Route::get('/', [CohortController::class, 'show'])
             ->middleware('can:cohorts.view')
             ->name('show');
@@ -316,6 +321,25 @@ Route::prefix('cohorts')->name('cohorts.')->group(function (): void {
         Route::delete('/facilitators/{facilitator}', [FacilitatorController::class, 'destroy'])
             ->middleware('can:cohorts.update')
             ->name('facilitators.destroy');
+
+        // Classroom (the cohort is the classroom)
+        Route::prefix('classroom/posts')->name('classroom.posts.')->scopeBindings()->group(function (): void {
+            Route::get('/', [ClassroomPostController::class, 'index'])
+                ->middleware('can:classrooms.view-any')
+                ->name('index');
+            Route::post('/', [ClassroomPostController::class, 'store'])
+                ->middleware('can:classrooms.post')
+                ->name('store');
+            Route::post('/{classroomPost}/pin', [ClassroomPostController::class, 'pin'])
+                ->middleware('can:classrooms.pin')
+                ->name('pin');
+            Route::post('/{classroomPost}/unpin', [ClassroomPostController::class, 'unpin'])
+                ->middleware('can:classrooms.pin')
+                ->name('unpin');
+            Route::delete('/{classroomPost}', [ClassroomPostController::class, 'destroy'])
+                ->middleware('can:classrooms.remove')
+                ->name('destroy');
+        });
 
         Route::get('/members', [MemberController::class, 'index'])
             ->middleware('can:enrolments.view-any')
@@ -593,4 +617,51 @@ Route::prefix('requests')->name('requests.')->group(function (): void {
             ->middleware('can:act,inboxRequest,action')
             ->name('actions');
     });
+});
+
+// Website content (blog, stories, talent, careers, FAQs, videos)
+Route::prefix('content')->name('content.')->group(function (): void {
+    Route::prefix('blog-categories')->name('blog-categories.')->group(function (): void {
+        Route::get('/', [BlogCategoryController::class, 'index'])
+            ->middleware('can:blog.view-any')
+            ->name('index');
+        Route::post('/', [BlogCategoryController::class, 'store'])
+            ->middleware('can:blog-categories.manage')
+            ->name('store');
+        Route::patch('/{blogCategory}', [BlogCategoryController::class, 'update'])
+            ->whereUuid('blogCategory')
+            ->middleware('can:blog-categories.manage')
+            ->name('update');
+        Route::delete('/{blogCategory}', [BlogCategoryController::class, 'destroy'])
+            ->whereUuid('blogCategory')
+            ->middleware('can:blog-categories.manage')
+            ->name('destroy');
+    });
+
+    Route::put('/talent/{talentProfile}/consent', TalentConsentController::class)
+        ->whereUuid('talentProfile')
+        ->middleware('can:talent.publish')
+        ->name('talent.consent');
+
+    foreach (ContentCollection::cases() as $collection) {
+        Route::prefix($collection->value)->name("{$collection->value}.")->group(function () use ($collection): void {
+            $route = static fn (string $method, string $uri, string $action, string $ability) => Route::{$method}($uri, [ContentController::class, $action])
+                ->defaults('collection', $collection->value)
+                ->middleware('can:'.$collection->permission($ability))
+                ->whereUuid($collection->parameter());
+            $item = '/{'.$collection->parameter().'}';
+
+            $route('get', '/', 'index', 'view-any')->name('index');
+            $route('post', '/', 'store', 'create')->name('store');
+            $route('get', $item, 'show', 'view')->name('show');
+            $route('patch', $item, 'update', 'update')->name('update');
+            $route('delete', $item, 'destroy', 'delete')->name('destroy');
+            $route('post', "{$item}/publish", 'publish', 'publish')->name('publish');
+            $route('post', "{$item}/unpublish", 'unpublish', 'publish')->name('unpublish');
+
+            if ($collection->mediaKind() !== null) {
+                $route('post', "{$item}/media", 'media', 'update')->name('media');
+            }
+        });
+    }
 });

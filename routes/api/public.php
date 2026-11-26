@@ -27,8 +27,10 @@ use App\Http\Controllers\Api\V1\Programmes\ProgrammeCategoryController;
 use App\Http\Controllers\Api\V1\Programmes\ProgrammeController;
 use App\Http\Controllers\Api\V1\Scholarships\ScholarshipController;
 use App\Http\Controllers\Api\V1\Settings\PublicSettingsController;
+use App\Http\Controllers\Api\V1\Talent\MyTalentConsentController;
 use App\Http\Controllers\Api\V1\Talent\TalentController;
 use App\Http\Controllers\Api\V1\Testimonials\TestimonialController;
+use App\Http\Controllers\Api\V1\Videos\VideoController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/health', HealthController::class)
@@ -92,6 +94,13 @@ Route::middleware('throttle:public-read')->group(function (): void {
 
     Route::get('/careers/roles/{code}', [CareerRoleController::class, 'show'])
         ->name('api.v1.careers.roles.show');
+
+    Route::get('/videos', [VideoController::class, 'index'])
+        ->name('api.v1.videos.index');
+
+    Route::get('/videos/{video}', [VideoController::class, 'show'])
+        ->whereUuid('video')
+        ->name('api.v1.videos.show');
 
     Route::get('/testimonials', [TestimonialController::class, 'index'])
         ->name('api.v1.testimonials.index');
@@ -212,4 +221,12 @@ Route::prefix('auth')->group(function (): void {
         Route::post('/logout-all', [AuthController::class, 'logoutAll'])->name('api.v1.auth.logout-all');
         Route::post('/change-password', [AuthController::class, 'changePassword'])->name('api.v1.auth.change-password');
     });
+});
+
+// The signed-in student's own consent to appear in the talent directory (ownership-scoped, no id accepted).
+Route::middleware(['auth:sanctum', 'active', 'password.changed', 'throttle:admin-api'])->group(function (): void {
+    Route::get('/me/talent-consent', [MyTalentConsentController::class, 'show'])
+        ->name('api.v1.me.talent-consent.show');
+    Route::put('/me/talent-consent', [MyTalentConsentController::class, 'update'])
+        ->name('api.v1.me.talent-consent.update');
 });

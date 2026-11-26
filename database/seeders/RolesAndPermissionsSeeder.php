@@ -27,6 +27,9 @@ class RolesAndPermissionsSeeder extends Seeder
             // students and facilitators
             ...AdminPeoplePermissionsSeeder::newPermissions(),
 
+            // testimonials (stories), FAQs, videos and classrooms
+            ...AdminContentPermissionsSeeder::newPermissions(),
+
             // users
             'users.view-any',
             'users.view',
@@ -252,6 +255,7 @@ class RolesAndPermissionsSeeder extends Seeder
                 'contact-messages.view-any',
                 'contact-messages.view',
                 'contact-messages.reply',
+                ...AdminContentPermissionsSeeder::classroomPermissions(),
             ],
 
             'finance-officer' => [
@@ -289,6 +293,8 @@ class RolesAndPermissionsSeeder extends Seeder
                 'talent.view',
                 'talent.create',
                 'talent.update',
+                ...AdminContentPermissionsSeeder::contentPermissions(),
+                ...AdminContentPermissionsSeeder::contentManagerGaps(),
                 'media.view-any',
                 'media.upload',
                 'media.delete',
@@ -354,6 +360,7 @@ class RolesAndPermissionsSeeder extends Seeder
                 'contact-messages.reply',
                 'applications.view-any',
                 'applications.view',
+                ...AdminContentPermissionsSeeder::classroomPermissions(),
             ],
 
             'student' => [],

@@ -3,12 +3,17 @@
 declare(strict_types=1);
 
 use App\Models\Application;
+use App\Models\BlogCategory;
+use App\Models\BlogPost;
+use App\Models\CareerRole;
 use App\Models\Certificate;
 use App\Models\Certification;
+use App\Models\ClassroomPost;
 use App\Models\ClassSession;
 use App\Models\Cohort;
 use App\Models\DataExport;
 use App\Models\Enrolment;
+use App\Models\Faq;
 use App\Models\HubBooking;
 use App\Models\HubSpace;
 use App\Models\InboxRequest;
@@ -18,7 +23,10 @@ use App\Models\ProgrammeLevel;
 use App\Models\ProgrammeVersion;
 use App\Models\PromoCode;
 use App\Models\Role;
+use App\Models\TalentProfile;
+use App\Models\Testimonial;
 use App\Models\User;
+use App\Models\Video;
 use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Routing\Route as RoutingRoute;
 use Illuminate\Support\Facades\Route;
@@ -109,6 +117,14 @@ function resolvedAdminRequest(RoutingRoute $route): array
         '{instructor}' => (User::query()->facilitators()->where('email', 'inventory-instructor@example.com')->first()
             ?? userWithRole('instructor', ['email' => 'inventory-instructor@example.com']))->id,
         '{application}' => $application->id,
+        '{post}' => (BlogPost::query()->first() ?? BlogPost::factory()->create())->id,
+        '{blogCategory}' => (BlogCategory::query()->first() ?? BlogCategory::factory()->create())->id,
+        '{story}' => (Testimonial::query()->first() ?? Testimonial::factory()->create(['programme_id' => $programme->id]))->id,
+        '{talentProfile}' => (TalentProfile::query()->first() ?? TalentProfile::factory()->create(['programme_id' => $programme->id]))->id,
+        '{careerRole}' => (CareerRole::query()->first() ?? CareerRole::factory()->create())->id,
+        '{faq}' => (Faq::query()->first() ?? Faq::factory()->create())->id,
+        '{video}' => (Video::query()->first() ?? Video::factory()->create())->id,
+        '{classroomPost}' => (ClassroomPost::query()->first() ?? ClassroomPost::factory()->create(['cohort_id' => $cohort->id]))->id,
         '{inboxRequest}' => InboxRequest::query()->firstOrFail()->id,
         '{action}' => 'approve',
         '{payment}' => (Payment::query()->first() ?? Payment::factory()->create(['application_id' => $application->id]))->id,

@@ -25,6 +25,7 @@ class TestimonialResource extends JsonResource
             'programme_label' => $this->programme_label,
             'quote' => $this->quote,
             'sort_order' => $this->sort_order,
+            'photo_url' => $this->photoUrl(),
         ];
     }
 }

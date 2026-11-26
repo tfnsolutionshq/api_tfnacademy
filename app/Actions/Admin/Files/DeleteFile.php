@@ -5,9 +5,14 @@ declare(strict_types=1);
 namespace App\Actions\Admin\Files;
 
 use App\Actions\Admin\Audit\AdminAudit;
+use App\Models\BlogPost;
+use App\Models\ClassroomPost;
 use App\Models\MediaAsset;
 use App\Models\Programme;
+use App\Models\TalentProfile;
+use App\Models\Testimonial;
 use App\Models\User;
+use App\Models\Video;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
@@ -29,6 +34,16 @@ final class DeleteFile
 
             if (Programme::query()->where('syllabus_media_asset_id', $media->getKey())->exists()) {
                 throw new ConflictHttpException('This file is a programme syllabus. Replace it there before deleting.');
+            }
+
+            $inUse = BlogPost::query()->where('cover_media_asset_id', $media->getKey())->exists()
+                || Testimonial::query()->where('photo_media_asset_id', $media->getKey())->exists()
+                || TalentProfile::query()->where('photo_media_asset_id', $media->getKey())->exists()
+                || Video::query()->where('media_asset_id', $media->getKey())->exists()
+                || ClassroomPost::query()->where('attachment_media_asset_id', $media->getKey())->exists();
+
+            if ($inUse) {
+                throw new ConflictHttpException('This file is used by website content or a classroom post. Replace it there first.');
             }
 
             $media->delete();

@@ -9,7 +9,7 @@ declare(strict_types=1);
  * - Levels are cumulative: write includes read, delete includes write.
  * - Every permission in the catalogue (except the `admin.access` staff pass, which is managed automatically)
  *   must appear in exactly one area; tests enforce this.
- * - `classrooms` is intentionally empty until the classrooms stage adds its permissions.
+ * - Removing a classroom post keeps the record (moderation), so it sits at write level.
  */
 return [
     'programmes' => [
@@ -74,14 +74,21 @@ return [
         'label' => 'Website content',
         'read' => [
             'blog.view-any', 'talent.view-any', 'talent.view', 'careers.view-any', 'media.view-any',
+            'testimonials.view-any', 'faqs.view-any', 'videos.view-any',
         ],
         'write' => [
             'blog.create', 'blog.update', 'blog.publish', 'blog-categories.manage',
             'talent.create', 'talent.update', 'talent.publish',
             'careers.create', 'careers.update',
+            'testimonials.create', 'testimonials.update', 'testimonials.publish',
+            'faqs.create', 'faqs.update', 'faqs.publish',
+            'videos.create', 'videos.update', 'videos.publish',
             'media.upload',
         ],
-        'delete' => ['blog.delete', 'talent.delete', 'careers.delete', 'media.delete'],
+        'delete' => [
+            'blog.delete', 'talent.delete', 'careers.delete', 'media.delete',
+            'testimonials.delete', 'faqs.delete', 'videos.delete',
+        ],
     ],
     'inbox' => [
         'label' => 'Inbox',
@@ -101,8 +108,8 @@ return [
     ],
     'classrooms' => [
         'label' => 'Classrooms',
-        'read' => [],
-        'write' => [],
+        'read' => ['classrooms.view-any'],
+        'write' => ['classrooms.post', 'classrooms.pin', 'classrooms.remove'],
         'delete' => [],
     ],
     'people' => [

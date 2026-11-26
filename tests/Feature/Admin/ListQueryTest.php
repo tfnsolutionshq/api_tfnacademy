@@ -22,6 +22,9 @@ test('every admin list (index) endpoint goes through the shared list mechanism',
         'api/v1/admin/payments', 'api/v1/admin/promo-codes', 'api/v1/admin/requests', 'api/v1/admin/students',
         'api/v1/admin/certificates', 'api/v1/admin/certificates/ready',
         'api/v1/admin/hub/spaces', 'api/v1/admin/hub/bookings',
+        'api/v1/admin/content/blog', 'api/v1/admin/content/blog-categories', 'api/v1/admin/content/stories',
+        'api/v1/admin/content/talent', 'api/v1/admin/content/careers', 'api/v1/admin/content/faqs',
+        'api/v1/admin/content/videos', 'api/v1/admin/cohorts/{cohort}/classroom/posts',
     );
 
     // One user calls every list several times, which exceeds the 120/minute admin limit.

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Contracts\HasPublicMedia;
 use App\Enums\BlogPostStatus;
 use App\Support\ReadTimeCalculator;
 use Carbon\CarbonImmutable;
@@ -33,7 +34,7 @@ use Illuminate\Support\Facades\Storage;
  * @property string $author_name
  * @property int $read_time
  */
-class BlogPost extends Model
+class BlogPost extends Model implements HasPublicMedia
 {
     /** @use HasFactory<BlogPostFactory> */
     use HasFactory, HasUuids, SoftDeletes;
@@ -48,6 +49,7 @@ class BlogPost extends Model
         'category_id',
         'body',
         'cover_path',
+        'cover_media_asset_id',
         'cover_icon',
         'status',
         'published_at',
@@ -121,6 +123,32 @@ class BlogPost extends Model
         $disk = (string) config('tfn.public_media_disk', 'public');
 
         return Storage::disk($disk)->url($path);
+    }
+
+    /**
+     * @return BelongsTo<MediaAsset, $this>
+     */
+    public function mediaAsset(): BelongsTo
+    {
+        return $this->belongsTo(MediaAsset::class, 'cover_media_asset_id');
+    }
+
+    public function mediaIdColumn(): string
+    {
+        return 'cover_media_asset_id';
+    }
+
+    public function publicPathColumn(): string
+    {
+        return 'cover_path';
+    }
+
+    public function isPubliclyLive(): bool
+    {
+        return $this->status === BlogPostStatus::Published
+            && $this->published_at !== null
+            && $this->published_at->lte(CarbonImmutable::now('UTC'))
+            && ! $this->trashed();
     }
 
     public function readTimeLabel(): string

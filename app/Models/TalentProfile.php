@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Contracts\HasPublicMedia;
 use App\Enums\TalentAvailability;
 use Carbon\CarbonInterface;
 use Database\Factories\TalentProfileFactory;
@@ -32,8 +33,10 @@ use Illuminate\Support\Facades\Storage;
  * @property CarbonInterface|null $consent_given_at
  * @property bool $is_published
  * @property int $sort_order
+ * @property string|null $user_id
+ * @property string|null $photo_media_asset_id
  */
-class TalentProfile extends Model
+class TalentProfile extends Model implements HasPublicMedia
 {
     /** @use HasFactory<TalentProfileFactory> */
     use HasFactory, HasUuids, SoftDeletes;
@@ -54,6 +57,8 @@ class TalentProfile extends Model
         'consent_given_at',
         'is_published',
         'sort_order',
+        'user_id',
+        'photo_media_asset_id',
     ];
 
     /**
@@ -83,6 +88,39 @@ class TalentProfile extends Model
     public function programme(): BelongsTo
     {
         return $this->belongsTo(Programme::class);
+    }
+
+    /**
+     * The graduate's own account, when linked. Only they can change consent once it is.
+     *
+     * @return BelongsTo<User, $this>
+     */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    /**
+     * @return BelongsTo<MediaAsset, $this>
+     */
+    public function mediaAsset(): BelongsTo
+    {
+        return $this->belongsTo(MediaAsset::class, 'photo_media_asset_id');
+    }
+
+    public function mediaIdColumn(): string
+    {
+        return 'photo_media_asset_id';
+    }
+
+    public function publicPathColumn(): string
+    {
+        return 'photo_path';
+    }
+
+    public function isPubliclyLive(): bool
+    {
+        return (bool) $this->is_published && $this->consent_given_at !== null && ! $this->trashed();
     }
 
     /**

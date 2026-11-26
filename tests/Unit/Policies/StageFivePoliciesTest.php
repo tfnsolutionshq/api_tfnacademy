@@ -48,7 +48,9 @@ test('stage 5 policies enforce granular permissions, consent before talent publi
         ->and(Gate::forUser($plainUser)->allows('viewAny', CareerRole::class))->toBeFalse()
         ->and(Gate::forUser($contentManager)->allows('publish', $post))->toBeTrue()
         ->and(Gate::forUser($contentManager)->allows('create', $category))->toBeTrue()
-        ->and(Gate::forUser($contentManager)->allows('publish', $talentWithConsent))->toBeFalse()
+        // Stage 9: content-manager runs the whole website area, talent publishing included (consent still required).
+        ->and(Gate::forUser($contentManager)->allows('publish', $talentWithConsent))->toBeTrue()
+        ->and(Gate::forUser($contentManager)->allows('publish', $talentWithoutConsent))->toBeFalse()
         ->and(Gate::forUser($bd)->allows('publish', $talentWithConsent))->toBeTrue()
         ->and(Gate::forUser($bd)->allows('publish', $talentWithoutConsent))->toBeFalse()
         ->and(Gate::forUser($hr)->allows('create', CareerRole::class))->toBeTrue()

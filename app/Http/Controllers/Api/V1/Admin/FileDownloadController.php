@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\V1\Admin;
 
+use App\Models\ClassroomPost;
 use App\Models\DataExport;
 use App\Models\MediaAsset;
 use App\Models\User;
@@ -17,7 +18,8 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 /**
  * Streams a private file for a valid signed URL. The signature (checked by the `signed` middleware) proves the link
  * was issued to user `u`; this controller re-checks that the user is still active and still holds `media.view-any`
- * (`payments.export` for payment export files).
+ * (`payments.export` for payment export files,
+ * `classrooms.view-any` for classroom attachments).
  */
 class FileDownloadController extends AdminController
 {
@@ -25,8 +27,12 @@ class FileDownloadController extends AdminController
     {
         $user = User::query()->find((string) $request->query('u'));
 
-        // Export files need the export permission, not media library access.
-        $permission = $media->collection === DataExport::COLLECTION ? 'payments.export' : 'media.view-any';
+        // Export files and classroom attachments have their own permission, not media library access.
+        $permission = match ($media->collection) {
+            DataExport::COLLECTION => 'payments.export',
+            ClassroomPost::ATTACHMENT_COLLECTION => 'classrooms.view-any',
+            default => 'media.view-any',
+        };
 
         if (! $user instanceof User || ! $user->is_active || ! Gate::forUser($user)->allows($permission)) {
             throw new AccessDeniedHttpException('This download link is no longer valid.');

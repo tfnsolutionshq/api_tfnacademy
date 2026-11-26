@@ -41,6 +41,14 @@ class Cohort extends Model
     use HasFactory, HasUuids, SoftDeletes;
 
     /**
+     * @return HasMany<ClassroomPost, $this>
+     */
+    public function classroomPosts(): HasMany
+    {
+        return $this->hasMany(ClassroomPost::class);
+    }
+
+    /**
      * @var list<string>
      */
     protected $fillable = [
