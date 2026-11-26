@@ -96,6 +96,9 @@ test('new settings never leak into the live public settings endpoint', function 
 
     $after = $this->getJson('/api/v1/settings/public')->assertOk()->json();
 
+    // Only the feature flags are published (so the website can hide what is off).
+    expect($after['data']['features']['hub'])->toBeFalse();
+    unset($before['data']['features'], $after['data']['features']);
     expect($after)->toBe($before);
 });
 

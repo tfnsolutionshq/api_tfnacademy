@@ -16,6 +16,7 @@ use App\Models\HubSpace;
 use App\Models\Programme;
 use App\Models\Setting;
 use App\Models\Testimonial;
+use App\Support\Features;
 use App\Support\HomeCache;
 use App\Support\HubHours;
 use Illuminate\Database\Eloquent\Builder;
@@ -69,7 +70,7 @@ final class GetHomeAggregate
                     ->get();
 
                 $settings = Setting::query()
-                    ->whereIn('key', ['hub_address', 'currency'])
+                    ->whereIn('key', ['hub_address', 'currency', 'features.hub'])
                     ->pluck('value', 'key');
 
                 $hubAddress = is_string($settings->get('hub_address')) && trim((string) $settings->get('hub_address')) !== ''
@@ -91,7 +92,7 @@ final class GetHomeAggregate
                     'featured_programmes' => ProgrammeCardResource::collection($featuredProgrammes)->resolve($request),
                     'latest_blog_posts' => BlogPostCardResource::collection($latestBlogPosts)->resolve($request),
                     'testimonials' => TestimonialResource::collection($testimonials)->resolve($request),
-                    'hub_teaser' => [
+                    'hub_teaser' => ! Features::isOn($settings->get('features.hub')) ? null : [
                         'address' => $hubAddress,
                         'closing_time' => HubHours::current()['closing_time'],
                         'currency' => $currency,

@@ -16,4 +16,5 @@ enum ApiErrorCode: string
     case InternalError = 'INTERNAL_ERROR';
     case AccountDeactivated = 'ACCOUNT_DEACTIVATED';
     case PasswordChangeRequired = 'PASSWORD_CHANGE_REQUIRED';
+    case FeatureDisabled = 'FEATURE_DISABLED';
 }

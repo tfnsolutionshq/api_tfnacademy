@@ -132,7 +132,7 @@ return [
     ],
     'reports' => [
         'label' => 'Reports and activity',
-        'read' => ['audit-logs.view-any'],
+        'read' => ['audit-logs.view-any', 'reports.view'],
         'write' => [],
         'delete' => [],
     ],

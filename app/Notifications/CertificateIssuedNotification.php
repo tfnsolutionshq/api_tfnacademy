@@ -4,44 +4,53 @@ declare(strict_types=1);
 
 namespace App\Notifications;
 
+use App\Enums\TemplateKey;
 use App\Models\Certificate;
 use App\Support\CertificateVerifyUrl;
-use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
-use Illuminate\Notifications\Notification;
 
 /**
  * Tells a learner their certificate has been issued (also sent for a reissue).
  */
-final class CertificateIssuedNotification extends Notification implements ShouldQueue
+final class CertificateIssuedNotification extends TemplatedNotification
 {
-    use Queueable;
-
     public function __construct(
         public readonly Certificate $certificate,
     ) {}
 
-    /**
-     * @return list<string>
-     */
-    public function via(object $notifiable): array
+    public function templateKey(): TemplateKey
     {
-        return ['mail'];
+        return TemplateKey::CertificateIssued;
     }
 
-    public function toMail(object $notifiable): MailMessage
+    public function values(object $notifiable): array
     {
-        $url = CertificateVerifyUrl::for($this->certificate->number);
+        $this->certificate->loadMissing('programme');
 
-        $mail = (new MailMessage)
-            ->subject(sprintf('Your certificate %s — TFN Academy', $this->certificate->number))
-            ->greeting(sprintf('Congratulations, %s!', $this->certificate->holder_name))
-            ->line(sprintf('Your certificate for %s (%s) has been issued.', $this->certificate->programme->name ?? 'your programme', $this->certificate->level))
+        return [
+            'first_name' => self::firstName($this->certificate->holder_name),
+            'programme' => $this->certificate->programme->name ?? 'your programme',
+            'cert_link' => CertificateVerifyUrl::for($this->certificate->number),
+        ];
+    }
+
+    protected function greeting(object $notifiable): string
+    {
+        return sprintf('Congratulations, %s!', $this->certificate->holder_name);
+    }
+
+    protected function subjectSuffix(): string
+    {
+        return "({$this->certificate->number})";
+    }
+
+    protected function appendFixedLines(MailMessage $mail): void
+    {
+        $mail->line(sprintf('Level: %s', $this->certificate->level))
             ->line(sprintf('Certificate number: %s', $this->certificate->number));
 
-        return $url !== null
-            ? $mail->action('Verify your certificate', $url)
-            : $mail->line('Anyone can confirm it using this number on our website.');
+        if (CertificateVerifyUrl::for($this->certificate->number) === null) {
+            $mail->line('Anyone can confirm it using this number on our website.');
+        }
     }
 }

@@ -191,6 +191,9 @@ class RolesAndPermissionsSeeder extends Seeder
 
             // audit
             'audit-logs.view-any',
+
+            // reports
+            ...AdminReportPermissionsSeeder::newPermissions(),
         ];
     }
 

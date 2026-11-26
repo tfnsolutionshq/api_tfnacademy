@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Enums\ContentCollection;
+use App\Enums\ReportType;
 use App\Http\Controllers\Api\V1\Admin\ActivityController;
 use App\Http\Controllers\Api\V1\Admin\Admissions\AdmissionsController;
 use App\Http\Controllers\Api\V1\Admin\Certificates\CertificateController;
@@ -22,11 +23,14 @@ use App\Http\Controllers\Api\V1\Admin\Finance\PromoCodeController;
 use App\Http\Controllers\Api\V1\Admin\Hub\HubBookingController;
 use App\Http\Controllers\Api\V1\Admin\Hub\HubSpaceController;
 use App\Http\Controllers\Api\V1\Admin\Inbox\InboxController;
+use App\Http\Controllers\Api\V1\Admin\IntegrationController;
 use App\Http\Controllers\Api\V1\Admin\NotificationController;
+use App\Http\Controllers\Api\V1\Admin\Notifications\TemplateController;
 use App\Http\Controllers\Api\V1\Admin\PingController;
 use App\Http\Controllers\Api\V1\Admin\Programmes\CertificationController;
 use App\Http\Controllers\Api\V1\Admin\Programmes\ProgrammeContentController;
 use App\Http\Controllers\Api\V1\Admin\Programmes\ProgrammeController;
+use App\Http\Controllers\Api\V1\Admin\ReportController;
 use App\Http\Controllers\Api\V1\Admin\RoleController;
 use App\Http\Controllers\Api\V1\Admin\Scholarships\AptitudeTestSettingsController;
 use App\Http\Controllers\Api\V1\Admin\Scholarships\ScholarshipApplicationController;
@@ -430,7 +434,7 @@ Route::prefix('scholarship-applications')->name('scholarship-applications.')->gr
 });
 
 // TFN Hub
-Route::prefix('hub')->name('hub.')->group(function (): void {
+Route::prefix('hub')->name('hub.')->middleware('feature:hub')->group(function (): void {
     Route::get('/overview', [HubSpaceController::class, 'overview'])
         ->middleware('can:hub-bookings.view-any')
         ->name('overview');
@@ -644,7 +648,9 @@ Route::prefix('content')->name('content.')->group(function (): void {
         ->name('talent.consent');
 
     foreach (ContentCollection::cases() as $collection) {
-        Route::prefix($collection->value)->name("{$collection->value}.")->group(function () use ($collection): void {
+        $flag = $collection->featureFlag();
+
+        Route::prefix($collection->value)->name("{$collection->value}.")->middleware($flag !== null ? ["feature:{$flag}"] : [])->group(function () use ($collection): void {
             $route = static fn (string $method, string $uri, string $action, string $ability) => Route::{$method}($uri, [ContentController::class, $action])
                 ->defaults('collection', $collection->value)
                 ->middleware('can:'.$collection->permission($ability))
@@ -664,4 +670,44 @@ Route::prefix('content')->name('content.')->group(function (): void {
             }
         });
     }
+});
+
+// Dashboard (staff pass: each block checks the caller's own permissions) and reports
+Route::get('/dashboard', [ReportController::class, 'dashboard'])
+    ->middleware('can:admin.access')
+    ->name('dashboard');
+Route::get('/reports/{report}', [ReportController::class, 'show'])
+    ->whereIn('report', array_column(ReportType::cases(), 'value'))
+    ->middleware('can:reports.view')
+    ->name('reports.show');
+
+// Integrations and message templates
+Route::get('/integrations', IntegrationController::class)
+    ->middleware('can:settings.view')
+    ->name('integrations');
+Route::get('/notification-channels', [TemplateController::class, 'channels'])
+    ->middleware('can:settings.view')
+    ->name('notification-channels.show');
+Route::put('/notification-channels', [TemplateController::class, 'updateChannels'])
+    ->middleware('can:settings.update')
+    ->name('notification-channels.update');
+Route::get('/notification-deliveries', [TemplateController::class, 'deliveries'])
+    ->middleware('can:settings.view')
+    ->name('notification-deliveries.index');
+Route::prefix('notification-templates')->name('notification-templates.')->group(function (): void {
+    Route::get('/', [TemplateController::class, 'index'])
+        ->middleware('can:settings.view')
+        ->name('index');
+
+    Route::prefix('{notificationTemplate}')->whereUuid('notificationTemplate')->group(function (): void {
+        Route::get('/', [TemplateController::class, 'show'])
+            ->middleware('can:settings.view')
+            ->name('show');
+        Route::patch('/', [TemplateController::class, 'update'])
+            ->middleware('can:settings.update')
+            ->name('update');
+        Route::post('/preview', [TemplateController::class, 'preview'])
+            ->middleware('can:settings.view')
+            ->name('preview');
+    });
 });

@@ -160,6 +160,8 @@ test('every admin mutation route is accounted for as audited', function (): void
         'admin.promo-codes.update' => 'PromoCodesTest',
         'admin.promo-codes.toggle' => 'PromoCodesTest',
         'admin.promo-codes.destroy' => 'PromoCodesTest',
+        'admin.notification-templates.update' => 'NotificationTemplatesTest',
+        'admin.notification-channels.update' => 'NotificationTemplatesTest',
         'admin.content.blog.store' => 'ContentTest',
         'admin.content.blog.update' => 'ContentTest',
         'admin.content.blog.destroy' => 'ContentTest',
@@ -208,7 +210,7 @@ test('every admin mutation route is accounted for as audited', function (): void
         ->filter(static fn ($route): bool => array_diff($route->methods(), ['GET', 'HEAD']) !== [])
         ->map(static fn ($route): string => (string) $route->getName())
         // POST that only renders a preview and writes nothing.
-        ->reject(static fn (string $name): bool => $name === 'admin.programmes.preview')
+        ->reject(static fn (string $name): bool => in_array($name, ['admin.programmes.preview', 'admin.notification-templates.preview'], true))
         ->sort()->values()->all();
 
     $expected = array_keys($audited);

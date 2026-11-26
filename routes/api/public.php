@@ -18,6 +18,7 @@ use App\Http\Controllers\Api\V1\Home\HomeController;
 use App\Http\Controllers\Api\V1\Hub\HubController;
 use App\Http\Controllers\Api\V1\Kids\KidsController;
 use App\Http\Controllers\Api\V1\Lookups\LookupsController;
+use App\Http\Controllers\Api\V1\Me\NotificationController as MyNotificationController;
 use App\Http\Controllers\Api\V1\Media\SiteSlotController;
 use App\Http\Controllers\Api\V1\Payments\PaymentController;
 use App\Http\Controllers\Api\V1\Payments\PaymentVerificationController;
@@ -69,15 +70,19 @@ Route::middleware('throttle:public-read')->group(function (): void {
         ->name('api.v1.scholarships.show');
 
     Route::get('/kids', [KidsController::class, 'index'])
+        ->middleware('feature:kids')
         ->name('api.v1.kids.index');
 
     Route::get('/corporate', [CorporateController::class, 'index'])
+        ->middleware('feature:corporate')
         ->name('api.v1.corporate.index');
 
     Route::get('/talent', [TalentController::class, 'index'])
+        ->middleware('feature:talent')
         ->name('api.v1.talent.index');
 
     Route::get('/talent/{code}', [TalentController::class, 'show'])
+        ->middleware('feature:talent')
         ->name('api.v1.talent.show');
 
     Route::get('/blog', [BlogController::class, 'index'])
@@ -90,9 +95,11 @@ Route::middleware('throttle:public-read')->group(function (): void {
         ->name('api.v1.blog.show');
 
     Route::get('/careers/roles', [CareerRoleController::class, 'index'])
+        ->middleware('feature:careers')
         ->name('api.v1.careers.roles.index');
 
     Route::get('/careers/roles/{code}', [CareerRoleController::class, 'show'])
+        ->middleware('feature:careers')
         ->name('api.v1.careers.roles.show');
 
     Route::get('/videos', [VideoController::class, 'index'])
@@ -106,15 +113,19 @@ Route::middleware('throttle:public-read')->group(function (): void {
         ->name('api.v1.testimonials.index');
 
     Route::get('/hub', [HubController::class, 'index'])
+        ->middleware('feature:hub')
         ->name('api.v1.hub.index');
 
     Route::get('/hub/spaces', [HubController::class, 'spaces'])
+        ->middleware('feature:hub')
         ->name('api.v1.hub.spaces.index');
 
     Route::get('/hub/spaces/{slug}', [HubController::class, 'showSpace'])
+        ->middleware('feature:hub')
         ->name('api.v1.hub.spaces.show');
 
     Route::post('/hub/quote', [HubController::class, 'quote'])
+        ->middleware('feature:hub')
         ->name('api.v1.hub.quote');
 
     Route::get('/site/slots', SiteSlotController::class)
@@ -129,6 +140,7 @@ Route::middleware('throttle:public-read')->group(function (): void {
 
 Route::post('/hub/bookings', [HubController::class, 'storeBooking'])
     ->middleware(['throttle:public-form', 'honeypot'])
+    ->middleware('feature:hub')
     ->name('api.v1.hub.bookings.store');
 
 Route::get('/certificates/verify/{number}', [CertificateController::class, 'verify'])
@@ -141,6 +153,7 @@ Route::get('/public/certificates/{number}', [PublicCertificateController::class,
 
 Route::post('/kids/registrations', [KidsController::class, 'store'])
     ->middleware(['throttle:public-form', 'honeypot'])
+    ->middleware('feature:kids')
     ->name('api.v1.kids.registrations.store');
 
 Route::post('/contact', [ContactMessageController::class, 'store'])
@@ -149,14 +162,17 @@ Route::post('/contact', [ContactMessageController::class, 'store'])
 
 Route::post('/corporate/requests', [CorporateController::class, 'store'])
     ->middleware(['throttle:public-form', 'honeypot'])
+    ->middleware('feature:corporate')
     ->name('api.v1.corporate.requests.store');
 
 Route::post('/consultations', [ConsultationController::class, 'store'])
     ->middleware(['throttle:public-form', 'honeypot'])
+    ->middleware('feature:talent')
     ->name('api.v1.consultations.store');
 
 Route::post('/careers/applications', [CareerApplicationController::class, 'store'])
     ->middleware(['throttle:public-form', 'honeypot'])
+    ->middleware('feature:careers')
     ->name('api.v1.careers.applications.store');
 
 Route::post('/applications', [ApplicationController::class, 'store'])
@@ -223,10 +239,18 @@ Route::prefix('auth')->group(function (): void {
     });
 });
 
-// The signed-in student's own consent to appear in the talent directory (ownership-scoped, no id accepted).
+// The signed-in user's own talent consent and notifications (ownership-scoped).
 Route::middleware(['auth:sanctum', 'active', 'password.changed', 'throttle:admin-api'])->group(function (): void {
     Route::get('/me/talent-consent', [MyTalentConsentController::class, 'show'])
         ->name('api.v1.me.talent-consent.show');
     Route::put('/me/talent-consent', [MyTalentConsentController::class, 'update'])
         ->name('api.v1.me.talent-consent.update');
+
+    Route::get('/me/notifications', [MyNotificationController::class, 'index'])
+        ->name('api.v1.me.notifications.index');
+    Route::post('/me/notifications/read-all', [MyNotificationController::class, 'readAll'])
+        ->name('api.v1.me.notifications.read-all');
+    Route::post('/me/notifications/{notification}/read', [MyNotificationController::class, 'read'])
+        ->whereUuid('notification')
+        ->name('api.v1.me.notifications.read');
 });

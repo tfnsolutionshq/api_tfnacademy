@@ -51,6 +51,18 @@ enum ContentCollection: string
     }
 
     /**
+     * Feature flag that switches this collection off, if any.
+     */
+    public function featureFlag(): ?string
+    {
+        return match ($this) {
+            self::Talent => 'talent',
+            self::Careers => 'careers',
+            default => null,
+        };
+    }
+
+    /**
      * `image`, `video`, or null when the collection takes no upload.
      */
     public function mediaKind(): ?string

@@ -18,6 +18,10 @@ Schedule::command('enrolments:expire-holds')
     ->everyMinute()
     ->withoutOverlapping();
 
+Schedule::command('reminders:send')
+    ->everyMinute()
+    ->withoutOverlapping();
+
 Schedule::command('blog:publish-scheduled')
     ->everyMinute()
     ->withoutOverlapping();

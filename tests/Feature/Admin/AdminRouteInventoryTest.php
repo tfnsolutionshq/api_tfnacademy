@@ -18,6 +18,7 @@ use App\Models\HubBooking;
 use App\Models\HubSpace;
 use App\Models\InboxRequest;
 use App\Models\MediaAsset;
+use App\Models\NotificationTemplate;
 use App\Models\Payment;
 use App\Models\ProgrammeLevel;
 use App\Models\ProgrammeVersion;
@@ -52,7 +53,7 @@ test('every admin route sits in the admin group and declares its own permission'
         );
 
         // Only the ping route and the caller-scoped notification routes rely on the staff pass alone.
-        $staffPassOnly = ['admin.ping', 'admin.notifications.index', 'admin.notifications.read', 'admin.notifications.read-all'];
+        $staffPassOnly = ['admin.ping', 'admin.dashboard', 'admin.notifications.index', 'admin.notifications.read', 'admin.notifications.read-all'];
 
         if (! in_array($name, $staffPassOnly, true)) {
             expect($ownPermissions->isNotEmpty())->toBeTrue("[{$name}] must declare a specific permission with can:");
@@ -117,6 +118,8 @@ function resolvedAdminRequest(RoutingRoute $route): array
         '{instructor}' => (User::query()->facilitators()->where('email', 'inventory-instructor@example.com')->first()
             ?? userWithRole('instructor', ['email' => 'inventory-instructor@example.com']))->id,
         '{application}' => $application->id,
+        '{report}' => 'conversion',
+        '{notificationTemplate}' => NotificationTemplate::query()->firstOrFail()->id,
         '{post}' => (BlogPost::query()->first() ?? BlogPost::factory()->create())->id,
         '{blogCategory}' => (BlogCategory::query()->first() ?? BlogCategory::factory()->create())->id,
         '{story}' => (Testimonial::query()->first() ?? Testimonial::factory()->create(['programme_id' => $programme->id]))->id,

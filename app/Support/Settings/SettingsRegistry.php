@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Support\Settings;
 
 use App\Enums\SettingType;
+use App\Support\Integrations;
 use Illuminate\Validation\Rule;
 
 /**
@@ -13,7 +14,7 @@ use Illuminate\Validation\Rule;
  */
 final class SettingsRegistry
 {
-    public const GROUPS = ['profile', 'branding', 'features', 'scholarships', 'certificates', 'hub'];
+    public const GROUPS = ['profile', 'branding', 'features', 'scholarships', 'certificates', 'hub', 'integrations'];
 
     /**
      * @return array<string, array{group: string, type: SettingType, rules: list<mixed>, default: mixed, description: string}>
@@ -76,6 +77,15 @@ final class SettingsRegistry
                 'rules' => ['required', 'date_format:H:i'],
                 'default' => $default,
                 'description' => 'TFN Hub '.str_replace('_', ' ', $name),
+            ];
+        }
+
+        foreach (Integrations::ALL as $name => $integration) {
+            $definitions["integrations.{$name}"] = [
+                'type' => SettingType::Boolean,
+                'rules' => ['required', 'boolean'],
+                'default' => $integration['default'],
+                'description' => $integration['label'].' integration enabled',
             ];
         }
 

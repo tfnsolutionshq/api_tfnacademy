@@ -19,6 +19,7 @@ use App\Models\PromoCode;
 use App\Models\SeatReservation;
 use App\Models\Setting;
 use App\Services\Payments\PaymentGateway;
+use App\Support\Integrations;
 use App\Support\ReferenceGenerator;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -54,6 +55,10 @@ final class InitiatePayment
         ?string $email = null,
         ?string $token = null,
     ): array {
+        if ($method === PaymentMethod::Online && ! Integrations::enabled('paystack')) {
+            throw new ConflictHttpException('Online payment is not available at the moment. Please pay by bank transfer.');
+        }
+
         $normalizedRef = strtoupper(trim($applicationReference));
 
         $application = Application::query()

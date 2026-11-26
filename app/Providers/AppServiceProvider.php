@@ -36,6 +36,8 @@ use App\Observers\StudentAccountObserver;
 use App\Services\Payments\FakeGateway;
 use App\Services\Payments\PaymentGateway;
 use App\Services\Payments\PaystackGateway;
+use App\Services\WhatsApp\NullWhatsAppSender;
+use App\Services\WhatsApp\WhatsAppSender;
 use Carbon\CarbonImmutable;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -58,6 +60,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+        $this->app->bind(WhatsAppSender::class, NullWhatsAppSender::class);
+
         $this->app->bind(PaymentGateway::class, function (Application $app): PaymentGateway {
             $driver = strtolower(trim((string) config('tfn.payment_gateway', 'paystack')));
 

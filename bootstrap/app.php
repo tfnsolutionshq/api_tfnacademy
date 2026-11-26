@@ -5,11 +5,13 @@ declare(strict_types=1);
 use App\Enums\ApiErrorCode;
 use App\Http\Middleware\EnsureActiveUser;
 use App\Http\Middleware\EnsureEmailIsVerified;
+use App\Http\Middleware\EnsureFeatureEnabled;
 use App\Http\Middleware\EnsurePasswordChanged;
 use App\Http\Middleware\RejectHoneypot;
 use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;
+use Illuminate\Auth\Middleware\Authorize;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -58,10 +60,14 @@ return Application::configure(basePath: dirname(__DIR__))
             SecurityHeaders::class,
         ]);
 
+        // A switched-off feature must not answer before the permission check has.
+        $middleware->appendToPriorityList(Authorize::class, EnsureFeatureEnabled::class);
+
         $middleware->alias([
             'verified' => EnsureEmailIsVerified::class,
             'honeypot' => RejectHoneypot::class,
             'active' => EnsureActiveUser::class,
+            'feature' => EnsureFeatureEnabled::class,
             'password.changed' => EnsurePasswordChanged::class,
             'role' => RoleMiddleware::class,
             'permission' => PermissionMiddleware::class,
