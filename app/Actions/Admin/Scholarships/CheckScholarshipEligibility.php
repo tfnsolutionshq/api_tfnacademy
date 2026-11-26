@@ -11,75 +11,96 @@ use Carbon\CarbonImmutable;
 /**
  * Server-side eligibility re-check at award time.
  * Returns null if eligible, or an error string if not.
+ *
+ * `eligibility_rule` uses the stored `{"type": ...}` shape, the same one the public application form reads.
+ * Score minimums live in `tfn.scholarship_min_scores`, keyed by scholarship code.
  */
 final class CheckScholarshipEligibility
 {
     public function handle(Application $application, Scholarship $scholarship, ?int $testScore = null): ?string
     {
-        $rule = $scholarship->eligibility_rule;
+        return $this->checkRule($application, $scholarship->eligibility_rule)
+            ?? $this->checkMinimumScore($scholarship, $testScore);
+    }
 
-        if (! is_array($rule) || $rule === []) {
+    /**
+     * @param  array<string, mixed>|null  $rule
+     */
+    private function checkRule(Application $application, ?array $rule): ?string
+    {
+        if ($rule === null || $rule === []) {
             return null;
         }
 
-        $assessedAt = $application->submitted_at ?? CarbonImmutable::now('UTC');
-        $ageAtSubmission = $application->dob !== null
-            ? (int) $application->dob->diffInYears($assessedAt)
+        return match ($rule['type'] ?? null) {
+            'age_range' => $this->checkAgeRange($application, (int) ($rule['min'] ?? 0), (int) ($rule['max'] ?? 100)),
+            'max_age_exclusive' => $this->checkUnderAge($application, (int) ($rule['value'] ?? 18), (bool) ($rule['guardian_consent_required'] ?? false)),
+            'gender' => $this->checkGender($application, (string) ($rule['equals'] ?? '')),
+            // Never award past a rule this code cannot read.
+            default => 'This scholarship has an eligibility rule that cannot be checked.',
+        };
+    }
+
+    private function checkAgeRange(Application $application, int $min, int $max): ?string
+    {
+        $age = $this->ageAtSubmission($application);
+
+        if ($age === null) {
+            return 'Date of birth is required for this scholarship.';
+        }
+
+        return $age < $min || $age > $max
+            ? sprintf('Applicant age (%d) is outside the required range (%d–%d).', $age, $min, $max)
             : null;
+    }
 
-        // age_range: ['min' => int, 'max' => int]
-        if (isset($rule['age_range']) && is_array($rule['age_range'])) {
-            if ($ageAtSubmission === null) {
-                return 'Date of birth is required for this scholarship.';
-            }
+    private function checkUnderAge(Application $application, int $limit, bool $guardianRequired): ?string
+    {
+        $age = $this->ageAtSubmission($application);
 
-            $min = (int) ($rule['age_range']['min'] ?? 0);
-            $max = (int) ($rule['age_range']['max'] ?? PHP_INT_MAX);
-
-            if ($ageAtSubmission < $min || $ageAtSubmission > $max) {
-                return sprintf('Applicant age (%d) is outside the required range (%d–%d).', $ageAtSubmission, $min, $max);
-            }
+        if ($age === null) {
+            return 'Date of birth is required for this scholarship.';
         }
 
-        // max_age_exclusive: int (e.g. 18 means under 18)
-        if (isset($rule['max_age_exclusive'])) {
-            if ($ageAtSubmission === null) {
-                return 'Date of birth is required for this scholarship.';
-            }
-
-            $maxAge = (int) $rule['max_age_exclusive'];
-            if ($ageAtSubmission >= $maxAge) {
-                return sprintf('Applicant must be under %d years old.', $maxAge);
-            }
-
-            if (empty($application->guardian_name) || empty($application->guardian_phone)) {
-                return 'Parent/guardian consent (name and phone) is required for applicants under 18.';
-            }
+        if ($age >= $limit) {
+            return sprintf('Applicant must be under %d years old.', $limit);
         }
 
-        // gender: 'Female'
-        if (isset($rule['gender'])) {
-            $required = strtolower((string) $rule['gender']);
-            $actual = strtolower((string) $application->gender);
-
-            if ($actual !== $required) {
-                return sprintf('This scholarship is restricted to %s applicants.', $rule['gender']);
-            }
-        }
-
-        // min_aptitude_score: int (e.g. 85 for Talent Discovery)
-        if (isset($rule['min_aptitude_score'])) {
-            $required = (int) $rule['min_aptitude_score'];
-
-            if ($testScore === null) {
-                return 'An aptitude test score is required for this scholarship.';
-            }
-
-            if ($testScore < $required) {
-                return sprintf('Aptitude score (%d) does not meet the minimum required (%d).', $testScore, $required);
-            }
+        if ($guardianRequired && (empty($application->guardian_name) || empty($application->guardian_phone))) {
+            return 'Parent/guardian consent (name and phone) is required for applicants under 18.';
         }
 
         return null;
+    }
+
+    private function checkGender(Application $application, string $required): ?string
+    {
+        return strcasecmp((string) $application->gender, $required) !== 0
+            ? sprintf('This scholarship is restricted to %s applicants.', $required)
+            : null;
+    }
+
+    private function checkMinimumScore(Scholarship $scholarship, ?int $testScore): ?string
+    {
+        $minimum = config('tfn.scholarship_min_scores.'.$scholarship->code);
+
+        if ($minimum === null) {
+            return null;
+        }
+
+        if ($testScore === null) {
+            return 'An aptitude test score is required for this scholarship.';
+        }
+
+        return $testScore < (int) $minimum
+            ? sprintf('Aptitude score (%d) does not meet the minimum required (%d).', $testScore, $minimum)
+            : null;
+    }
+
+    private function ageAtSubmission(Application $application): ?int
+    {
+        $assessedAt = $application->submitted_at ?? CarbonImmutable::now('UTC');
+
+        return $application->dob !== null ? (int) $application->dob->diffInYears($assessedAt) : null;
     }
 }

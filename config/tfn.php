@@ -11,6 +11,11 @@ return [
     'scholarship_decision_working_days' => (int) env('TFN_SCHOLARSHIP_DECISION_WORKING_DAYS', 5),
     'hub_closing_time' => (string) env('TFN_HUB_CLOSING_TIME', '18:00'),
 
+    // Minimum aptitude score needed to be awarded, by scholarship code (on top of the test pass mark).
+    'scholarship_min_scores' => [
+        'talent' => 85,
+    ],
+
     'payment_gateway' => (string) env('PAYMENT_GATEWAY', 'paystack'),
 
     'paystack' => [

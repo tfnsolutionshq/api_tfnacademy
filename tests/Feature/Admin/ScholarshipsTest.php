@@ -22,6 +22,7 @@ use App\Models\SeatReservation;
 use App\Notifications\ScholarshipAwardedNotification;
 use App\Notifications\ScholarshipDeclinedNotification;
 use App\Notifications\ScholarshipTestInviteNotification;
+use Database\Seeders\ScholarshipSeeder;
 use Illuminate\Support\Facades\Notification;
 
 // ── helpers ─────────────────────────────────────────────────────────────────
@@ -268,25 +269,38 @@ test('partial award with open cohort creates a seat hold', function (): void {
 
 // ── eligibility checks ───────────────────────────────────────────────────────
 
-test('awarding a women-only scholarship to a male applicant returns 422', function (): void {
+// Uses the real seeded rules: a hand-written rule shape is how a broken check once passed.
+test('award enforces the seeded eligibility rules', function (string $code, array $attributes, int $score, bool $allowed): void {
+    Notification::fake();
+    $this->seed(ScholarshipSeeder::class);
     actingAsRole('admissions-officer');
-    $scholarship = Scholarship::factory()->create([
-        'percent' => 60,
-        'eligibility_rule' => ['gender' => 'Female'],
-    ]);
-    $app = assessedApp($scholarship, 80, 70, ['gender' => 'Male']);
 
-    $this->postJson(SCHOL_APPS."/{$app->id}/award")->assertUnprocessable();
-});
+    if (isset($attributes['age'])) {
+        $attributes['dob'] = now()->subYears($attributes['age'])->subMonth()->toDateString();
+        unset($attributes['age']);
+    }
 
-test('awarding merit award to applicant outside age range returns 422', function (): void {
+    $app = assessedApp(Scholarship::query()->where('code', $code)->firstOrFail(), $score, 70, $attributes);
+    $response = $this->postJson(SCHOL_APPS."/{$app->id}/award");
+
+    $allowed ? $response->assertOk() : $response->assertUnprocessable();
+})->with([
+    'merit, 25' => ['merit', ['age' => 25], 80, true],
+    'merit, 17' => ['merit', ['age' => 17], 80, false],
+    'merit, 35' => ['merit', ['age' => 35], 80, false],
+    'women, female' => ['women', ['gender' => 'Female'], 80, true],
+    'women, male' => ['women', ['gender' => 'Male'], 80, false],
+    'young, minor with guardian' => ['young', ['age' => 16, 'guardian_name' => 'Ngozi Nwosu', 'guardian_phone' => '+2348031234567'], 80, true],
+    'young, minor without guardian' => ['young', ['age' => 16, 'guardian_name' => null, 'guardian_phone' => null], 80, false],
+    'young, adult' => ['young', ['age' => 19], 80, false],
+    'talent, 85' => ['talent', [], 85, true],
+    'talent, 84' => ['talent', [], 84, false],
+]);
+
+test('award is refused when the eligibility rule cannot be read', function (): void {
     actingAsRole('admissions-officer');
-    $scholarship = Scholarship::factory()->create([
-        'percent' => 100,
-        'eligibility_rule' => ['age_range' => ['min' => 18, 'max' => 30]],
-    ]);
-    // Applicant is 35
-    $app = assessedApp($scholarship, 80, 70, ['dob' => now()->subYears(35)->toDateString()]);
+    $scholarship = Scholarship::factory()->create(['percent' => 50, 'eligibility_rule' => ['gender' => 'Female']]);
+    $app = assessedApp($scholarship, 80, 70, ['gender' => 'Female']);
 
     $this->postJson(SCHOL_APPS."/{$app->id}/award")->assertUnprocessable();
 });
