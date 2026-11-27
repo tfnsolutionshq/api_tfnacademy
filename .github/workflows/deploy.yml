@@ -1,0 +1,73 @@
+
+name: Deploy TFN Academy API
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tfn-academy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to DreamHost
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.DREAMHOST_SSH_KEY }}
+          DREAMHOST_HOST: ${{ secrets.DREAMHOST_HOST }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "$DREAMHOST_HOST" >> ~/.ssh/known_hosts
+
+      - name: Deploy application files
+        env:
+          HOST: ${{ secrets.DREAMHOST_HOST }}
+          USER: ${{ secrets.DREAMHOST_USER }}
+        run: |
+          rsync -az \
+            --no-perms \
+            --no-owner \
+            --no-group \
+            --exclude='.git/' \
+            --exclude='.env' \
+            --exclude='vendor/' \
+            --exclude='storage/' \
+            --exclude='public/storage' \
+            --exclude='node_modules/' \
+            --exclude='app.zip' \
+            ./ "$USER@$HOST:/home/tfnsolutions/api.academy.tfnsolutions.us/"
+
+      - name: Clear caches and run migrations
+        env:
+          HOST: ${{ secrets.DREAMHOST_HOST }}
+          USER: ${{ secrets.DREAMHOST_USER }}
+        run: |
+          ssh "$USER@$HOST" 'bash -s' <<'REMOTE'
+          set -e
+          cd /home/tfnsolutions/api.academy.tfnsolutions.us
+
+          php artisan optimize:clear
+          php artisan migrate --force
+          php artisan migrate:status
+
+          echo "Deployment successful!"
+          REMOTE
+
+      - name: Deployment summary
+        if: success()
+        run: echo "TFN Academy deployed successfully!"

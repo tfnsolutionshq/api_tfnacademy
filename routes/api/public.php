@@ -24,6 +24,7 @@ use App\Http\Controllers\Api\V1\Payments\PaymentController;
 use App\Http\Controllers\Api\V1\Payments\PaymentVerificationController;
 use App\Http\Controllers\Api\V1\Payments\PaystackWebhookController;
 use App\Http\Controllers\Api\V1\Payments\PromoCodeController;
+use App\Http\Controllers\Api\V1\Programmes\CertificationController;
 use App\Http\Controllers\Api\V1\Programmes\ProgrammeCategoryController;
 use App\Http\Controllers\Api\V1\Programmes\ProgrammeController;
 use App\Http\Controllers\Api\V1\Scholarships\ScholarshipController;
@@ -53,6 +54,9 @@ Route::middleware('throttle:public-read')->group(function (): void {
 
     Route::get('/programmes/{slug}/syllabus', [ProgrammeController::class, 'syllabus'])
         ->name('api.v1.programmes.syllabus');
+
+    Route::get('/certifications', [CertificationController::class, 'index'])
+        ->name('api.v1.certifications.index');
 
     Route::get('/faqs', [FaqController::class, 'index'])
         ->name('api.v1.faqs.index');
