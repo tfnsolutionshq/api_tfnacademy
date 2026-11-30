@@ -35,7 +35,7 @@ class AdminContentPermissionsSeeder extends Seeder
      */
     public static function classroomPermissions(): array
     {
-        return ['classrooms.view-any', 'classrooms.post', 'classrooms.pin', 'classrooms.remove'];
+        return ['classrooms.view-any', 'classrooms.post', 'classrooms.pin', 'classrooms.remove', 'classrooms.like'];
     }
 
     /**

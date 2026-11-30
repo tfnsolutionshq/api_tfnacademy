@@ -109,7 +109,7 @@ return [
     'classrooms' => [
         'label' => 'Classrooms',
         'read' => ['classrooms.view-any'],
-        'write' => ['classrooms.post', 'classrooms.pin', 'classrooms.remove'],
+        'write' => ['classrooms.post', 'classrooms.pin', 'classrooms.remove', 'classrooms.like'],
         'delete' => [],
     ],
     'people' => [

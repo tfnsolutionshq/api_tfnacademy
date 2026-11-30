@@ -36,6 +36,7 @@ class ClassroomPostResource extends AdminResource
             'remove_reason' => $this->remove_reason,
             'replies_count' => (int) $this->resource->getAttribute('replies_count'),
             'likes_count' => (int) $this->resource->getAttribute('likes_count'),
+            'liked_by_me' => (bool) $this->resource->getAttribute('liked_by_me'),
             'created_at' => $this->iso($this->resource->created_at),
         ];
     }

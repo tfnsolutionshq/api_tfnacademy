@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api\V1\Admin\Classrooms;
 
 use App\Actions\Admin\Classrooms\CreateClassroomPost;
+use App\Actions\Admin\Classrooms\LikeClassroomPost;
 use App\Actions\Admin\Classrooms\ListClassroomPosts;
 use App\Actions\Admin\Classrooms\ModerateClassroomPost;
 use App\Http\Controllers\Api\V1\Admin\AdminController;
@@ -24,7 +25,7 @@ class ClassroomPostController extends AdminController
      */
     public function index(Request $request, Cohort $cohort, ListClassroomPosts $posts): AnonymousResourceCollection
     {
-        return $this->paginated($posts->query($cohort), $request, $posts->definition(), ClassroomPostResource::class);
+        return $this->paginated($posts->query($cohort, $this->actor($request)), $request, $posts->definition(), ClassroomPostResource::class);
     }
 
     /**
@@ -35,6 +36,14 @@ class ClassroomPostController extends AdminController
         $post = $action->handle($this->actor($request), $cohort, $request->validated(), $request->file('attachment'));
 
         return $this->created(new ClassroomPostResource($post));
+    }
+
+    /**
+     * Toggle like on any post. Requires permission: classrooms.like.
+     */
+    public function like(Request $request, Cohort $cohort, ClassroomPost $classroomPost, LikeClassroomPost $action): ClassroomPostResource
+    {
+        return new ClassroomPostResource($action->handle($this->actor($request), $classroomPost));
     }
 
     /**

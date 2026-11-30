@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Actions\Admin\Classrooms;
 
+use App\Models\ClassroomLike;
 use App\Models\ClassroomPost;
 use App\Models\Cohort;
+use App\Models\User;
 use App\Support\ListQuery\Filter;
 use App\Support\ListQuery\ListDefinition;
 use Illuminate\Database\Eloquent\Builder;
@@ -17,12 +19,15 @@ final class ListClassroomPosts
      *
      * @return Builder<ClassroomPost>
      */
-    public function query(Cohort $cohort): Builder
+    public function query(Cohort $cohort, User $actor): Builder
     {
         return ClassroomPost::query()
             ->where('cohort_id', $cohort->id)
             ->with(['author', 'attachment'])
-            ->withCount(['replies', 'likes']);
+            ->withCount(['replies', 'likes'])
+            ->withExists([
+                'likes as liked_by_me' => static fn (Builder $q): Builder => $q->where('user_id', $actor->id),
+            ]);
     }
 
     public function definition(): ListDefinition

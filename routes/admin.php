@@ -334,6 +334,9 @@ Route::prefix('cohorts')->name('cohorts.')->group(function (): void {
             Route::post('/', [ClassroomPostController::class, 'store'])
                 ->middleware(['can:classrooms.post', 'throttle:admin-uploads'])
                 ->name('store');
+            Route::post('/{classroomPost}/like', [ClassroomPostController::class, 'like'])
+                ->middleware('can:classrooms.like')
+                ->name('like');
             Route::post('/{classroomPost}/pin', [ClassroomPostController::class, 'pin'])
                 ->middleware('can:classrooms.pin')
                 ->name('pin');

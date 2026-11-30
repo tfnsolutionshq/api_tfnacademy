@@ -15,6 +15,48 @@ function classroomUrl(Cohort $cohort, string $suffix = ''): string
     return "/api/v1/admin/cohorts/{$cohort->id}/classroom/posts{$suffix}";
 }
 
+test('staff can like and unlike any post, toggling the count and liked_by_me', function (): void {
+    $staff = actingAsRole('support');
+    $cohort = Cohort::factory()->create();
+    $post = ClassroomPost::factory()->create(['cohort_id' => $cohort->id]);
+    $url = classroomUrl($cohort, "/{$post->id}/like");
+
+    $this->postJson($url)->assertOk()
+        ->assertJsonPath('data.likes_count', 1)
+        ->assertJsonPath('data.liked_by_me', true);
+
+    $this->postJson($url)->assertOk()
+        ->assertJsonPath('data.likes_count', 0)
+        ->assertJsonPath('data.liked_by_me', false);
+
+    expect(auditCount('classroom.post_liked', $staff->id))->toBe(1)
+        ->and(auditCount('classroom.post_unliked', $staff->id))->toBe(1);
+});
+
+test('like requires classrooms.like permission', function (): void {
+    $cohort = Cohort::factory()->create();
+    $post = ClassroomPost::factory()->create(['cohort_id' => $cohort->id]);
+
+    actingAsUserWithPermission(['admin.access', 'classrooms.view-any', 'classrooms.post']);
+    $this->postJson(classroomUrl($cohort, "/{$post->id}/like"))->assertForbidden();
+
+    actingAsUserWithPermission(['admin.access', 'classrooms.like']);
+    $this->postJson(classroomUrl($cohort, "/{$post->id}/like"))->assertOk();
+});
+
+test('the list includes liked_by_me scoped to the caller', function (): void {
+    $staff = actingAsRole('support');
+    $cohort = Cohort::factory()->create();
+    $liked = ClassroomPost::factory()->create(['cohort_id' => $cohort->id]);
+    $notLiked = ClassroomPost::factory()->create(['cohort_id' => $cohort->id]);
+    ClassroomLike::factory()->create(['classroom_post_id' => $liked->id, 'user_id' => $staff->id]);
+
+    $data = collect($this->getJson(classroomUrl($cohort))->assertOk()->json('data'));
+
+    expect($data->firstWhere('id', $liked->id)['liked_by_me'])->toBeTrue()
+        ->and($data->firstWhere('id', $notLiked->id)['liked_by_me'])->toBeFalse();
+});
+
 test('staff post and reply, labelled as admin', function (): void {
     $staff = actingAsRole('support');
     $cohort = Cohort::factory()->create();
