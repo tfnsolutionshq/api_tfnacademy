@@ -316,3 +316,33 @@ test('member and facilitator lists support search, filters and sorts', function 
         ->and($facilitators('sort=email'))->toBe(['Zed', 'Amy'])
         ->and($facilitators('sort=created_at'))->toHaveCount(2);
 });
+
+test('a cohort can be created with an optional lead facilitator', function (): void {
+    $actor = actingAsRole('super-admin');
+    $instructor = userWithRole('instructor', ['name' => 'Ngozi']);
+    $payload = [
+        'programme_id' => Programme::factory()->create()->id,
+        'name' => 'Cloud March',
+        'mode' => 'hybrid',
+        'capacity' => 25,
+        'start_date' => '2027-03-01',
+        'end_date' => '2027-06-30',
+    ];
+
+    $this->postJson(COHORTS, [...$payload, 'lead_facilitator_id' => userWithRole('student')->id])
+        ->assertUnprocessable()->assertJsonValidationErrors('lead_facilitator_id');
+    expect(Cohort::query()->count())->toBe(0);
+
+    $this->postJson(COHORTS, [...$payload, 'lead_facilitator_id' => $instructor->id])
+        ->assertCreated()
+        ->assertJsonPath('data.facilitators.0.name', 'Ngozi')
+        ->assertJsonPath('data.facilitators.0.role', 'lead');
+
+    expect(auditCount('facilitator.assigned', $actor->id))->toBe(1);
+
+    $this->postJson(COHORTS, [...$payload, 'name' => 'Cloud April', 'lead_facilitator_id' => null])
+        ->assertCreated()->assertJsonCount(0, 'data.facilitators');
+
+    actingAsUserWithPermission(['admin.access', 'cohorts.create']);
+    $this->postJson(COHORTS, [...$payload, 'lead_facilitator_id' => $instructor->id])->assertForbidden();
+});

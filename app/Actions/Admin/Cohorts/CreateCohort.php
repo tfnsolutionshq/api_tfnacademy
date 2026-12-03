@@ -7,6 +7,7 @@ namespace App\Actions\Admin\Cohorts;
 use App\Actions\Admin\Audit\AdminAudit;
 use App\Actions\Admin\Programmes\FlushPublicCatalogueCache;
 use App\Enums\CohortStatus;
+use App\Enums\FacilitatorRole;
 use App\Enums\ProgrammeStatus;
 use App\Models\Cohort;
 use App\Models\Programme;
@@ -22,14 +23,15 @@ final class CreateCohort
 {
     public function __construct(
         private readonly AdminAudit $audit,
+        private readonly AssignFacilitator $assignFacilitator,
     ) {}
 
     /**
      * @param  array<string, mixed>  $data
      */
-    public function handle(User $actor, array $data): Cohort
+    public function handle(User $actor, array $data, ?string $leadFacilitatorId = null): Cohort
     {
-        return DB::transaction(function () use ($actor, $data): Cohort {
+        return DB::transaction(function () use ($actor, $data, $leadFacilitatorId): Cohort {
             $programme = Programme::query()->whereKey($data['programme_id'])->lockForUpdate()->firstOrFail();
 
             if ($programme->status !== ProgrammeStatus::Published) {
@@ -53,6 +55,10 @@ final class CreateCohort
                 metadata: ['programme_id' => $programme->getKey(), 'capacity' => $cohort->seats_total],
                 text: "Created cohort {$cohort->name} for {$programme->name}",
             );
+
+            if ($leadFacilitatorId !== null) {
+                $this->assignFacilitator->handle($actor, $cohort, $leadFacilitatorId, FacilitatorRole::Lead);
+            }
 
             return $cohort;
         });

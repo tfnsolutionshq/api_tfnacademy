@@ -30,6 +30,7 @@ use Database\Seeders\SettingSeeder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Storage;
 
 const INBOX = '/api/v1/admin/requests';
 
@@ -411,4 +412,47 @@ test('a scholarship decision made in the scholarship pipeline resolves the inbox
     $this->postJson("/api/v1/admin/scholarship-applications/{$application->id}/decline")->assertOk();
 
     expect(inboxFor($application)->status)->toBe(InboxStatus::Resolved);
+});
+
+// ── career CV ───────────────────────────────────────────────────────────────
+
+test('a career request with a CV links to it and staff can download it', function (): void {
+    Storage::fake((string) config('filesystems.default'));
+    Storage::disk((string) config('filesystems.default'))->put('careers/cvs/abc.pdf', 'cv-content');
+    $request = inboxFor(submission('career', ['cv_path' => 'careers/cvs/abc.pdf']));
+    actingAsRole('hr-manager');
+
+    $url = $this->getJson(INBOX."/{$request->id}")->assertOk()->json('data.payload.cv_url');
+
+    expect($url)->toEndWith(INBOX."/{$request->id}/cv");
+
+    $response = $this->get($url)->assertOk()->assertDownload("{$request->reference}-cv.pdf");
+
+    expect($response->streamedContent())->toBe('cv-content')
+        ->and(auditCount('request.cv_downloaded'))->toBe(1);
+});
+
+test('there is no CV link or download without a CV', function (): void {
+    Storage::fake((string) config('filesystems.default'));
+    $without = inboxFor(submission('career'));
+    $missingFile = inboxFor(submission('career', ['cv_path' => 'careers/cvs/gone.pdf']));
+    $contact = inboxFor(submission('contact'));
+    actingAsRole('super-admin');
+
+    $this->getJson(INBOX."/{$without->id}")->assertOk()->assertJsonMissingPath('data.payload.cv_url');
+
+    foreach ([$without, $missingFile, $contact] as $request) {
+        $this->getJson(INBOX."/{$request->id}/cv")->assertNotFound();
+    }
+
+    expect(auditCount('request.cv_downloaded'))->toBe(0);
+});
+
+test('a CV download needs a token and the career view permission', function (): void {
+    $request = inboxFor(submission('career', ['cv_path' => 'careers/cvs/abc.pdf']));
+
+    $this->getJson(INBOX."/{$request->id}/cv")->assertUnauthorized();
+
+    actingAsRole('finance-officer');
+    $this->getJson(INBOX."/{$request->id}/cv")->assertForbidden();
 });

@@ -37,11 +37,12 @@ class CohortController extends AdminController
     }
 
     /**
-     * Create a draft cohort. Requires permission: cohorts.create.
+     * Create a draft cohort, optionally with a lead facilitator. Requires permission: cohorts.create
+     * (plus cohorts.update to set `lead_facilitator_id`).
      */
     public function store(StoreCohortRequest $request, CreateCohort $create): JsonResponse
     {
-        return $this->created($this->detail($create->handle($this->actor($request), $request->attributesForCohort())));
+        return $this->created($this->detail($create->handle($this->actor($request), $request->attributesForCohort(), $request->leadFacilitatorId())));
     }
 
     /**

@@ -20,6 +20,7 @@
 /storage/pail
 /vendor
 /docs/
+/config/cors.php
 AGENTS.md
 CLAUDE.md
 Homestead.json

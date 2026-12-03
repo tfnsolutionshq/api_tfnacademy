@@ -125,9 +125,8 @@ enum TemplateKey: string
             self::Welcome => [
                 'A student account has been created for you at TFN Academy.',
                 'Programme: {{programme}}',
-                'Set your password to access your student portal.',
+                'Log in to access your student portal.',
                 '{{login_link}}',
-                'This link expires in 60 minutes. If it has expired, use "Forgot password" on the sign-in page.',
             ],
             self::PaymentReceipt => [
                 'Your payment of {{amount}} for {{programme}} has been confirmed.',
@@ -165,6 +164,6 @@ enum TemplateKey: string
      */
     public static function linkLabels(): array
     {
-        return ['login_link' => 'Set your password', 'cert_link' => 'Verify your certificate'];
+        return ['login_link' => 'Login', 'cert_link' => 'Verify your certificate'];
     }
 }

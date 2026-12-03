@@ -607,6 +607,9 @@ Route::prefix('requests')->name('requests.')->group(function (): void {
         Route::get('/', [InboxController::class, 'show'])
             ->middleware('can:view,inboxRequest')
             ->name('show');
+        Route::get('/cv', [InboxController::class, 'cv'])
+            ->middleware('can:view,inboxRequest')
+            ->name('cv');
         Route::get('/owners', [InboxController::class, 'owners'])
             ->middleware('can:assign,inboxRequest')
             ->name('owners');

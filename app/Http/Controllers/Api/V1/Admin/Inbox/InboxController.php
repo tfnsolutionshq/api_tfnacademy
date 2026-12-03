@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\V1\Admin\Inbox;
 
+use App\Actions\Admin\Inbox\DownloadCareerCv;
 use App\Actions\Admin\Inbox\ListInboxRequests;
 use App\Actions\Admin\Inbox\ManageInboxRequest;
 use App\Actions\Admin\Inbox\PerformInboxAction;
@@ -20,6 +21,7 @@ use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class InboxController extends AdminController
 {
@@ -37,6 +39,14 @@ class InboxController extends AdminController
     public function show(InboxRequest $inboxRequest): InboxRequestDetailResource
     {
         return $this->detail($inboxRequest);
+    }
+
+    /**
+     * Download a career applicant's CV. Requires permission: the request type's view.
+     */
+    public function cv(Request $request, InboxRequest $inboxRequest, DownloadCareerCv $download): StreamedResponse
+    {
+        return $download->handle($this->actor($request), $inboxRequest);
     }
 
     /**

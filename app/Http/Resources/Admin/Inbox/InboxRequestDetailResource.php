@@ -30,6 +30,19 @@ class InboxRequestDetailResource extends InboxRequestResource
             $payload['total'] = Money::fromKobo((int) $payload['total_kobo'])->nairaString();
         }
 
+        // Only career payloads carry `has_cv`. The link needs the same bearer token as this response.
+        if (($payload['has_cv'] ?? false) === true) {
+            $payload = [];
+
+            foreach ($this->payload as $key => $value) {
+                $payload[$key] = $value;
+
+                if ($key === 'has_cv') {
+                    $payload['cv_url'] = route('admin.requests.cv', ['inboxRequest' => $this->id]);
+                }
+            }
+        }
+
         $user = $request->user();
         $available = [];
 

@@ -14,7 +14,7 @@ use Illuminate\Contracts\Queue\ShouldBeEncrypted;
 final class StudentInvitationNotification extends TemplatedNotification implements ShouldBeEncrypted
 {
     public function __construct(
-        private readonly string $token,
+        public readonly string $token,
         private readonly ?Application $application = null,
     ) {}
 
@@ -25,12 +25,10 @@ final class StudentInvitationNotification extends TemplatedNotification implemen
 
     public function values(object $notifiable): array
     {
-        $email = (string) data_get($notifiable, 'email');
-
         return [
             'first_name' => self::firstName((string) data_get($notifiable, 'name')),
             'programme' => $this->application?->loadMissing('programme')->programme->name,
-            'login_link' => rtrim((string) config('app.frontend_url'), '/').'/password-reset/'.$this->token.'?email='.urlencode($email),
+            'login_link' => rtrim((string) config('app.frontend_url'), '/').'/login',
         ];
     }
 

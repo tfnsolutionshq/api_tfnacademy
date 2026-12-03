@@ -82,13 +82,13 @@ test('an edited template changes the email that is sent, and fixed lines remain'
         ->and($mail->actionUrl)->toBe('https://chat.whatsapp.com/abc');
 });
 
-test('the welcome email carries the password link as its button', function (): void {
+test('the welcome email carries the login page as its button', function (): void {
     $student = userWithRole('student', ['name' => 'Ada Obi', 'email' => 'ada@example.com']);
     $mail = (new StudentInvitationNotification('tok123'))->toMail($student);
 
     expect($mail->greeting)->toBe('Welcome, Ada Obi!')
-        ->and($mail->actionText)->toBe('Set your password')
-        ->and($mail->actionUrl)->toContain('/password-reset/tok123?email=ada%40example.com')
+        ->and($mail->actionText)->toBe('Login')
+        ->and($mail->actionUrl)->toEndWith('/login')
         // No programme, so that line is left out.
         ->and(implode(' ', [...$mail->introLines, ...$mail->outroLines]))->not->toContain('Programme:');
 });
