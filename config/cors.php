@@ -1,33 +1,35 @@
 <?php
 
-return [
+/*
+| Browser origins allowed to call this app: CORS_ALLOWED_ORIGINS (comma-separated), plus FRONTEND_URL.
+| An origin is scheme + host + port, with no path or trailing slash.
+| Set CORS headers here only: adding them in Apache or Nginx too sends them twice and browsers reject that.
+*/
 
-    /*
-    |--------------------------------------------------------------------------
-    | Cross-Origin Resource Sharing (CORS) Configuration
-    |--------------------------------------------------------------------------
-    |
-    | Here you may configure your settings for cross-origin resource sharing
-    | or "CORS". This determines what cross-origin operations may execute
-    | in web browsers. You are free to adjust these settings as needed.
-    |
-    | To learn more: https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS
-    |
-    */
+$origins = [
+    env('FRONTEND_URL', 'http://localhost:3000'),
+    ...explode(',', (string) env('CORS_ALLOWED_ORIGINS', '')),
+];
+
+return [
 
     'paths' => ['*'],
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => [env('FRONTEND_URL', 'http://localhost:3000')],
+    'allowed_origins' => array_values(array_unique(array_filter(array_map(
+        static fn (?string $origin): string => rtrim(trim((string) $origin), '/'),
+        $origins,
+    )))),
 
     'allowed_origins_patterns' => [],
 
     'allowed_headers' => ['*'],
 
-    'exposed_headers' => [],
+    // Lets the front end read the filename of a downloaded file.
+    'exposed_headers' => ['Content-Disposition'],
 
-    'max_age' => 0,
+    'max_age' => 3600,
 
     'supports_credentials' => true,
 
