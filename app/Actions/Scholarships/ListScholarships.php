@@ -60,7 +60,7 @@ final class ListScholarships
                 ->first();
 
             if ($programme?->openCohort !== null) {
-                return $programme->openCohort->effectiveMoney($defaultFeeKobo);
+                return $programme->openCohort->effectiveMoney($defaultFeeKobo, $programme);
             }
         }
 

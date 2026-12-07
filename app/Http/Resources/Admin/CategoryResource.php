@@ -21,6 +21,8 @@ class CategoryResource extends AdminResource
             'id' => $this->id,
             'slug' => $this->slug,
             'name' => $this->name,
+            'description' => $this->description,
+            'icon' => $this->icon,
             'sort_order' => $this->sort_order,
             'programmes_count' => $this->whenCounted('programmes'),
         ];

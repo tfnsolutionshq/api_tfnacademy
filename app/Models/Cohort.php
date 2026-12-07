@@ -162,19 +162,29 @@ class Cohort extends Model
         );
     }
 
-    public function effectiveFeeKobo(?int $defaultFeeKobo = null): int
+    /**
+     * The fee for this intake: the cohort's own fee, else the programme's price override, else the standard fee.
+     * Pass the programme when it is already in hand; otherwise it is looked up (one query unless loaded).
+     */
+    public function effectiveFeeKobo(?int $defaultFeeKobo = null, ?Programme $programme = null): int
     {
         if ($this->fee_kobo !== null) {
             return $this->fee_kobo;
         }
 
-        return $defaultFeeKobo ?? Setting::courseFeeKobo();
+        $override = match (true) {
+            $programme !== null => $programme->price_override_kobo,
+            $this->relationLoaded('programme') => $this->programme?->price_override_kobo,
+            default => $this->programme()->value('price_override_kobo'),
+        };
+
+        return $override !== null ? (int) $override : ($defaultFeeKobo ?? Setting::courseFeeKobo());
     }
 
-    public function effectiveMoney(?int $defaultFeeKobo = null): Money
+    public function effectiveMoney(?int $defaultFeeKobo = null, ?Programme $programme = null): Money
     {
         return Money::fromKobo(
-            $this->effectiveFeeKobo($defaultFeeKobo),
+            $this->effectiveFeeKobo($defaultFeeKobo, $programme),
             $this->currency !== '' ? $this->currency : (string) config('tfn.currency', 'NGN')
         );
     }

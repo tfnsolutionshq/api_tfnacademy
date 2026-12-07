@@ -25,6 +25,7 @@ class ProgrammeCategory extends Model
     protected $fillable = [
         'slug',
         'name',
+        'description',
         'icon',
         'sort_order',
     ];

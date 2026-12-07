@@ -70,7 +70,7 @@ class CohortResource extends AdminResource
             'seats_left' => $this->seats_available,
             'is_full' => $full,
             ...$fee,
-            ...$this->money('effective_fee', $this->effectiveFeeKobo($this->standardFeeKobo($request)), $this->currency),
+            ...$this->money('effective_fee', $this->effectiveFeeKobo($this->standardFeeKobo($request), $programme), $this->currency),
             'currency' => $this->currency,
             'venue' => $this->venue,
             'whatsapp_link' => $this->whatsapp_link,

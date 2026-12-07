@@ -28,6 +28,7 @@ use App\Http\Controllers\Api\V1\Admin\NotificationController;
 use App\Http\Controllers\Api\V1\Admin\Notifications\TemplateController;
 use App\Http\Controllers\Api\V1\Admin\PingController;
 use App\Http\Controllers\Api\V1\Admin\Programmes\CertificationController;
+use App\Http\Controllers\Api\V1\Admin\Programmes\ProgrammeCategoryController;
 use App\Http\Controllers\Api\V1\Admin\Programmes\ProgrammeContentController;
 use App\Http\Controllers\Api\V1\Admin\Programmes\ProgrammeController;
 use App\Http\Controllers\Api\V1\Admin\ReportController;
@@ -164,6 +165,17 @@ Route::prefix('staff')->name('staff.')->group(function (): void {
 Route::get('/programme-categories', [ProgrammeController::class, 'categories'])
     ->middleware('can:programmes.view-any')
     ->name('programme-categories.index');
+Route::post('/programme-categories', [ProgrammeCategoryController::class, 'store'])
+    ->middleware('can:programme-categories.manage')
+    ->name('programme-categories.store');
+Route::patch('/programme-categories/{programmeCategory}', [ProgrammeCategoryController::class, 'update'])
+    ->whereUuid('programmeCategory')
+    ->middleware('can:programme-categories.manage')
+    ->name('programme-categories.update');
+Route::delete('/programme-categories/{programmeCategory}', [ProgrammeCategoryController::class, 'destroy'])
+    ->whereUuid('programmeCategory')
+    ->middleware('can:programme-categories.manage')
+    ->name('programme-categories.destroy');
 Route::get('/certifications', [ProgrammeController::class, 'certifications'])
     ->middleware('can:programmes.view-any')
     ->name('certifications.index');

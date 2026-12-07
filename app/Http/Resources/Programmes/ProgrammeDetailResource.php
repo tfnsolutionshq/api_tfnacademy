@@ -38,7 +38,7 @@ class ProgrammeDetailResource extends JsonResource
         );
 
         $money = $activeCohort !== null
-            ? $activeCohort->effectiveMoney($defaults['fee_kobo'])
+            ? $activeCohort->effectiveMoney($defaults['fee_kobo'], $this->resource)
             : Money::fromKobo($defaults['fee_kobo'], $defaults['currency']);
 
         return [

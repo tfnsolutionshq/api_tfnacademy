@@ -20,6 +20,7 @@ use App\Models\InboxRequest;
 use App\Models\MediaAsset;
 use App\Models\NotificationTemplate;
 use App\Models\Payment;
+use App\Models\ProgrammeCategory;
 use App\Models\ProgrammeLevel;
 use App\Models\ProgrammeVersion;
 use App\Models\PromoCode;
@@ -122,6 +123,7 @@ function resolvedAdminRequest(RoutingRoute $route): array
         '{notificationTemplate}' => NotificationTemplate::query()->firstOrFail()->id,
         '{post}' => (BlogPost::query()->first() ?? BlogPost::factory()->create())->id,
         '{blogCategory}' => (BlogCategory::query()->first() ?? BlogCategory::factory()->create())->id,
+        '{programmeCategory}' => (ProgrammeCategory::query()->first() ?? ProgrammeCategory::factory()->create())->id,
         '{story}' => (Testimonial::query()->first() ?? Testimonial::factory()->create(['programme_id' => $programme->id]))->id,
         '{talentProfile}' => (TalentProfile::query()->first() ?? TalentProfile::factory()->create(['programme_id' => $programme->id]))->id,
         '{careerRole}' => (CareerRole::query()->first() ?? CareerRole::factory()->create())->id,

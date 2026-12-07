@@ -53,6 +53,7 @@ class RolesAndPermissionsSeeder extends Seeder
             'programmes.update',
             'programmes.delete',
             'programmes.publish',
+            'programme-categories.manage',
 
             // cohorts
             'cohorts.view-any',
@@ -286,6 +287,7 @@ class RolesAndPermissionsSeeder extends Seeder
                 'programmes.update',
                 'programmes.delete',
                 'programmes.publish',
+                'programme-categories.manage',
                 'blog.view-any',
                 'blog.create',
                 'blog.update',

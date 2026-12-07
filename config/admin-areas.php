@@ -15,7 +15,7 @@ return [
     'programmes' => [
         'label' => 'Programmes',
         'read' => ['programmes.view-any', 'programmes.view'],
-        'write' => ['programmes.create', 'programmes.update', 'programmes.publish'],
+        'write' => ['programmes.create', 'programmes.update', 'programmes.publish', 'programme-categories.manage'],
         'delete' => ['programmes.delete'],
     ],
     'cohorts' => [
