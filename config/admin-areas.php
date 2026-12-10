@@ -127,7 +127,7 @@ return [
     'settings' => [
         'label' => 'Settings and roles',
         'read' => ['settings.view', 'roles.view-any', 'roles.view'],
-        'write' => ['settings.update', 'roles.create', 'roles.update', 'roles.assign-permissions'],
+        'write' => ['settings.update', 'integrations.manage', 'roles.create', 'roles.update', 'roles.assign-permissions'],
         'delete' => ['roles.delete'],
     ],
     'reports' => [

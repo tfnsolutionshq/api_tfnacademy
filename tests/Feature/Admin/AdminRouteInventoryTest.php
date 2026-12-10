@@ -120,6 +120,7 @@ function resolvedAdminRequest(RoutingRoute $route): array
             ?? userWithRole('instructor', ['email' => 'inventory-instructor@example.com']))->id,
         '{application}' => $application->id,
         '{report}' => 'conversion',
+        '{integrationKey}' => 'paystack',
         '{notificationTemplate}' => NotificationTemplate::query()->firstOrFail()->id,
         '{post}' => (BlogPost::query()->first() ?? BlogPost::factory()->create())->id,
         '{blogCategory}' => (BlogCategory::query()->first() ?? BlogCategory::factory()->create())->id,

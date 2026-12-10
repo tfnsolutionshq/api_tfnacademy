@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Actions\Admin\Classrooms;
 
-use App\Models\ClassroomLike;
 use App\Models\ClassroomPost;
 use App\Models\Cohort;
 use App\Models\User;

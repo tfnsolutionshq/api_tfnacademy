@@ -700,9 +700,20 @@ Route::get('/reports/{report}', [ReportController::class, 'show'])
     ->name('reports.show');
 
 // Integrations and message templates
-Route::get('/integrations', IntegrationController::class)
+Route::get('/integrations', [IntegrationController::class, 'index'])
     ->middleware('can:settings.view')
     ->name('integrations');
+Route::post('/integrations', [IntegrationController::class, 'store'])
+    ->middleware('can:integrations.manage')
+    ->name('integrations.store');
+Route::patch('/integrations/{integrationKey}', [IntegrationController::class, 'update'])
+    ->where('integrationKey', '[a-z0-9_]+')
+    ->middleware('can:integrations.manage')
+    ->name('integrations.update');
+Route::delete('/integrations/{integrationKey}', [IntegrationController::class, 'destroy'])
+    ->where('integrationKey', '[a-z0-9_]+')
+    ->middleware('can:integrations.manage')
+    ->name('integrations.destroy');
 Route::get('/notification-channels', [TemplateController::class, 'channels'])
     ->middleware('can:settings.view')
     ->name('notification-channels.show');

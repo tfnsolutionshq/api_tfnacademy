@@ -189,6 +189,7 @@ class RolesAndPermissionsSeeder extends Seeder
             // settings
             'settings.view',
             'settings.update',
+            'integrations.manage',
 
             // audit
             'audit-logs.view-any',
