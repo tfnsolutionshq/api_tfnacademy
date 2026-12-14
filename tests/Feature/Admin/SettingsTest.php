@@ -6,6 +6,7 @@ use App\Models\AuditLog;
 use App\Models\MediaAsset;
 use App\Models\Setting;
 use Database\Seeders\SettingSeeder;
+use Illuminate\Support\Facades\Storage;
 
 test('settings return registry defaults grouped by profile, branding and features', function (): void {
     actingAsRole('super-admin');
@@ -39,6 +40,9 @@ test('settings permissions: view needs settings.view, update needs settings.upda
 });
 
 test('updating settings persists typed values, is partial, and audits before and after', function (): void {
+    Storage::fake('local');
+    Storage::fake('public');
+    Storage::disk('local')->put('uploads/x/logo.png', 'png');
     $actor = actingAsRole('super-admin');
     $logo = MediaAsset::query()->create(['disk' => 'local', 'path' => 'uploads/x/logo.png', 'mime_type' => 'image/png', 'size_bytes' => 10]);
 
@@ -86,7 +90,7 @@ test('settings validation rejects bad values, unknown keys and empty payloads', 
     expect(Setting::query()->where('key', 'like', 'profile.%')->count())->toBe(0);
 });
 
-test('new settings never leak into the live public settings endpoint', function (): void {
+test('only profile, branding and features are added to the live public settings endpoint', function (): void {
     $this->seed(SettingSeeder::class);
 
     $before = $this->getJson('/api/v1/settings/public')->assertOk()->json();
@@ -96,10 +100,52 @@ test('new settings never leak into the live public settings endpoint', function 
 
     $after = $this->getJson('/api/v1/settings/public')->assertOk()->json();
 
-    // Only the feature flags are published (so the website can hide what is off).
-    expect($after['data']['features']['hub'])->toBeFalse();
-    unset($before['data']['features'], $after['data']['features']);
+    expect($after['data']['features']['hub'])->toBeFalse()
+        ->and($after['data']['profile']['name'])->toBe('Changed');
+    unset($before['data']['features'], $after['data']['features'], $before['data']['profile'], $after['data']['profile']);
     expect($after)->toBe($before);
+});
+
+test('public settings return the academy profile and branding with a public logo url', function (): void {
+    Storage::fake('local');
+    Storage::fake('public');
+    Storage::disk('local')->put('uploads/x/logo.png', 'png');
+    Storage::disk('local')->put('uploads/x/new.png', 'png');
+    $logo = MediaAsset::query()->create(['disk' => 'local', 'path' => 'uploads/x/logo.png', 'mime_type' => 'image/png', 'size_bytes' => 3]);
+    $next = MediaAsset::query()->create(['disk' => 'local', 'path' => 'uploads/x/new.png', 'mime_type' => 'image/png', 'size_bytes' => 3]);
+
+    $this->getJson('/api/v1/settings/public')->assertOk()
+        ->assertJsonPath('data.profile.name', 'TFN Academy')
+        ->assertJsonPath('data.profile.timezone', 'Africa/Lagos')
+        ->assertJsonPath('data.branding.logo_url', null)
+        ->assertJsonPath('data.branding.primary_color', null);
+
+    actingAsRole('super-admin');
+    $this->putJson('/api/v1/admin/settings', ['branding' => ['logo_media_id' => $logo->id, 'secondary_color' => '#F5A623']])->assertOk();
+
+    Storage::disk('public')->assertExists('branding/logo.png');
+    $this->getJson('/api/v1/settings/public')->assertOk()
+        ->assertJsonPath('data.branding.logo_url', Storage::disk('public')->url('branding/logo.png'))
+        ->assertJsonPath('data.branding.secondary_color', '#F5A623')
+        ->assertJsonMissingPath('data.branding.logo_media_id');
+
+    $this->deleteJson("/api/v1/admin/files/{$logo->id}")->assertConflict();
+
+    $this->putJson('/api/v1/admin/settings', ['branding' => ['logo_media_id' => $next->id]])->assertOk();
+    Storage::disk('public')->assertMissing('branding/logo.png');
+    Storage::disk('public')->assertExists('branding/new.png');
+
+    $this->putJson('/api/v1/admin/settings', ['branding' => ['logo_media_id' => null]])->assertOk();
+    Storage::disk('public')->assertMissing('branding/new.png');
+    $this->getJson('/api/v1/settings/public')->assertJsonPath('data.branding.logo_url', null);
+});
+
+test('the logo must be an image', function (): void {
+    actingAsRole('super-admin');
+    $pdf = MediaAsset::query()->create(['disk' => 'local', 'path' => 'uploads/x/a.pdf', 'mime_type' => 'application/pdf', 'size_bytes' => 3]);
+
+    $this->putJson('/api/v1/admin/settings', ['branding' => ['logo_media_id' => $pdf->id]])
+        ->assertUnprocessable()->assertJsonValidationErrors(['branding.logo_media_id']);
 });
 
 test('existing finance settings are not editable through the admin settings endpoint', function (): void {

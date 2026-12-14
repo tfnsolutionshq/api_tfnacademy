@@ -22,6 +22,7 @@ class VideoResource extends JsonResource
             'id' => $this->id,
             'title' => $this->title,
             'category' => $this->category,
+            'icon' => $this->icon,
             'description' => $this->description,
             'video_url' => $this->fileUrl(),
             'published_at' => $this->published_at?->toIso8601String(),

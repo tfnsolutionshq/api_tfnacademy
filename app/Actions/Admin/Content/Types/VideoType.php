@@ -12,6 +12,7 @@ use App\Support\ListQuery\ListDefinition;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Validation\Rule;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 
 final class VideoType extends ContentType
@@ -56,7 +57,8 @@ final class VideoType extends ContentType
     {
         return [
             'title' => [...$this->required($existing), 'string', 'max:255'],
-            'category' => ['nullable', 'string', 'max:100'],
+            'category' => ['nullable', 'string', 'max:100', Rule::exists('video_categories', 'name')],
+            'icon' => ['nullable', 'string', 'max:100'],
             'description' => ['nullable', 'string', 'max:5000'],
             'sort_order' => ['sometimes', 'integer', 'min:0', 'max:100000'],
         ];
@@ -99,6 +101,7 @@ final class VideoType extends ContentType
         return [
             'title' => $item->title,
             'category' => $item->category,
+            'icon' => $item->icon,
             'description' => $item->description,
             'video_url' => $item->fileUrl(),
             'published_at' => $item->published_at?->toIso8601String(),

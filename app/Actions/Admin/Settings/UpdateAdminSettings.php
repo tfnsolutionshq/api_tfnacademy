@@ -8,6 +8,7 @@ use App\Actions\Admin\Audit\AdminAudit;
 use App\Enums\SettingType;
 use App\Models\Setting;
 use App\Models\User;
+use App\Support\BrandLogo;
 use App\Support\Settings\SettingsRegistry;
 use Illuminate\Support\Facades\DB;
 
@@ -28,6 +29,8 @@ final class UpdateAdminSettings
     public function handle(User $actor, array $values): array
     {
         $definitions = SettingsRegistry::definitions();
+
+        $previousLogo = $this->getAdminSettings->handle()['branding']['logo_media_id'];
 
         DB::transaction(function () use ($actor, $values, $definitions): void {
             $current = $this->flatten($this->getAdminSettings->handle());
@@ -60,6 +63,11 @@ final class UpdateAdminSettings
                 );
             }
         });
+
+        // Run even when the id is unchanged, so saving it again restores a missing public copy.
+        if (array_key_exists('branding.logo_media_id', $values)) {
+            BrandLogo::publish($values['branding.logo_media_id'], $previousLogo);
+        }
 
         return $this->getAdminSettings->handle();
     }

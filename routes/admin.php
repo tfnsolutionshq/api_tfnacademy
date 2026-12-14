@@ -14,6 +14,7 @@ use App\Http\Controllers\Api\V1\Admin\Cohorts\MemberController;
 use App\Http\Controllers\Api\V1\Admin\Content\BlogCategoryController;
 use App\Http\Controllers\Api\V1\Admin\Content\ContentController;
 use App\Http\Controllers\Api\V1\Admin\Content\TalentConsentController;
+use App\Http\Controllers\Api\V1\Admin\Content\VideoCategoryController;
 use App\Http\Controllers\Api\V1\Admin\Facilitators\FacilitatorController as PeopleFacilitatorController;
 use App\Http\Controllers\Api\V1\Admin\FileController;
 use App\Http\Controllers\Api\V1\Admin\Finance\FinanceController;
@@ -657,6 +658,23 @@ Route::prefix('content')->name('content.')->group(function (): void {
         Route::delete('/{blogCategory}', [BlogCategoryController::class, 'destroy'])
             ->whereUuid('blogCategory')
             ->middleware('can:blog-categories.manage')
+            ->name('destroy');
+    });
+
+    Route::prefix('video-categories')->name('video-categories.')->group(function (): void {
+        Route::get('/', [VideoCategoryController::class, 'index'])
+            ->middleware('can:videos.view-any')
+            ->name('index');
+        Route::post('/', [VideoCategoryController::class, 'store'])
+            ->middleware('can:video-categories.manage')
+            ->name('store');
+        Route::patch('/{videoCategory}', [VideoCategoryController::class, 'update'])
+            ->whereUuid('videoCategory')
+            ->middleware('can:video-categories.manage')
+            ->name('update');
+        Route::delete('/{videoCategory}', [VideoCategoryController::class, 'destroy'])
+            ->whereUuid('videoCategory')
+            ->middleware('can:video-categories.manage')
             ->name('destroy');
     });
 

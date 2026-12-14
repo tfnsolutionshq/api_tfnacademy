@@ -13,6 +13,7 @@ use App\Models\Role;
 use App\Models\TalentProfile;
 use App\Models\Testimonial;
 use App\Models\Video;
+use App\Models\VideoCategory;
 use Database\Seeders\AdminContentPermissionsSeeder;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -59,7 +60,7 @@ function contentPayload(string $collection): array
             'requirements' => ['Patience'],
         ],
         'faqs' => ['question' => 'Do you offer weekend classes?', 'answer' => 'Yes.'],
-        'videos' => ['title' => 'Inside the hub', 'category' => 'Tour'],
+        'videos' => ['title' => 'Inside the hub', 'category' => VideoCategory::query()->firstOrCreate(['name' => 'Tour'])->name],
     };
 }
 
@@ -411,6 +412,62 @@ test('blog categories can be managed, but not deleted while they hold articles',
     }
 });
 
+test('a video icon is optional, saved, clearable and shown publicly', function (): void {
+    actingAsRole('content-manager');
+    $id = createContent('videos');
+
+    $this->getJson(CONTENT."/videos/{$id}")->assertOk()->assertJsonPath('data.icon', null);
+    $this->patchJson(CONTENT."/videos/{$id}", ['icon' => 'play-circle'])->assertOk()->assertJsonPath('data.icon', 'play-circle');
+    $this->patchJson(CONTENT."/videos/{$id}", ['icon' => str_repeat('a', 101)])->assertJsonValidationErrors(['icon']);
+
+    uploadVideo($id);
+    $this->postJson(CONTENT."/videos/{$id}/publish")->assertOk();
+    $this->getJson("/api/v1/videos/{$id}")->assertOk()->assertJsonPath('data.icon', 'play-circle');
+
+    $this->patchJson(CONTENT."/videos/{$id}", ['icon' => null])->assertOk()->assertJsonPath('data.icon', null);
+});
+
+test('public video categories list only those with published videos, in order', function (): void {
+    VideoCategory::factory()->create(['name' => 'Talks', 'sort_order' => 2]);
+    VideoCategory::factory()->create(['name' => 'Tour', 'sort_order' => 1]);
+    VideoCategory::factory()->create(['name' => 'Drafts only', 'sort_order' => 0]);
+    VideoCategory::factory()->create(['name' => 'Empty', 'sort_order' => 3]);
+
+    Video::factory()->count(2)->create(['category' => 'Tour', 'status' => 'published', 'public_path' => 'a.mp4']);
+    Video::factory()->create(['category' => 'Talks', 'status' => 'published', 'public_path' => 'b.mp4']);
+    Video::factory()->create(['category' => 'Drafts only']);
+
+    $data = $this->getJson('/api/v1/video-categories')->assertOk()->json('data');
+
+    expect(array_column($data, 'name'))->toBe(['Tour', 'Talks'])
+        ->and(array_column($data, 'videos_count'))->toBe([2, 1]);
+});
+
+test('video categories can be managed, renaming updates videos, and used ones cannot be deleted', function (): void {
+    $admin = actingAsRole('content-manager');
+
+    $id = (string) $this->postJson(CONTENT.'/video-categories', ['name' => 'Tour'])->assertCreated()->assertJsonPath('data.videos_count', 0)->json('data.id');
+    $this->postJson(CONTENT.'/video-categories', ['name' => 'Tour'])->assertJsonValidationErrors(['name']);
+
+    $video = createContent('videos');
+    $this->patchJson(CONTENT."/videos/{$video}", ['category' => 'Nope'])->assertJsonValidationErrors(['category']);
+
+    $this->patchJson(CONTENT."/video-categories/{$id}", ['name' => 'Tours'])->assertOk()->assertJsonPath('data.videos_count', 1);
+    expect(Video::query()->findOrFail($video)->category)->toBe('Tours');
+
+    $this->deleteJson(CONTENT."/video-categories/{$id}")->assertConflict();
+    $this->patchJson(CONTENT."/videos/{$video}", ['category' => null])->assertOk();
+    $this->deleteJson(CONTENT."/video-categories/{$id}")->assertNoContent();
+    expect(VideoCategory::query()->count())->toBe(0);
+
+    foreach (['created', 'updated', 'deleted'] as $verb) {
+        expect(auditCount("video.category_{$verb}", $admin->id))->toBe(1);
+    }
+
+    actingAsRole('support');
+    $this->postJson(CONTENT.'/video-categories', ['name' => 'X'])->assertForbidden();
+});
+
 test('the permission grant is additive and repeatable', function (): void {
     seedRolesAndPermissions();
     $support = Role::query()->where('name', 'support')->firstOrFail();
@@ -513,6 +570,15 @@ test('every content list searches, filters and sorts', function (string $collect
         fn (): array => [
             BlogCategory::factory()->create(['name' => 'Alphaword', 'slug' => 'alphaword', 'sort_order' => 1, 'created_at' => now()->subDays(9)]),
             BlogCategory::factory()->create(['name' => 'Zulu', 'slug' => 'zulu', 'sort_order' => 2]),
+        ],
+        [],
+        ['sort_order', 'name', 'created_at'],
+    ],
+    'video categories' => [
+        'video-categories',
+        fn (): array => [
+            VideoCategory::factory()->create(['name' => 'Alphaword', 'sort_order' => 1, 'created_at' => now()->subDays(9)]),
+            VideoCategory::factory()->create(['name' => 'Zulu', 'sort_order' => 2]),
         ],
         [],
         ['sort_order', 'name', 'created_at'],

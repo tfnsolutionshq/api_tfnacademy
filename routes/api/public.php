@@ -32,6 +32,7 @@ use App\Http\Controllers\Api\V1\Settings\PublicSettingsController;
 use App\Http\Controllers\Api\V1\Talent\MyTalentConsentController;
 use App\Http\Controllers\Api\V1\Talent\TalentController;
 use App\Http\Controllers\Api\V1\Testimonials\TestimonialController;
+use App\Http\Controllers\Api\V1\Videos\VideoCategoryController;
 use App\Http\Controllers\Api\V1\Videos\VideoController;
 use Illuminate\Support\Facades\Route;
 
@@ -105,6 +106,9 @@ Route::middleware('throttle:public-read')->group(function (): void {
     Route::get('/careers/roles/{code}', [CareerRoleController::class, 'show'])
         ->middleware('feature:careers')
         ->name('api.v1.careers.roles.show');
+
+    Route::get('/video-categories', [VideoCategoryController::class, 'index'])
+        ->name('api.v1.video-categories.index');
 
     Route::get('/videos', [VideoController::class, 'index'])
         ->name('api.v1.videos.index');

@@ -22,6 +22,7 @@ use Illuminate\Support\Facades\Storage;
  * @property string $id
  * @property string $title
  * @property string|null $category
+ * @property string|null $icon
  * @property string|null $description
  * @property PublishState $status
  * @property string|null $media_asset_id
@@ -40,6 +41,7 @@ class Video extends Model implements HasPublicMedia
     protected $fillable = [
         'title',
         'category',
+        'icon',
         'description',
         'status',
         'media_asset_id',

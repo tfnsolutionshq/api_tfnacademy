@@ -148,6 +148,9 @@ class RolesAndPermissionsSeeder extends Seeder
             'blog.publish',
             'blog-categories.manage',
 
+            // videos
+            'video-categories.manage',
+
             // careers
             'careers.view-any',
             'careers.create',
@@ -295,6 +298,7 @@ class RolesAndPermissionsSeeder extends Seeder
                 'blog.delete',
                 'blog.publish',
                 'blog-categories.manage',
+                'video-categories.manage',
                 'talent.view-any',
                 'talent.view',
                 'talent.create',

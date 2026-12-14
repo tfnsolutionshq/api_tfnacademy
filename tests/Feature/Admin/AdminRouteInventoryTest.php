@@ -29,6 +29,7 @@ use App\Models\TalentProfile;
 use App\Models\Testimonial;
 use App\Models\User;
 use App\Models\Video;
+use App\Models\VideoCategory;
 use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Routing\Route as RoutingRoute;
 use Illuminate\Support\Facades\Route;
@@ -124,6 +125,7 @@ function resolvedAdminRequest(RoutingRoute $route): array
         '{notificationTemplate}' => NotificationTemplate::query()->firstOrFail()->id,
         '{post}' => (BlogPost::query()->first() ?? BlogPost::factory()->create())->id,
         '{blogCategory}' => (BlogCategory::query()->first() ?? BlogCategory::factory()->create())->id,
+        '{videoCategory}' => (VideoCategory::query()->first() ?? VideoCategory::factory()->create())->id,
         '{programmeCategory}' => (ProgrammeCategory::query()->first() ?? ProgrammeCategory::factory()->create())->id,
         '{story}' => (Testimonial::query()->first() ?? Testimonial::factory()->create(['programme_id' => $programme->id]))->id,
         '{talentProfile}' => (TalentProfile::query()->first() ?? TalentProfile::factory()->create(['programme_id' => $programme->id]))->id,

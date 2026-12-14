@@ -82,7 +82,7 @@ return [
             'careers.create', 'careers.update',
             'testimonials.create', 'testimonials.update', 'testimonials.publish',
             'faqs.create', 'faqs.update', 'faqs.publish',
-            'videos.create', 'videos.update', 'videos.publish',
+            'videos.create', 'videos.update', 'videos.publish', 'video-categories.manage',
             'media.upload',
         ],
         'delete' => [

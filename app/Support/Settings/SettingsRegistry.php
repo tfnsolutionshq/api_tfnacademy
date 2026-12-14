@@ -28,7 +28,7 @@ final class SettingsRegistry
             'profile.domain' => ['type' => SettingType::String, 'rules' => ['nullable', 'string', 'max:191', 'regex:/^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$/i'], 'default' => null, 'description' => 'Academy domain'],
             'profile.currency' => ['type' => SettingType::String, 'rules' => ['required', 'string', Rule::in(['NGN'])], 'default' => 'NGN', 'description' => 'Display currency'],
             'profile.timezone' => ['type' => SettingType::String, 'rules' => ['required', 'string', 'timezone:all'], 'default' => 'Africa/Lagos', 'description' => 'Display timezone'],
-            'branding.logo_media_id' => ['type' => SettingType::String, 'rules' => ['nullable', 'uuid', Rule::exists('media_assets', 'id')->whereNull('deleted_at')], 'default' => null, 'description' => 'Logo (media asset id)'],
+            'branding.logo_media_id' => ['type' => SettingType::String, 'rules' => ['nullable', 'uuid', Rule::exists('media_assets', 'id')->whereNull('deleted_at')->where('mime_type', ['image/jpeg', 'image/png', 'image/webp'])], 'default' => null, 'description' => 'Logo (media asset id)'],
             'branding.primary_color' => ['type' => SettingType::String, 'rules' => $color, 'default' => null, 'description' => 'Primary brand colour'],
             'branding.secondary_color' => ['type' => SettingType::String, 'rules' => $color, 'default' => null, 'description' => 'Secondary brand colour'],
         ];

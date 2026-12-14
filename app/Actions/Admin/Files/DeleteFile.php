@@ -9,6 +9,7 @@ use App\Models\BlogPost;
 use App\Models\ClassroomPost;
 use App\Models\MediaAsset;
 use App\Models\Programme;
+use App\Models\Setting;
 use App\Models\TalentProfile;
 use App\Models\Testimonial;
 use App\Models\User;
@@ -34,6 +35,10 @@ final class DeleteFile
 
             if (Programme::query()->where('syllabus_media_asset_id', $media->getKey())->exists()) {
                 throw new ConflictHttpException('This file is a programme syllabus. Replace it there before deleting.');
+            }
+
+            if (Setting::query()->where('key', 'branding.logo_media_id')->where('value', $media->getKey())->exists()) {
+                throw new ConflictHttpException('This file is the academy logo. Replace it in settings before deleting.');
             }
 
             $inUse = BlogPost::query()->where('cover_media_asset_id', $media->getKey())->exists()
