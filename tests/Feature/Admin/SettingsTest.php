@@ -79,7 +79,7 @@ test('settings validation rejects bad values, unknown keys and empty payloads', 
 
     $this->putJson('/api/v1/admin/settings', ['branding' => ['primary_color' => 'blue']])->assertUnprocessable()->assertJsonValidationErrors(['branding.primary_color']);
     $this->putJson('/api/v1/admin/settings', ['profile' => ['timezone' => 'Mars/Olympus']])->assertUnprocessable()->assertJsonValidationErrors(['profile.timezone']);
-    $this->putJson('/api/v1/admin/settings', ['profile' => ['currency' => 'USD']])->assertUnprocessable()->assertJsonValidationErrors(['profile.currency']);
+    $this->putJson('/api/v1/admin/settings', ['profile' => ['currency' => 'dollars']])->assertUnprocessable()->assertJsonValidationErrors(['profile.currency']);
     $this->putJson('/api/v1/admin/settings', ['profile' => ['name' => '']])->assertUnprocessable()->assertJsonValidationErrors(['profile.name']);
     $this->putJson('/api/v1/admin/settings', ['features' => ['hub' => 'maybe']])->assertUnprocessable()->assertJsonValidationErrors(['features.hub']);
     $this->putJson('/api/v1/admin/settings', ['branding' => ['logo_media_id' => fake()->uuid()]])->assertUnprocessable()->assertJsonValidationErrors(['branding.logo_media_id']);
