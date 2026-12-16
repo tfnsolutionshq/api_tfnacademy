@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Requests\Admin\Notifications;
 
 use App\Enums\NotificationChannel;
-use App\Enums\TemplateKey;
+use App\Models\NotificationTemplate;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Validator;
 
@@ -39,9 +39,9 @@ class UpdateChannelsRequest extends FormRequest
         return [
             function (Validator $validator): void {
                 foreach ((array) $this->input('templates', []) as $name => $channels) {
-                    $key = TemplateKey::tryFrom((string) $name);
+                    $template = NotificationTemplate::query()->where('key', (string) $name)->first();
 
-                    if ($key === null) {
+                    if ($template === null) {
                         $validator->errors()->add("templates.{$name}", 'Unknown message.');
 
                         continue;
@@ -51,9 +51,9 @@ class UpdateChannelsRequest extends FormRequest
                         $channel = NotificationChannel::tryFrom((string) $channelName);
                         $field = "templates.{$name}.{$channelName}";
 
-                        if ($channel === null || ! in_array($channel, $key->allowedChannels(), true)) {
+                        if ($channel === null || ! in_array($channel, $template->allowedChannels(), true)) {
                             $validator->errors()->add($field, 'This channel is not available for this message.');
-                        } elseif ($channel === NotificationChannel::Email && $key->emailIsLocked() && ! filter_var($on, FILTER_VALIDATE_BOOLEAN)) {
+                        } elseif ($channel === NotificationChannel::Email && $template->emailIsLocked() && ! filter_var($on, FILTER_VALIDATE_BOOLEAN)) {
                             $validator->errors()->add($field, 'This email cannot be switched off: new students need it to sign in.');
                         }
                     }

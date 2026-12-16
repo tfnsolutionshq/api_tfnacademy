@@ -5,7 +5,10 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api\V1\Admin\Notifications;
 
 use App\Actions\Admin\Notifications\ManageTemplates;
+use App\Actions\Admin\Notifications\SendTemplate;
 use App\Http\Controllers\Api\V1\Admin\AdminController;
+use App\Http\Requests\Admin\Notifications\SendTemplateRequest;
+use App\Http\Requests\Admin\Notifications\StoreTemplateRequest;
 use App\Http\Requests\Admin\Notifications\UpdateChannelsRequest;
 use App\Http\Requests\Admin\Notifications\UpdateTemplateRequest;
 use App\Http\Resources\Admin\Notifications\DeliveryResource;
@@ -18,6 +21,7 @@ use App\Support\Templates\TemplateRenderer;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Http\Response;
 
 class TemplateController extends AdminController
 {
@@ -27,13 +31,40 @@ class TemplateController extends AdminController
     public function index(Request $request): AnonymousResourceCollection
     {
         $definition = new ListDefinition(
-            search: ['key', 'subject', 'body'],
+            search: ['key', 'name', 'description', 'subject', 'body'],
             filters: ['key' => Filter::in('key')],
             sorts: ['key' => 'key', 'updated_at' => 'updated_at'],
             defaultSort: 'key',
         );
 
         return $this->paginated(NotificationTemplate::query(), $request, $definition, TemplateResource::class);
+    }
+
+    /**
+     * Create a template that staff send by hand. Requires permission: settings.update.
+     */
+    public function store(StoreTemplateRequest $request, ManageTemplates $action): JsonResponse
+    {
+        return (new TemplateResource($action->create($this->actor($request), $request->validated())))
+            ->response()->setStatusCode(201);
+    }
+
+    /**
+     * Delete a staff-created template; built-in messages give 409. Requires permission: settings.update.
+     */
+    public function destroy(Request $request, NotificationTemplate $notificationTemplate, ManageTemplates $action): Response
+    {
+        $action->delete($this->actor($request), $notificationTemplate);
+
+        return response()->noContent();
+    }
+
+    /**
+     * Send a staff-created template to a cohort or to chosen students. Requires permission: settings.update.
+     */
+    public function send(SendTemplateRequest $request, NotificationTemplate $notificationTemplate, SendTemplate $action): JsonResponse
+    {
+        return $this->ok($action->handle($this->actor($request), $notificationTemplate, $request->validated()));
     }
 
     /**

@@ -19,6 +19,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 use Illuminate\Support\Str;
+use LogicException;
 
 /**
  * A message whose wording and channels staff control. Subclasses supply the placeholder values and any fixed
@@ -38,7 +39,28 @@ abstract class TemplatedNotification extends Notification implements ShouldQueue
         return [60, 300];
     }
 
-    abstract public function templateKey(): TemplateKey;
+    /**
+     * The built-in message this is, or null for a staff-created template.
+     */
+    public function templateKey(): ?TemplateKey
+    {
+        return null;
+    }
+
+    /**
+     * Key recorded in the delivery log.
+     */
+    public function messageKey(): string
+    {
+        return (string) $this->templateKey()?->value;
+    }
+
+    protected function wording(): NotificationTemplate
+    {
+        $key = $this->templateKey() ?? throw new LogicException('A custom message must supply its own template.');
+
+        return NotificationTemplate::forKey($key);
+    }
 
     /**
      * @return array<string, string|null> placeholder => value
@@ -63,12 +85,12 @@ abstract class TemplatedNotification extends Notification implements ShouldQueue
             NotificationChannel::Email => EmailDeliveryChannel::class,
             NotificationChannel::WhatsApp => WhatsAppDeliveryChannel::class,
             NotificationChannel::InApp => InAppDeliveryChannel::class,
-        }, NotificationTemplate::forKey($this->templateKey())->enabledChannels());
+        }, $this->wording()->enabledChannels());
     }
 
     public function toMail(object $notifiable): MailMessage
     {
-        $template = NotificationTemplate::forKey($this->templateKey());
+        $template = $this->wording();
         $values = $this->values($notifiable);
 
         $mail = (new MailMessage)
@@ -95,7 +117,7 @@ abstract class TemplatedNotification extends Notification implements ShouldQueue
      */
     public function plainText(object $notifiable): array
     {
-        $template = NotificationTemplate::forKey($this->templateKey());
+        $template = $this->wording();
         $values = $this->values($notifiable);
 
         $lines = array_map(

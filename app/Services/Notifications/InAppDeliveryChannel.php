@@ -28,7 +28,7 @@ final class InAppDeliveryChannel extends DeliveryChannel
 
         $user->notifications()->create([
             'id' => (string) Str::uuid(),
-            'type' => 'template.'.$notification->templateKey()->value,
+            'type' => 'template.'.$notification->messageKey(),
             'data' => $notification->plainText($notifiable),
         ]);
 

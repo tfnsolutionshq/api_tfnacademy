@@ -15,7 +15,9 @@ use Illuminate\Database\Eloquent\Model;
  * Staff-editable wording and channel choice for one message.
  *
  * @property string $id
- * @property TemplateKey $key
+ * @property string $key A TemplateKey value for system messages, any other string for staff-created ones.
+ * @property string|null $name
+ * @property string|null $description
  * @property string $subject
  * @property string $body
  * @property array<string, bool> $channels
@@ -29,14 +31,14 @@ class NotificationTemplate extends Model
     /**
      * @var list<string>
      */
-    protected $fillable = ['key', 'subject', 'body', 'channels', 'automatic_enabled'];
+    protected $fillable = ['key', 'name', 'description', 'subject', 'body', 'channels', 'automatic_enabled'];
 
     /**
      * @return array<string, string>
      */
     protected function casts(): array
     {
-        return ['key' => TemplateKey::class, 'channels' => 'array', 'automatic_enabled' => 'boolean'];
+        return ['channels' => 'array', 'automatic_enabled' => 'boolean'];
     }
 
     /**
@@ -45,7 +47,7 @@ class NotificationTemplate extends Model
     public static function forKey(TemplateKey $key): self
     {
         return self::query()->where('key', $key->value)->first() ?? new self([
-            'key' => $key,
+            'key' => $key->value,
             'subject' => $key->defaultSubject(),
             'body' => $key->defaultBody(),
             'channels' => $key->defaultChannels(),
@@ -54,13 +56,47 @@ class NotificationTemplate extends Model
     }
 
     /**
+     * The built-in message this row belongs to, or null for a staff-created template.
+     */
+    public function system(): ?TemplateKey
+    {
+        return TemplateKey::tryFrom($this->key);
+    }
+
+    public function label(): string
+    {
+        return $this->name ?? $this->system()?->label() ?? $this->key;
+    }
+
+    /**
+     * @return list<string>
+     */
+    public function placeholders(): array
+    {
+        return $this->system()?->placeholders() ?? TemplateKey::CUSTOM_PLACEHOLDERS;
+    }
+
+    /**
+     * @return list<NotificationChannel>
+     */
+    public function allowedChannels(): array
+    {
+        return $this->system()?->allowedChannels() ?? NotificationChannel::cases();
+    }
+
+    public function emailIsLocked(): bool
+    {
+        return $this->system()?->emailIsLocked() ?? false;
+    }
+
+    /**
      * @return list<NotificationChannel>
      */
     public function enabledChannels(): array
     {
         return array_values(array_filter(
-            $this->key->allowedChannels(),
-            fn (NotificationChannel $channel): bool => ($channel === NotificationChannel::Email && $this->key->emailIsLocked())
+            $this->allowedChannels(),
+            fn (NotificationChannel $channel): bool => ($channel === NotificationChannel::Email && $this->emailIsLocked())
                 || (bool) ($this->channels[$channel->value] ?? false),
         ));
     }

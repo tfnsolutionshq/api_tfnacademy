@@ -25,7 +25,7 @@ abstract class DeliveryChannel
             $this->record($notifiable, $notification, 'failed', $e->getMessage());
 
             Log::warning('Notification delivery failed', [
-                'template' => $notification->templateKey()->value,
+                'template' => $notification->messageKey(),
                 'channel' => $this->channel()->value,
                 'exception' => $e::class,
             ]);
@@ -57,7 +57,7 @@ abstract class DeliveryChannel
         ]);
 
         $delivery->fill([
-            'template_key' => $notification->templateKey()->value,
+            'template_key' => $notification->messageKey(),
             'recipient_type' => $notifiable instanceof Model ? $notifiable->getMorphClass() : null,
             'recipient' => $this->address($notifiable, $notification),
             'status' => $status,

@@ -49,6 +49,11 @@ enum TemplateKey: string
     }
 
     /**
+     * Placeholders a staff-created template may use: the ones a manual send can fill.
+     */
+    public const CUSTOM_PLACEHOLDERS = ['first_name', 'programme', 'cohort_name', 'start_date', 'login_link'];
+
+    /**
      * Placeholders the body must keep for the message to be useful.
      *
      * @return list<string>

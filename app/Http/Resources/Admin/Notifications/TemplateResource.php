@@ -21,6 +21,7 @@ class TemplateResource extends AdminResource
     {
         $enabled = $this->resource->enabledChannels();
         $channels = [];
+        $system = $this->resource->system();
 
         foreach (NotificationChannel::cases() as $channel) {
             $channels[$channel->value] = in_array($channel, $enabled, true);
@@ -28,19 +29,23 @@ class TemplateResource extends AdminResource
 
         return [
             'id' => $this->id,
-            'key' => $this->key->value,
-            'label' => $this->key->label(),
+            'key' => $this->key,
+            'name' => $this->resource->label(),
+            'label' => $this->resource->label(),
+            'description' => $this->description,
+            // Built-in messages cannot be deleted.
+            'system' => $system !== null,
             'subject' => $this->subject,
             'body' => $this->body,
-            'placeholders' => $this->key->placeholders(),
-            'required_placeholders' => $this->key->requiredPlaceholders(),
+            'placeholders' => $this->resource->placeholders(),
+            'required_placeholders' => $system?->requiredPlaceholders() ?? [],
             'channels' => $channels,
-            'allowed_channels' => array_map(static fn (NotificationChannel $c): string => $c->value, $this->key->allowedChannels()),
-            'email_locked' => $this->key->emailIsLocked(),
-            'scheduled' => $this->key->isScheduled(),
+            'allowed_channels' => array_map(static fn (NotificationChannel $c): string => $c->value, $this->resource->allowedChannels()),
+            'email_locked' => $this->resource->emailIsLocked(),
+            'scheduled' => $system?->isScheduled() ?? false,
             'automatic_enabled' => $this->automatic_enabled,
             // True when nothing in the system sends this message yet.
-            'dormant' => $this->key->isDormant(),
+            'dormant' => $system?->isDormant() ?? false,
             'updated_at' => $this->iso($this->resource->updated_at),
         ];
     }

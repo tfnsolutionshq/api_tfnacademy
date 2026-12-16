@@ -12,7 +12,9 @@ use App\Models\NotificationDelivery;
 use App\Models\NotificationTemplate;
 use App\Models\Payment;
 use App\Models\Setting;
+use App\Models\User;
 use App\Notifications\CohortAllocationConfirmedNotification;
+use App\Notifications\CustomTemplateNotification;
 use App\Notifications\PaymentWindowReminderNotification;
 use App\Notifications\SessionReminderNotification;
 use App\Notifications\StudentInvitationNotification;
@@ -293,4 +295,78 @@ test('the delivery log searches, filters and sorts', function (): void {
         ->and($ids('sort=created_at'))->toBe([$alpha->id, $zulu->id])
         ->and($ids('sort=status'))->toBe([$alpha->id, $zulu->id])
         ->and($ids('per_page=1'))->toHaveCount(1);
+});
+
+test('staff can create, edit and delete their own templates but not built-in ones', function (): void {
+    $admin = actingAsRole('super-admin');
+    $base = '/api/v1/admin/notification-templates';
+    $data = ['key' => 'open_day', 'name' => 'Open day', 'subject' => 'Open day', 'body' => 'Hello {{first_name}}', 'automatic_enabled' => true];
+
+    $this->postJson($base, [...$data, 'key' => 'welcome'])->assertJsonValidationErrors(['key']);
+    $this->postJson($base, [...$data, 'key' => 'Open Day'])->assertJsonValidationErrors(['key']);
+    $this->postJson($base, [...$data, 'body' => 'Hi {{nope}}'])->assertJsonValidationErrors(['body']);
+
+    $id = $this->postJson($base, $data)->assertCreated()
+        ->assertJsonPath('data.name', 'Open day')
+        ->assertJsonPath('data.description', null)
+        ->assertJsonPath('data.system', false)
+        ->assertJsonPath('data.automatic_enabled', true)
+        ->assertJsonPath('data.dormant', false)
+        ->json('data.id');
+    $this->postJson($base, $data)->assertJsonValidationErrors(['key']);
+
+    $this->patchJson("{$base}/{$id}", ['key' => 'other'])->assertJsonValidationErrors(['key']);
+    $this->patchJson("{$base}/{$id}", ['key' => 'open_day', 'description' => 'Yearly', 'automatic_enabled' => false])
+        ->assertOk()->assertJsonPath('data.description', 'Yearly');
+    $this->putJson('/api/v1/admin/notification-channels', ['templates' => ['open_day' => ['in_app' => true]]])->assertOk();
+
+    $this->deleteJson("{$base}/".messageTemplate(TemplateKey::Welcome)->id)->assertConflict();
+    $this->deleteJson("{$base}/{$id}")->assertNoContent();
+    $this->getJson("{$base}/{$id}")->assertNotFound();
+
+    expect(auditCount('settings.template_created', $admin->id))->toBe(1)
+        ->and(auditCount('settings.template_deleted', $admin->id))->toBe(1);
+});
+
+test('creating and deleting templates needs settings.update', function (): void {
+    actingAsRole('admin');
+
+    $this->postJson('/api/v1/admin/notification-templates', [])->assertForbidden();
+    $this->deleteJson('/api/v1/admin/notification-templates/'.messageTemplate(TemplateKey::Welcome)->id)->assertForbidden();
+});
+
+test('a custom template is sent to a cohort or chosen students, once per day', function (): void {
+    Notification::fake();
+    $admin = actingAsRole('super-admin');
+    [$application, $cohort] = allocationFixture();
+    $student = User::factory()->create(['name' => 'Ada Obi']);
+    $student->assignRole('student');
+    Enrolment::query()->updateOrCreate(
+        ['application_id' => $application->id],
+        ['user_id' => $student->id, 'programme_id' => $application->programme_id, 'cohort_id' => $cohort->id, 'status' => EnrolmentStatus::Active],
+    );
+    $template = NotificationTemplate::query()->create(['key' => 'open_day', 'name' => 'Open day', 'subject' => 'Open day', 'body' => "Hi {{first_name}}\n{{cohort_name}}", 'channels' => ['email' => true]]);
+    $url = "/api/v1/admin/notification-templates/{$template->id}/send";
+
+    $this->postJson($url, [])->assertJsonValidationErrors(['cohort_id']);
+    $this->postJson($url, ['student_ids' => [$student->id]])->assertJsonValidationErrors(['cohort_id']);
+    $this->postJson($url, ['cohort_id' => $cohort->id])->assertOk()->assertJsonPath('data.queued', 1);
+    $this->postJson($url, ['cohort_id' => $cohort->id])->assertOk()->assertJsonPath('data.queued', 0)->assertJsonPath('data.skipped', 1);
+    Notification::assertSentToTimes($student, CustomTemplateNotification::class, 1);
+
+    $template->update(['body' => 'Hi {{first_name}}']);
+    $this->postJson($url, ['student_ids' => [$admin->id]])->assertJsonValidationErrors(['student_ids']);
+    $this->postJson($url, ['student_ids' => [$student->id]])->assertOk()->assertJsonPath('data.queued', 1);
+
+    $welcome = messageTemplate(TemplateKey::Welcome);
+    $this->postJson("/api/v1/admin/notification-templates/{$welcome->id}/send", ['cohort_id' => $cohort->id])->assertConflict();
+    expect(auditCount('settings.template_sent', $admin->id))->toBe(3);
+});
+
+test('a custom message renders and is logged under its own key', function (): void {
+    $student = User::factory()->create(['name' => 'Ada Obi']);
+
+    $student->notify(new CustomTemplateNotification('open_day', 'Open day', 'Hi {{first_name}}', ['email' => true]));
+
+    expect(NotificationDelivery::query()->where('template_key', 'open_day')->value('status'))->toBe('sent');
 });

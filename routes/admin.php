@@ -745,6 +745,9 @@ Route::prefix('notification-templates')->name('notification-templates.')->group(
     Route::get('/', [TemplateController::class, 'index'])
         ->middleware('can:settings.view')
         ->name('index');
+    Route::post('/', [TemplateController::class, 'store'])
+        ->middleware('can:settings.update')
+        ->name('store');
 
     Route::prefix('{notificationTemplate}')->whereUuid('notificationTemplate')->group(function (): void {
         Route::get('/', [TemplateController::class, 'show'])
@@ -753,6 +756,12 @@ Route::prefix('notification-templates')->name('notification-templates.')->group(
         Route::patch('/', [TemplateController::class, 'update'])
             ->middleware('can:settings.update')
             ->name('update');
+        Route::delete('/', [TemplateController::class, 'destroy'])
+            ->middleware('can:settings.update')
+            ->name('destroy');
+        Route::post('/send', [TemplateController::class, 'send'])
+            ->middleware('can:settings.update')
+            ->name('send');
         Route::post('/preview', [TemplateController::class, 'preview'])
             ->middleware('can:settings.view')
             ->name('preview');
