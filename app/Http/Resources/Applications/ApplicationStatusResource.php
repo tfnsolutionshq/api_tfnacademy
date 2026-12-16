@@ -42,7 +42,8 @@ class ApplicationStatusResource extends JsonResource
 
         if ($this->type === ApplicationType::Scholarship && $this->scholarship !== null) {
             $detail = $this->scholarshipDetail;
-            $feeKobo = $this->cohort?->effectiveFeeKobo();
+            $feeKobo = $this->cohort?->effectiveFeeKobo()
+                ?? $this->resource->loadMissing('programme')->programme?->price_override_kobo;
             $computed = app(ComputeScholarshipCoverage::class)->handle(
                 $this->scholarship,
                 $feeKobo,

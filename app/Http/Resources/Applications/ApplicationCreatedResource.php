@@ -48,7 +48,8 @@ class ApplicationCreatedResource extends JsonResource
 
         if ($application->type === ApplicationType::Scholarship && $application->scholarship !== null) {
             $detail = $application->scholarshipDetail;
-            $feeKobo = $application->cohort?->effectiveFeeKobo();
+            $feeKobo = $application->cohort?->effectiveFeeKobo()
+                ?? $application->loadMissing('programme')->programme?->price_override_kobo;
             $computed = app(ComputeScholarshipCoverage::class)->handle(
                 $application->scholarship,
                 $feeKobo,

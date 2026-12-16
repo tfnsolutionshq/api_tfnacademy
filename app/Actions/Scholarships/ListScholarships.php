@@ -62,6 +62,8 @@ final class ListScholarships
             if ($programme?->openCohort !== null) {
                 return $programme->openCohort->effectiveMoney($defaultFeeKobo, $programme);
             }
+
+            $defaultFeeKobo = $programme->price_override_kobo ?? $defaultFeeKobo;
         }
 
         return Money::fromKobo($defaultFeeKobo, $currency);

@@ -164,6 +164,7 @@ test('every admin mutation route is accounted for as audited', function (): void
         'admin.notification-templates.update' => 'NotificationTemplatesTest',
         'admin.notification-templates.destroy' => 'NotificationTemplatesTest',
         'admin.notification-templates.send' => 'NotificationTemplatesTest',
+        'admin.standard-fee.update' => 'SettingsTest',
         'admin.notification-channels.update' => 'NotificationTemplatesTest',
         'admin.content.blog.store' => 'ContentTest',
         'admin.content.blog.update' => 'ContentTest',

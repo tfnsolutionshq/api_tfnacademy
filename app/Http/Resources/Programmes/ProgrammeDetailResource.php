@@ -39,7 +39,7 @@ class ProgrammeDetailResource extends JsonResource
 
         $money = $activeCohort !== null
             ? $activeCohort->effectiveMoney($defaults['fee_kobo'], $this->resource)
-            : Money::fromKobo($defaults['fee_kobo'], $defaults['currency']);
+            : Money::fromKobo($this->resource->price_override_kobo ?? $defaults['fee_kobo'], $defaults['currency']);
 
         return [
             'id' => $this->id,

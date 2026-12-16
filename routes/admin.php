@@ -39,6 +39,7 @@ use App\Http\Controllers\Api\V1\Admin\Scholarships\ScholarshipApplicationControl
 use App\Http\Controllers\Api\V1\Admin\Sessions\SessionController;
 use App\Http\Controllers\Api\V1\Admin\SettingsController;
 use App\Http\Controllers\Api\V1\Admin\StaffController;
+use App\Http\Controllers\Api\V1\Admin\StandardFeeController;
 use App\Http\Controllers\Api\V1\Admin\Students\StudentController;
 use App\Models\InboxRequest;
 use Illuminate\Support\Facades\Route;
@@ -102,6 +103,14 @@ Route::get('/settings', [SettingsController::class, 'show'])
 Route::put('/settings', [SettingsController::class, 'update'])
     ->middleware('can:settings.update')
     ->name('settings.update');
+
+// Standard fee: used when neither the cohort nor the programme has its own price
+Route::get('/standard-fee', [StandardFeeController::class, 'show'])
+    ->middleware('can:settings.view')
+    ->name('standard-fee.show');
+Route::put('/standard-fee', [StandardFeeController::class, 'update'])
+    ->middleware('can:settings.update')
+    ->name('standard-fee.update');
 
 // Roles and permission matrix
 Route::get('/permission-matrix', [RoleController::class, 'matrix'])

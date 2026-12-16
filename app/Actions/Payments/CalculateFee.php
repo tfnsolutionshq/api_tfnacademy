@@ -30,13 +30,15 @@ final class CalculateFee
      */
     public function handle(Application $application, ?PromoCode $promoCode = null): array
     {
-        $application->loadMissing(['cohort', 'scholarship']);
+        $application->loadMissing(['cohort', 'programme', 'scholarship']);
 
         $currency = ($application->cohort?->currency !== null && $application->cohort->currency !== '')
             ? $application->cohort->currency
             : Setting::currency();
 
-        $baseFeeKobo = $application->cohort?->effectiveFeeKobo() ?? Setting::courseFeeKobo();
+        $baseFeeKobo = $application->cohort?->effectiveFeeKobo()
+            ?? $application->programme->price_override_kobo
+            ?? Setting::courseFeeKobo();
         $baseFee = Money::fromKobo($baseFeeKobo, $currency);
 
         $scholarshipCoverage = Money::fromKobo(0, $currency);

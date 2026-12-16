@@ -158,3 +158,25 @@ test('existing finance settings are not editable through the admin settings endp
 
     expect(Setting::query()->where('key', 'course_fee_kobo')->value('value'))->toBe($before);
 });
+
+test('the standard fee is read and changed in naira, with validation and audit', function (): void {
+    $admin = actingAsRole('super-admin');
+    $url = '/api/v1/admin/standard-fee';
+
+    $this->getJson($url)->assertOk()->assertJsonPath('data.fee_kobo', 15_000_000)->assertJsonPath('data.fee', '150000.00');
+
+    foreach ([[], ['fee' => 0], ['fee' => '-5'], ['fee' => '10.005'], ['fee' => 'abc']] as $bad) {
+        $this->putJson($url, $bad)->assertJsonValidationErrors(['fee']);
+    }
+
+    $this->putJson($url, ['fee' => '175000.50'])->assertOk()->assertJsonPath('data.fee_kobo', 17_500_050);
+    $this->getJson('/api/v1/settings/public')->assertOk()->assertJsonPath('data.course_fee_kobo', 17_500_050);
+    expect(auditCount('settings.standard_fee_updated', $admin->id))->toBe(1);
+});
+
+test('only settings.update may change the standard fee', function (): void {
+    actingAsRole('admin');
+
+    $this->getJson('/api/v1/admin/standard-fee')->assertOk();
+    $this->putJson('/api/v1/admin/standard-fee', ['fee' => '1000'])->assertForbidden();
+});

@@ -30,7 +30,7 @@ final class GenerateProgrammeSyllabusPdf
         $activeCohort = $programme->openCohorts->first();
         $money = $activeCohort !== null
             ? $activeCohort->effectiveMoney(null, $programme)
-            : Money::fromKobo(Setting::courseFeeKobo(), Setting::currency());
+            : Money::fromKobo($programme->price_override_kobo ?? Setting::courseFeeKobo(), Setting::currency());
 
         $generatedAt = CarbonImmutable::now((string) config('tfn.display_timezone', 'Africa/Lagos'))
             ->format('j M Y');

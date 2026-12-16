@@ -70,3 +70,16 @@ test('the admin cohort list reports the programme price as the effective fee', f
 
     expect($row['effective_fee_kobo'])->toBe(17_500_000)->and($row['fee_kobo'])->toBeNull();
 });
+
+test('the programme price applies when there is no cohort, and the standard fee when there is no price', function (): void {
+    $this->cohort->delete();
+    $application = Application::factory()->create(['programme_id' => $this->programme->id, 'cohort_id' => null]);
+    $fee = fn (): int => app(CalculateFee::class)->handle($application->fresh())['fee']->kobo();
+
+    expect($fee())->toBe(15_000_000);
+
+    $this->programme->update(['price_override_kobo' => 17_500_000]);
+
+    expect($fee())->toBe(17_500_000);
+    $this->getJson('/api/v1/programmes/frontend')->assertOk()->assertJsonPath('data.fee_kobo', 17_500_000);
+});
