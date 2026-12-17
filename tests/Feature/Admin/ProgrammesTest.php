@@ -191,8 +191,8 @@ test('website settings take naira, store kobo and require a PDF syllabus', funct
 
     expect(auditCount('programme.website_updated'))->toBe(1);
 
-    // The live public contract is unchanged by the override (payments do not charge it yet).
-    $this->getJson("/api/v1/programmes/{$programme->slug}")->assertOk()->assertJsonPath('data.fee_kobo', 15000000);
+    // The public page shows the programme price, even with no open cohort.
+    $this->getJson("/api/v1/programmes/{$programme->slug}")->assertOk()->assertJsonPath('data.fee_kobo', 17500050);
 
     actingAsRole('super-admin');
     $this->deleteJson("/api/v1/admin/files/{$pdf->id}")->assertConflict();

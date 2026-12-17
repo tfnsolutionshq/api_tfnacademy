@@ -16,6 +16,9 @@ return [
         'talent' => 85,
     ],
 
+    // When true, starting, claiming and renewing a payment need the applicant's email or status token.
+    'require_payment_proof' => (bool) env('TFN_REQUIRE_PAYMENT_PROOF', false),
+
     'payment_gateway' => (string) env('PAYMENT_GATEWAY', 'paystack'),
 
     'paystack' => [

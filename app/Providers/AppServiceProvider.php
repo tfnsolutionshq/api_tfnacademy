@@ -197,10 +197,17 @@ class AppServiceProvider extends ServiceProvider
             return Limit::perMinute(10)->by((string) $request->ip());
         });
 
-        RateLimiter::for('payment-init', function (Request $request): Limit {
+        RateLimiter::for('payment-init', function (Request $request): array {
             $key = strtolower(trim((string) ($request->input('email') ?? $request->route('reference') ?? $request->route('application') ?? $request->ip())));
 
-            return Limit::perMinute(5)->by($key);
+            $ip = (string) $request->ip();
+
+            // The per-IP limits stop one caller resetting the limit by changing the reference or email.
+            return [
+                Limit::perMinute(5)->by($key),
+                Limit::perMinute(20)->by("ip-minute:{$ip}"),
+                Limit::perHour(100)->by("ip-hour:{$ip}"),
+            ];
         });
 
         // Staff uploads: only requests that actually carry a file count.

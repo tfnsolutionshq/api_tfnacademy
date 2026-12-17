@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\V1\Payments;
 
+use App\Actions\Applications\LookupApplicationStatus;
 use App\Actions\Payments\GeneratePaymentReceiptPdf;
 use App\Actions\Payments\InitiatePayment;
 use App\Actions\Payments\LookupPaymentStatus;
@@ -32,18 +33,25 @@ class PaymentController extends ApiController
      * Initiate an online or bank-transfer payment for an eligible application.
      *
      * Public endpoint (no permission required). Reserves a cohort seat atomically.
+     * Send the applicant's email or status token; required once `tfn.require_payment_proof` is on.
      * Accepts an optional Idempotency-Key header for safe replay.
      */
     public function store(
         string $reference,
         StorePaymentRequest $request,
         InitiatePayment $action,
+        LookupApplicationStatus $lookupApplication,
     ): JsonResponse {
         $normalizedRef = strtoupper(trim($reference));
         $idempotencyKey = $this->resolveIdempotencyKey($request);
         $requestHash = $idempotencyKey !== null
             ? $this->computeRequestHash($normalizedRef, $request)
             : null;
+
+        // A replay returns the saved response without reaching the action, so ownership is checked here.
+        if ($idempotencyKey !== null && config('tfn.require_payment_proof')) {
+            $lookupApplication->handle($normalizedRef, $request->applicantEmail(), $request->statusToken());
+        }
 
         if ($idempotencyKey !== null && $requestHash !== null) {
             $existing = IdempotencyKey::query()

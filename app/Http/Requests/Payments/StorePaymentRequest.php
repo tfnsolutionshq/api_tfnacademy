@@ -5,12 +5,15 @@ declare(strict_types=1);
 namespace App\Http\Requests\Payments;
 
 use App\Enums\PaymentMethod;
+use App\Http\Requests\Payments\Concerns\ChecksPaymentProof;
 use App\Rules\EmailAddress;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 class StorePaymentRequest extends FormRequest
 {
+    use ChecksPaymentProof;
+
     public function authorize(): bool
     {
         return true;
