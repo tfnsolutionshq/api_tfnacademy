@@ -14,7 +14,7 @@ use Illuminate\Validation\Rule;
  */
 final class SettingsRegistry
 {
-    public const GROUPS = ['profile', 'branding', 'features', 'scholarships', 'certificates', 'hub', 'integrations'];
+    public const GROUPS = ['profile', 'branding', 'features', 'scholarships', 'certificates', 'hub', 'integrations', 'support'];
 
     /**
      * @return array<string, array{group: string, type: SettingType, rules: list<mixed>, default: mixed, description: string}>
@@ -79,6 +79,26 @@ final class SettingsRegistry
                 'description' => 'TFN Hub '.str_replace('_', ' ', $name),
             ];
         }
+
+        // Shown to students who are waiting for payment or allocation. Empty = nothing shown for that channel.
+        $definitions['support.email'] = [
+            'type' => SettingType::String,
+            'rules' => ['nullable', 'email', 'max:191'],
+            'default' => (string) config('tfn.mailboxes.contact') ?: null,
+            'description' => 'Student support email',
+        ];
+        $definitions['support.phone'] = [
+            'type' => SettingType::String,
+            'rules' => ['nullable', 'string', 'max:30'],
+            'default' => null,
+            'description' => 'Student support phone number',
+        ];
+        $definitions['support.whatsapp'] = [
+            'type' => SettingType::String,
+            'rules' => ['nullable', 'string', 'max:30'],
+            'default' => (string) config('tfn.whatsapp_number') ?: null,
+            'description' => 'Student support WhatsApp number',
+        ];
 
         foreach (Integrations::ALL as $name => $integration) {
             $definitions["integrations.{$name}"] = [

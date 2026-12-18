@@ -6,6 +6,7 @@ namespace App\Services\Notifications;
 
 use App\Enums\NotificationChannel;
 use App\Models\NotificationDelivery;
+use App\Models\StudentProfile;
 use App\Notifications\TemplatedNotification;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Log;
@@ -20,7 +21,9 @@ abstract class DeliveryChannel
     public function send(object $notifiable, TemplatedNotification $notification): void
     {
         try {
-            $skipped = $this->deliver($notifiable, $notification);
+            $skipped = $this->optedOut($notifiable, $notification)
+                ? 'Turned off by the recipient.'
+                : $this->deliver($notifiable, $notification);
         } catch (Throwable $e) {
             $this->record($notifiable, $notification, 'failed', $e->getMessage());
 
@@ -47,6 +50,20 @@ abstract class DeliveryChannel
      * Masked address shown in the delivery log.
      */
     abstract protected function address(object $notifiable, TemplatedNotification $notification): ?string;
+
+    /**
+     * A student's own switches can only stop a message, and never the emails they cannot do without.
+     */
+    private function optedOut(object $notifiable, TemplatedNotification $notification): bool
+    {
+        if ($this->channel() === NotificationChannel::Email && $notification->templateKey()?->alwaysEmailed()) {
+            return false;
+        }
+
+        $account = $notification->accountFor($notifiable);
+
+        return $account !== null && ! StudentProfile::forUser($account)->allows($this->channel());
+    }
 
     private function record(object $notifiable, TemplatedNotification $notification, string $status, ?string $error): void
     {

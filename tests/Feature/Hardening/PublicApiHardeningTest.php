@@ -34,6 +34,7 @@ test('route inventory ensures every non-webhook public POST is throttled, public
         'api.v1.careers.applications.store',
         'api.v1.applications.store',
         'api.v1.hub.bookings.store',
+        'applicant.waitlist.store',
     ];
 
     $apiV1Routes = $routes->filter(

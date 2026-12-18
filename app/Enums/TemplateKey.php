@@ -82,6 +82,14 @@ enum TemplateKey: string
     /**
      * Without the welcome email a new student cannot get in.
      */
+    /**
+     * Sent by email even to a student who switched email off.
+     */
+    public function alwaysEmailed(): bool
+    {
+        return $this === self::Welcome || $this === self::PaymentReceipt;
+    }
+
     public function emailIsLocked(): bool
     {
         return $this === self::Welcome;

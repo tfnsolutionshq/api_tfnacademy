@@ -397,6 +397,9 @@ class RolesAndPermissionsSeeder extends Seeder
             $role->syncPermissions($rolePermissions);
         }
 
+        // Student permissions sit outside the staff catalogue above; added back after the sync.
+        StudentAccessSeeder::grant();
+
         app(PermissionRegistrar::class)->forgetCachedPermissions();
     }
 }

@@ -33,6 +33,7 @@ use App\Models\TalentProfile;
 use App\Models\Testimonial;
 use App\Models\User;
 use App\Models\Video;
+use App\Models\WaitlistEntry;
 use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Routing\Route as RoutingRoute;
 use Illuminate\Support\Facades\Cache;
@@ -94,6 +95,7 @@ function growData(Programme $programme, Cohort $cohort, HubSpace $space, User $a
         CareerRole::factory()->create();
         Faq::factory()->create();
         Video::factory()->create(['status' => 'published', 'media_asset_id' => $media->id]);
+        WaitlistEntry::factory()->create();
 
         $post = ClassroomPost::factory()->create(['cohort_id' => $cohort->id, 'author_id' => $actor->id, 'attachment_media_asset_id' => $media->id]);
         ClassroomLike::factory()->create(['classroom_post_id' => $post->id, 'user_id' => $student->id]);

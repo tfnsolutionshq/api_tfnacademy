@@ -57,7 +57,7 @@ final class FinanceKpis
             'scholarship_awarded_kobo' => (int) ScholarshipApplicationDetail::query()
                 ->where('decision', ScholarshipDecision::Awarded->value)
                 ->sum('awarded_value_kobo'),
-            'transfers_to_confirm' => $this->queue(PaymentStatus::AwaitingVerification),
+            'transfers_to_confirm' => $this->queue(PaymentStatus::AwaitingVerification, PaymentMethod::Transfer),
             'awaiting_payment' => $this->queue(PaymentStatus::Pending),
             'failed_count' => Payment::query()->where('status', PaymentStatus::Failed->value)->count(),
             'by_method' => array_map(static fn (PaymentMethod $method): array => [
@@ -71,9 +71,11 @@ final class FinanceKpis
     /**
      * @return array{count: int, amount_kobo: int}
      */
-    private function queue(PaymentStatus $status): array
+    private function queue(PaymentStatus $status, ?PaymentMethod $method = null): array
     {
-        $query = Payment::query()->where('status', $status->value);
+        $query = Payment::query()
+            ->where('status', $status->value)
+            ->when($method, static fn (Builder $q) => $q->where('method', $method?->value));
 
         return [
             'count' => (clone $query)->count(),

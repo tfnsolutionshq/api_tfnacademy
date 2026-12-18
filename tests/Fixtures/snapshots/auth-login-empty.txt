@@ -1,0 +1,2 @@
+422
+{"message":"Enter your email address. (and 1 more error)","errors":{"email":["Enter your email address."],"password":["Enter your password."]},"code":"VALIDATION_FAILED"}

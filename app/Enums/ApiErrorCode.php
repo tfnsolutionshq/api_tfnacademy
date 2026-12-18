@@ -17,4 +17,5 @@ enum ApiErrorCode: string
     case AccountDeactivated = 'ACCOUNT_DEACTIVATED';
     case PasswordChangeRequired = 'PASSWORD_CHANGE_REQUIRED';
     case FeatureDisabled = 'FEATURE_DISABLED';
+    case NoActiveCohort = 'NO_ACTIVE_COHORT';
 }

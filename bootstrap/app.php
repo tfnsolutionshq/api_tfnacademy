@@ -50,6 +50,24 @@ return Application::configure(basePath: dirname(__DIR__))
                 ->prefix('api/v1/admin')
                 ->name('admin.')
                 ->group(base_path('routes/admin.php'));
+
+            // Applicant API: people without an account; each route throttles itself.
+            Route::middleware('api')
+                ->prefix('api/v1/applicant')
+                ->name('applicant.')
+                ->group(base_path('routes/applicant.php'));
+
+            // Student API: a student's own records only; every route also requires its own permission.
+            Route::middleware(['api', 'auth:sanctum', 'active', 'password.changed', 'can:student.access', 'throttle:student-api'])
+                ->prefix('api/v1/student')
+                ->name('student.')
+                ->group(base_path('routes/student.php'));
+
+            // Student state: the same, minus `password.changed`, so a required password change can be reported.
+            Route::middleware(['api', 'auth:sanctum', 'active', 'can:student.access', 'throttle:student-api'])
+                ->prefix('api/v1/student')
+                ->name('student.')
+                ->group(base_path('routes/student_state.php'));
         },
     )
     ->withMiddleware(function (Middleware $middleware): void {

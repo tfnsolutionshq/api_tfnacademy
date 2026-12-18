@@ -176,6 +176,18 @@ class AppServiceProvider extends ServiceProvider
             return Limit::perMinute(5)->by($email.'|'.$request->ip());
         });
 
+        // Applicant tracker: per IP, and per reference from one IP so a stranger cannot lock the owner out.
+        RateLimiter::for('applicant-tracker', function (Request $request): array {
+            $ip = (string) $request->ip();
+            $reference = strtoupper(trim((string) $request->route('reference')));
+
+            return [
+                Limit::perMinute(30)->by("tracker-ip:{$ip}"),
+                Limit::perHour(300)->by("tracker-ip-hour:{$ip}"),
+                Limit::perMinute(20)->by("tracker-ref:{$reference}|{$ip}"),
+            ];
+        });
+
         RateLimiter::for('public-form', function (Request $request): array {
             $ip = (string) $request->ip();
 
@@ -226,6 +238,12 @@ class AppServiceProvider extends ServiceProvider
 
         RateLimiter::for('public-read', function (Request $request): Limit {
             return Limit::perMinute(120)->by((string) $request->ip());
+        });
+
+        RateLimiter::for('student-api', function (Request $request): Limit {
+            $user = $request->user();
+
+            return Limit::perMinute(120)->by('student:'.($user !== null ? $user->getKey() : $request->ip()));
         });
 
         RateLimiter::for('admin-api', function (Request $request): Limit {

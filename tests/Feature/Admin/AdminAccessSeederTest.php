@@ -155,6 +155,7 @@ test('every admin mutation route is accounted for as audited', function (): void
         'admin.requests.notes.store' => 'InboxTest',
         'admin.requests.actions' => 'InboxTest',
         'admin.payments.confirm-transfer' => 'FinanceTest',
+        'admin.payments.confirm-cash' => 'Student/PaymentsTest',
         'admin.payments.exports.store' => 'FinanceTest',
         'admin.promo-codes.store' => 'PromoCodesTest',
         'admin.promo-codes.update' => 'PromoCodesTest',

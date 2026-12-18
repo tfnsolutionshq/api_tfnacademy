@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\V1\Admin\Finance;
 
+use App\Actions\Admin\Finance\ConfirmCash;
 use App\Actions\Admin\Finance\ConfirmTransfer;
 use App\Actions\Admin\Finance\ListPayments;
 use App\Actions\Payments\GeneratePaymentReceiptPdf;
 use App\Enums\PaymentStatus;
 use App\Http\Controllers\Api\V1\Admin\AdminController;
+use App\Http\Requests\Admin\Finance\ConfirmCashRequest;
 use App\Http\Requests\Admin\Finance\ConfirmTransferRequest;
 use App\Http\Resources\Admin\Finance\PaymentDetailResource;
 use App\Http\Resources\Admin\Finance\PaymentResource;
@@ -49,6 +51,22 @@ class PaymentController extends AdminController
     public function confirmTransfer(ConfirmTransferRequest $request, Payment $payment, ConfirmTransfer $action): PaymentDetailResource
     {
         $confirmed = $action->handle($this->actor($request), $payment, $request->amountKobo(), $request->narration());
+
+        return new PaymentDetailResource($confirmed->refresh()->load(self::RELATIONS));
+    }
+
+    /**
+     * Confirm cash an applicant declared. Amount in naira, optional. Requires permission: payments.record-cash.
+     */
+    public function confirmCash(ConfirmCashRequest $request, Payment $payment, ConfirmCash $action): PaymentDetailResource
+    {
+        $confirmed = $action->handle(
+            $this->actor($request),
+            $payment,
+            $request->amountKobo(),
+            $request->validated('note'),
+            $request->validated('collected_by'),
+        );
 
         return new PaymentDetailResource($confirmed->refresh()->load(self::RELATIONS));
     }

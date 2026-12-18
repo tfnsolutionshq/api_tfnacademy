@@ -41,6 +41,7 @@ use App\Http\Controllers\Api\V1\Admin\SettingsController;
 use App\Http\Controllers\Api\V1\Admin\StaffController;
 use App\Http\Controllers\Api\V1\Admin\StandardFeeController;
 use App\Http\Controllers\Api\V1\Admin\Students\StudentController;
+use App\Http\Controllers\Api\V1\Admin\Waitlist\WaitlistController;
 use App\Models\InboxRequest;
 use Illuminate\Support\Facades\Route;
 
@@ -403,6 +404,10 @@ Route::prefix('cohorts')->name('cohorts.')->group(function (): void {
 });
 
 // Admissions queue management
+Route::get('/waitlist', [WaitlistController::class, 'index'])
+    ->middleware('can:applications.view-any')
+    ->name('waitlist.index');
+
 Route::prefix('admissions')->name('admissions.')->group(function (): void {
     Route::get('/awaiting-payment', [AdmissionsController::class, 'awaitingPayment'])
         ->middleware('can:applications.view-any')
@@ -580,6 +585,9 @@ Route::prefix('payments')->name('payments.')->group(function (): void {
         Route::post('/confirm-transfer', [PaymentController::class, 'confirmTransfer'])
             ->middleware('can:payments.confirm-transfer')
             ->name('confirm-transfer');
+        Route::post('/confirm-cash', [PaymentController::class, 'confirmCash'])
+            ->middleware('can:payments.record-cash')
+            ->name('confirm-cash');
         Route::get('/receipt', [PaymentController::class, 'receipt'])
             ->middleware('can:payments.view-receipt')
             ->name('receipt');

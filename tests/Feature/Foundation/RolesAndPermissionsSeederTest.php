@@ -7,6 +7,7 @@ use App\Models\Role;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Database\Seeders\RolesAndPermissionsSeeder;
+use Database\Seeders\StudentAccessSeeder;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
 
@@ -14,7 +15,8 @@ test('roles and permissions seeder is idempotent and uses uuid keys', function (
     $this->seed(RolesAndPermissionsSeeder::class);
     $this->seed(RolesAndPermissionsSeeder::class);
 
-    $expectedPermissions = RolesAndPermissionsSeeder::permissions();
+    // The seeder also grants the student permissions, which stay out of the staff catalogue.
+    $expectedPermissions = [...RolesAndPermissionsSeeder::permissions(), ...StudentAccessSeeder::permissions()];
     $expectedRoles = array_keys(RolesAndPermissionsSeeder::roles());
 
     expect(Permission::query()->count())->toBe(count($expectedPermissions))
