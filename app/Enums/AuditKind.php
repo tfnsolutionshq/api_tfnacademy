@@ -36,7 +36,7 @@ enum AuditKind: string
             self::Certificate => ['certificate'],
             self::Hub => ['hub'],
             self::Cms => ['blog', 'talent', 'faq', 'video', 'story', 'testimonial', 'careers'],
-            self::Classroom => ['classroom'],
+            self::Classroom => ['classroom', 'learn', 'assignment', 'schedule'],
             self::System => ['auth', 'setting', 'settings', 'file', 'media', 'notification', 'system'],
         };
     }

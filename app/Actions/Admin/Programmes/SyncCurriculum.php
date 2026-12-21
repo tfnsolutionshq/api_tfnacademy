@@ -7,6 +7,7 @@ namespace App\Actions\Admin\Programmes;
 use App\Actions\Admin\Audit\AdminAudit;
 use App\Models\LevelModule;
 use App\Models\LevelProject;
+use App\Models\ModuleItem;
 use App\Models\Programme;
 use App\Models\ProgrammeLevel;
 use App\Models\User;
@@ -14,6 +15,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 
 /**
  * Replaces a programme's curriculum with the given levels. Array order is display order.
@@ -58,6 +60,7 @@ final class SyncCurriculum
                 }
             }
 
+            $this->assertNoLearningContent($existing->flatMap(static fn (ProgrammeLevel $level) => $level->modules)->all());
             $existing->each->delete();
 
             $programme->touch();
@@ -114,6 +117,21 @@ final class SyncCurriculum
             $row->fill($attributes)->save();
         }
 
+        $this->assertNoLearningContent($existing->all());
         $existing->each->delete();
+    }
+
+    /**
+     * A module that holds learning content (and so student progress and submissions) is never deleted by a sync.
+     *
+     * @param  array<int|string, Model>  $doomed
+     */
+    private function assertNoLearningContent(array $doomed): void
+    {
+        $moduleIds = collect($doomed)->filter(static fn (Model $row): bool => $row instanceof LevelModule)->map(static fn (Model $row) => $row->getKey());
+
+        if ($moduleIds->isNotEmpty() && ModuleItem::query()->whereIn('level_module_id', $moduleIds->all())->exists()) {
+            throw new ConflictHttpException('A module that has learning content cannot be removed. Remove or move its content first.');
+        }
     }
 }

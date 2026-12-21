@@ -14,7 +14,7 @@ use Illuminate\Validation\ValidationException;
 class AptitudeTestSettingsController extends AdminController
 {
     /**
-     * Returns the aptitude test settings (pass mark, duration).
+     * Returns the aptitude test settings (pass mark, duration, attempts).
      * Requires permission: scholarships.view.
      */
     public function show(GetAdminSettings $getSettings): JsonResponse
@@ -33,6 +33,7 @@ class AptitudeTestSettingsController extends AdminController
         $validated = $request->validate([
             'test_pass_mark' => ['sometimes', 'integer', 'min:1', 'max:100'],
             'test_minutes' => ['sometimes', 'integer', 'min:5', 'max:180'],
+            'test_attempts' => ['sometimes', 'integer', 'min:1', 'max:5'],
         ]);
 
         $flat = [];

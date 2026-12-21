@@ -27,15 +27,25 @@ final class ResolveOwnEnrolment
         return $this->own->enrolments($student)
             ->where('cohort_id', $cohortId)
             ->whereIn('status', [EnrolmentStatus::Active->value, EnrolmentStatus::Completed->value])
-            ->with(['cohort', 'programme'])
+            ->with(['cohort', 'programme', 'application'])
             ->orderByDesc('activated_at')
             ->firstOrFail();
+    }
+
+    /**
+     * The enrolment a cohort screen is about: the named cohort (404 if it is not the caller's to read), or the default.
+     *
+     * @throws ModelNotFoundException<Enrolment>
+     */
+    public function forRequest(User $student, ?string $cohortId): ?Enrolment
+    {
+        return $cohortId !== null ? $this->forCohort($student, $cohortId) : $this->default($student);
     }
 
     public function default(User $student): ?Enrolment
     {
         return $this->defaultFrom(
-            $this->own->enrolments($student)->with(['cohort', 'programme'])->get(),
+            $this->own->enrolments($student)->with(['cohort', 'programme', 'application'])->get(),
         );
     }
 

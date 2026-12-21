@@ -25,6 +25,8 @@ use App\Http\Controllers\Api\V1\Admin\Hub\HubBookingController;
 use App\Http\Controllers\Api\V1\Admin\Hub\HubSpaceController;
 use App\Http\Controllers\Api\V1\Admin\Inbox\InboxController;
 use App\Http\Controllers\Api\V1\Admin\IntegrationController;
+use App\Http\Controllers\Api\V1\Admin\Learning\LearningContentController;
+use App\Http\Controllers\Api\V1\Admin\Learning\SubmissionController;
 use App\Http\Controllers\Api\V1\Admin\NotificationController;
 use App\Http\Controllers\Api\V1\Admin\Notifications\TemplateController;
 use App\Http\Controllers\Api\V1\Admin\PingController;
@@ -32,8 +34,10 @@ use App\Http\Controllers\Api\V1\Admin\Programmes\CertificationController;
 use App\Http\Controllers\Api\V1\Admin\Programmes\ProgrammeCategoryController;
 use App\Http\Controllers\Api\V1\Admin\Programmes\ProgrammeContentController;
 use App\Http\Controllers\Api\V1\Admin\Programmes\ProgrammeController;
+use App\Http\Controllers\Api\V1\Admin\Quizzes\QuizController;
 use App\Http\Controllers\Api\V1\Admin\ReportController;
 use App\Http\Controllers\Api\V1\Admin\RoleController;
+use App\Http\Controllers\Api\V1\Admin\Scholarships\AptitudeQuestionController;
 use App\Http\Controllers\Api\V1\Admin\Scholarships\AptitudeTestSettingsController;
 use App\Http\Controllers\Api\V1\Admin\Scholarships\ScholarshipApplicationController;
 use App\Http\Controllers\Api\V1\Admin\Sessions\SessionController;
@@ -214,7 +218,7 @@ Route::prefix('programmes')->name('programmes.')->group(function (): void {
         ->middleware('can:programmes.create')
         ->name('store');
 
-    Route::prefix('{programme}')->whereUuid(['programme', 'level', 'version'])->scopeBindings()->group(function (): void {
+    Route::prefix('{programme}')->whereUuid(['programme', 'level', 'version', 'module', 'item', 'question'])->scopeBindings()->group(function (): void {
         Route::get('/', [ProgrammeController::class, 'show'])
             ->middleware('can:programmes.view')
             ->name('show');
@@ -242,6 +246,50 @@ Route::prefix('programmes')->name('programmes.')->group(function (): void {
         Route::put('/levels/{level}/modules/order', [ProgrammeContentController::class, 'reorderModules'])
             ->middleware('can:programmes.update')
             ->name('modules.reorder');
+        Route::prefix('/levels/{level}/modules/{module}')->name('learning.')->group(function (): void {
+            Route::patch('/', [LearningContentController::class, 'updateModule'])
+                ->middleware('can:programmes.update')
+                ->name('module.update');
+            Route::get('/items', [LearningContentController::class, 'index'])
+                ->middleware('can:programmes.view')
+                ->name('items.index');
+            Route::post('/items', [LearningContentController::class, 'store'])
+                ->middleware('can:programmes.update')
+                ->name('items.store');
+            Route::put('/items/order', [LearningContentController::class, 'reorder'])
+                ->middleware('can:programmes.update')
+                ->name('items.reorder');
+            Route::patch('/items/{item}', [LearningContentController::class, 'update'])
+                ->middleware('can:programmes.update')
+                ->name('items.update');
+            Route::delete('/items/{item}', [LearningContentController::class, 'destroy'])
+                ->middleware('can:programmes.update')
+                ->name('items.destroy');
+            Route::post('/items/{item}/publish', [LearningContentController::class, 'publish'])
+                ->middleware('can:programmes.update')
+                ->name('items.publish');
+            Route::post('/items/{item}/unpublish', [LearningContentController::class, 'unpublish'])
+                ->middleware('can:programmes.update')
+                ->name('items.unpublish');
+            Route::get('/items/{item}/quiz', [QuizController::class, 'show'])
+                ->middleware('can:programmes.view')
+                ->name('items.quiz.show');
+            Route::put('/items/{item}/quiz', [QuizController::class, 'update'])
+                ->middleware('can:programmes.update')
+                ->name('items.quiz.update');
+            Route::post('/items/{item}/quiz/questions', [QuizController::class, 'storeQuestion'])
+                ->middleware('can:programmes.update')
+                ->name('items.quiz.questions.store');
+            Route::put('/items/{item}/quiz/questions/order', [QuizController::class, 'reorder'])
+                ->middleware('can:programmes.update')
+                ->name('items.quiz.questions.reorder');
+            Route::put('/items/{item}/quiz/questions/{question}', [QuizController::class, 'updateQuestion'])
+                ->middleware('can:programmes.update')
+                ->name('items.quiz.questions.update');
+            Route::delete('/items/{item}/quiz/questions/{question}', [QuizController::class, 'destroyQuestion'])
+                ->middleware('can:programmes.update')
+                ->name('items.quiz.questions.destroy');
+        });
         Route::put('/certifications', [ProgrammeContentController::class, 'certifications'])
             ->middleware('can:programmes.update')
             ->name('certifications');
@@ -565,6 +613,15 @@ Route::put('/scholarship-test', [AptitudeTestSettingsController::class, 'update'
     ->middleware('can:scholarships.update')
     ->name('scholarship-test.update');
 
+// Aptitude test questions (staff see the correct answers)
+Route::prefix('scholarship-test/questions')->name('scholarship-test.questions.')->group(function (): void {
+    Route::get('/', [AptitudeQuestionController::class, 'show'])->middleware('can:scholarships.view')->name('show');
+    Route::post('/', [AptitudeQuestionController::class, 'store'])->middleware('can:scholarships.update')->name('store');
+    Route::put('/order', [AptitudeQuestionController::class, 'reorder'])->middleware('can:scholarships.update')->name('reorder');
+    Route::put('/{aptitudeQuestion}', [AptitudeQuestionController::class, 'update'])->whereUuid('aptitudeQuestion')->middleware('can:scholarships.update')->name('update');
+    Route::delete('/{aptitudeQuestion}', [AptitudeQuestionController::class, 'destroy'])->whereUuid('aptitudeQuestion')->middleware('can:scholarships.update')->name('destroy');
+});
+
 // Payments
 Route::prefix('payments')->name('payments.')->group(function (): void {
     Route::get('/', [PaymentController::class, 'index'])
@@ -783,4 +840,17 @@ Route::prefix('notification-templates')->name('notification-templates.')->group(
             ->middleware('can:settings.view')
             ->name('preview');
     });
+});
+
+// Assignment submissions: review and grading
+Route::prefix('assignments/submissions')->whereUuid('submission')->name('assignments.submissions.')->group(function (): void {
+    Route::get('/', [SubmissionController::class, 'index'])
+        ->middleware('can:assignments.view-any')
+        ->name('index');
+    Route::get('/{submission}', [SubmissionController::class, 'show'])
+        ->middleware('can:assignments.view-any')
+        ->name('show');
+    Route::post('/{submission}/grade', [SubmissionController::class, 'grade'])
+        ->middleware('can:assignments.grade')
+        ->name('grade');
 });

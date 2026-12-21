@@ -28,6 +28,22 @@ class StudentAccessSeeder extends Seeder
             'student-payments.create',
             'student-cohorts.choose',
             'student-dashboard.view',
+            'student-courses.view',
+            'student-courses.complete',
+            'student-assignments.view',
+            'student-assignments.submit',
+            'student-quizzes.view',
+            'student-quizzes.attempt',
+            'student-schedule.view',
+            'student-classroom.view',
+            'student-classroom.post',
+            'student-classroom.like',
+            'student-achievements.view',
+            'student-certificates.view',
+            'student-scholarships.view',
+            'student-scholarships.take-test',
+            'student-notifications.view',
+            'student-notifications.update',
         ];
     }
 

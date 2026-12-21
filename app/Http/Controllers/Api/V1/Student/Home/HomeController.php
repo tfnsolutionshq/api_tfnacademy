@@ -7,8 +7,8 @@ namespace App\Http\Controllers\Api\V1\Student\Home;
 use App\Actions\Student\Home\BuildStudentDashboard;
 use App\Actions\Student\Home\DeriveStudentState;
 use App\Actions\Student\Home\ResolveOwnEnrolment;
-use App\Enums\ApiErrorCode;
 use App\Http\Controllers\Api\V1\ApiController;
+use App\Http\Controllers\Api\V1\Student\Concerns\RespondsWithoutCohort;
 use App\Http\Requests\Student\Home\DashboardRequest;
 use App\Http\Resources\Student\Home\DashboardResource;
 use App\Http\Resources\Student\Home\StateResource;
@@ -18,6 +18,8 @@ use Illuminate\Http\Request;
 
 class HomeController extends ApiController
 {
+    use RespondsWithoutCohort;
+
     /**
      * The one state the front end switches on (`password_change_required`, `active`, `awaiting_allocation`,
      * `awaiting_payment`, `completed`, `none`), my enrolments, and a `waiting` block while payment or allocation is
@@ -45,12 +47,7 @@ class HomeController extends ApiController
         $enrolment = is_string($cohortId) ? $resolve->forCohort($student, $cohortId) : $resolve->default($student);
 
         if ($enrolment === null) {
-            return response()->json([
-                'message' => 'You are not in a cohort yet.',
-                'errors' => (object) [],
-                'code' => ApiErrorCode::NoActiveCohort->value,
-                'state' => $state->handle($student)['state']->value,
-            ], 409);
+            return $this->noActiveCohort($student, $state);
         }
 
         return new DashboardResource($dashboard->handle($enrolment));

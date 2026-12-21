@@ -116,7 +116,10 @@ enum TemplateKey: string
      */
     public function defaultChannels(): array
     {
-        return ['email' => true, 'whatsapp' => false, 'in_app' => false];
+        // Payment, cohort placement and certificate messages also appear in the learner's own notification list.
+        $inApp = in_array($this, [self::PaymentReceipt, self::CohortAllocated, self::CertificateIssued], true);
+
+        return ['email' => true, 'whatsapp' => false, 'in_app' => $inApp];
     }
 
     public function defaultSubject(): string

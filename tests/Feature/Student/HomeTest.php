@@ -273,10 +273,19 @@ test('the dashboard shows the cohort, the next three sessions, announcements, fa
         ->assertJsonPath('data.facilitators.0', ['name' => 'Ngozi Eze', 'role' => 'lead'])
         ->assertJsonPath('data.facilitators.1', ['name' => 'Tunde Bello', 'role' => 'mentor']);
 
-    // Not built yet: present and null so the shape never changes.
-    foreach (['next_content_item', 'assignments', 'quizzes', 'points', 'streak', 'badges'] as $later) {
+    // Not built yet (or empty for this learner): present, so the shape never changes.
+    foreach (['next_content_item'] as $later) {
         expect($response->json('data'))->toHaveKey($later)->and($response->json("data.{$later}"))->toBeNull();
     }
+
+    // Built in the progress stage: points, streak and badges are filled in (zero, no streak, none earned yet).
+    expect($response->json('data.points'))->toBe(['total' => 0])
+        ->and($response->json('data.streak'))->toBe(['current' => 0, 'longest' => 0, 'last_activity_date' => null, 'active_today' => false])
+        ->and(collect($response->json('data.badges'))->pluck('earned')->unique()->all())->toBe([false])
+        ->and(collect($response->json('data.badges'))->pluck('key')->all())->toBe(['first-lesson', 'quiz-ace', 'week-streak', 'full-attendance', 'course-complete', 'certified', 'helpful']);
+
+    // Built in the quiz stage: present, and empty when the course has no quizzes.
+    expect($response->json('data.quizzes'))->toBe(['available' => [], 'in_progress' => []]);
 
     expect($response->json('data.server_time'))->toBeString();
     // No contact details of anyone.
@@ -419,7 +428,7 @@ test('the dashboard makes the same number of queries however much data there is'
         CohortFacilitator::query()->create(['cohort_id' => $cohort->id, 'user_id' => userWithRole('instructor')->id, 'role' => FacilitatorRole::Mentor]);
     }
 
-    expect(homeQueries('/api/v1/student/dashboard'))->toBe($small)->and($small)->toBeLessThanOrEqual(14);
+    expect(homeQueries('/api/v1/student/dashboard'))->toBe($small)->and($small)->toBeLessThanOrEqual(15); // stage 9 added three reads (points, streak, badges); the bound was 14 when they were null
 });
 
 test('the state endpoint makes the same number of queries for one or many enrolments', function (): void {

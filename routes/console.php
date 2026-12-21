@@ -32,3 +32,17 @@ Schedule::command('reminders:send')
 Schedule::command('blog:publish-scheduled')
     ->everyMinute()
     ->withoutOverlapping();
+
+Schedule::command('quizzes:submit-expired')
+    ->everyMinute()
+    ->withoutOverlapping();
+
+Schedule::command('scholarship-tests:submit-expired')
+    ->everyMinute()
+    ->withoutOverlapping();
+
+// Midnight in Lagos has passed: streaks that missed a whole day go back to 0.
+Schedule::command('streaks:reset-lapsed')
+    ->dailyAt('00:10')
+    ->timezone((string) config('tfn.display_timezone', 'Africa/Lagos'))
+    ->withoutOverlapping();

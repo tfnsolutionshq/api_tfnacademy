@@ -42,6 +42,14 @@ class Enrolment extends Model
     }
 
     /**
+     * @return BelongsTo<User, $this>
+     */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    /**
      * @return BelongsTo<Application, $this>
      */
     public function application(): BelongsTo

@@ -10,6 +10,7 @@ use App\Enums\InboxType;
 use App\Enums\PaymentStatus;
 use App\Enums\SeatReservationStatus;
 use App\Models\Application;
+use App\Models\AptitudeQuestion;
 use App\Models\CareerApplication;
 use App\Models\Cohort;
 use App\Models\ConsultationRequest;
@@ -292,6 +293,7 @@ dataset('type and action', function (): iterable {
 
 test('each action works only on its own type', function (string $type, string $action): void {
     Notification::fake();
+    AptitudeQuestion::factory()->create(); // the aptitude test must have questions before it can be sent
     actingAsSuperAdmin();
     $request = inboxFor(submission($type));
 

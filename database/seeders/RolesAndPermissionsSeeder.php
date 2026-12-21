@@ -151,6 +151,9 @@ class RolesAndPermissionsSeeder extends Seeder
             // videos
             'video-categories.manage',
 
+            // assignment review and grading
+            ...AdminLearningPermissionsSeeder::newPermissions(),
+
             // careers
             'careers.view-any',
             'careers.create',
@@ -264,6 +267,7 @@ class RolesAndPermissionsSeeder extends Seeder
                 'contact-messages.view',
                 'contact-messages.reply',
                 ...AdminContentPermissionsSeeder::classroomPermissions(),
+                ...AdminLearningPermissionsSeeder::newPermissions(),
             ],
 
             'finance-officer' => [
@@ -371,6 +375,7 @@ class RolesAndPermissionsSeeder extends Seeder
                 'applications.view-any',
                 'applications.view',
                 ...AdminContentPermissionsSeeder::classroomPermissions(),
+                ...AdminLearningPermissionsSeeder::newPermissions(),
             ],
 
             'student' => [],

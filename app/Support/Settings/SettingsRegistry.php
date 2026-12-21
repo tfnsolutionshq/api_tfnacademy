@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Support\Settings;
 
+use App\Enums\PointSource;
 use App\Enums\SettingType;
 use App\Support\Integrations;
 use Illuminate\Validation\Rule;
@@ -14,7 +15,7 @@ use Illuminate\Validation\Rule;
  */
 final class SettingsRegistry
 {
-    public const GROUPS = ['profile', 'branding', 'features', 'scholarships', 'certificates', 'hub', 'integrations', 'support'];
+    public const GROUPS = ['profile', 'branding', 'features', 'scholarships', 'certificates', 'hub', 'integrations', 'support', 'schedule', 'points'];
 
     /**
      * @return array<string, array{group: string, type: SettingType, rules: list<mixed>, default: mixed, description: string}>
@@ -53,6 +54,12 @@ final class SettingsRegistry
             'rules' => ['required', 'integer', 'min:5', 'max:180'],
             'default' => 45,
             'description' => 'Aptitude test duration in minutes',
+        ];
+        $definitions['scholarships.test_attempts'] = [
+            'type' => SettingType::Integer,
+            'rules' => ['required', 'integer', 'min:1', 'max:5'],
+            'default' => 1,
+            'description' => 'Attempts an applicant gets at the aptitude test',
         ];
 
         foreach (['min_completion' => 90, 'min_attendance' => 80, 'min_grade' => 60] as $rule => $default) {
@@ -99,6 +106,24 @@ final class SettingsRegistry
             'default' => (string) config('tfn.whatsapp_number') ?: null,
             'description' => 'Student support WhatsApp number',
         ];
+
+        // Online sessions: the meeting link is withheld from learners until this many minutes before the start.
+        $definitions['schedule.link_visible_minutes_before'] = [
+            'type' => SettingType::Integer,
+            'rules' => ['required', 'integer', 'min:0', 'max:1440'],
+            'default' => 30,
+            'description' => 'Minutes before a class when learners can see its meeting link',
+        ];
+
+        // Points a learner earns for each kind of learning action. A change applies to later awards only.
+        foreach (PointSource::cases() as $source) {
+            $definitions[$source->settingKey()] = [
+                'type' => SettingType::Integer,
+                'rules' => ['required', 'integer', 'min:0', 'max:1000'],
+                'default' => $source->defaultPoints(),
+                'description' => 'Points for: '.str_replace('_', ' ', $source->value),
+            ];
+        }
 
         foreach (Integrations::ALL as $name => $integration) {
             $definitions["integrations.{$name}"] = [

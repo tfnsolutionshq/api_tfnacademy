@@ -13,6 +13,7 @@ use App\Enums\PaymentStatus;
 use App\Enums\ScholarshipDecision;
 use App\Enums\SeatReservationStatus;
 use App\Models\Application;
+use App\Models\AptitudeQuestion;
 use App\Models\Cohort;
 use App\Models\Payment;
 use App\Models\PromoCode;
@@ -115,6 +116,7 @@ test('show includes detail sub-object', function (): void {
 
 test('send-test moves to assessment_pending and sends notification', function (): void {
     Notification::fake();
+    AptitudeQuestion::factory()->create();
     actingAsRole('admissions-officer');
     $scholarship = Scholarship::factory()->create();
     $app = scholarshipApp($scholarship);

@@ -57,6 +57,12 @@ return Application::configure(basePath: dirname(__DIR__))
                 ->name('applicant.')
                 ->group(base_path('routes/applicant.php'));
 
+            // Signed student file downloads: no bearer token, authorised by the signature (see StudentFileDownloadController).
+            Route::middleware(['api'])
+                ->prefix('api/v1/student')
+                ->name('student.signed.')
+                ->group(base_path('routes/student_signed.php'));
+
             // Student API: a student's own records only; every route also requires its own permission.
             Route::middleware(['api', 'auth:sanctum', 'active', 'password.changed', 'can:student.access', 'throttle:student-api'])
                 ->prefix('api/v1/student')

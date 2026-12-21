@@ -57,8 +57,40 @@ test('every student route needs a token, an active account, a changed password a
     foreach ($routes as $route) {
         $middleware = $route->gatherMiddleware();
 
-        // The one approved exception: `student.state` must answer while a password change is still required, so the
-        // server can report it. It keeps every other protection.
+        // The one signed download has no bearer token (an <img>, <video> or <a> cannot send one). Its signature is bound to
+        // the user and enrolment, and its controller re-checks the account, permission and ownership.
+        if ($route->getName() === 'student.signed.learn.file') {
+            expect($middleware)->toContain('signed', 'throttle:student-download')->not->toContain('auth:sanctum');
+
+            continue;
+        }
+
+        // A classroom attachment is opened by an <img> or <a>, so it is signed too. The link is bound to the learner it was
+        // issued to; its controller re-checks the account, permission, cohort enrolment and that the post is still visible.
+        if ($route->getName() === 'student.signed.classroom.attachment') {
+            expect($middleware)->toContain('signed', 'throttle:student-download')->not->toContain('auth:sanctum');
+
+            continue;
+        }
+
+        // A certificate PDF is opened by an <a>, so it is signed too. The link is bound to the learner it was issued to; its
+        // controller re-checks the account, password state, both permissions, ownership and that it is still issued.
+        if ($route->getName() === 'student.signed.certificates.pdf') {
+            expect($middleware)->toContain('signed', 'throttle:student-download')->not->toContain('auth:sanctum');
+
+            continue;
+        }
+
+        // The opt-in calendar subscription feed has no bearer token either (a calendar app cannot send one). Its 256-bit
+        // secret is stored only as a hash, and its controller re-checks the account, password state and both permissions.
+        if ($route->getName() === 'student.signed.schedule.feed') {
+            expect($middleware)->toContain('throttle:student-feed')->not->toContain('auth:sanctum');
+
+            continue;
+        }
+
+        // The approved exception: `student.state` must answer while a password change is still required, so the server
+        // can report it. It keeps every other protection.
         $required = $route->getName() === 'student.state'
             ? ['auth:sanctum', 'active', 'can:student.access', 'throttle:student-api']
             : ['auth:sanctum', 'active', 'password.changed', 'can:student.access', 'throttle:student-api'];
@@ -68,8 +100,8 @@ test('every student route needs a token, an active account, a changed password a
     }
 
     $withoutPasswordGate = $routes->filter(fn ($route) => ! in_array('password.changed', $route->gatherMiddleware(), true))
-        ->map(fn ($route) => $route->getName())->values()->all();
-    expect($withoutPasswordGate)->toBe(['student.state']);
+        ->map(fn ($route) => $route->getName())->sort()->values()->all();
+    expect($withoutPasswordGate)->toBe(['student.signed.certificates.pdf', 'student.signed.classroom.attachment', 'student.signed.learn.file', 'student.signed.schedule.feed', 'student.state']);
 });
 
 test('a guest gets 401', function (string $method, string $path): void {

@@ -10,6 +10,7 @@ use App\Models\Application;
 use App\Models\Setting;
 use App\Models\User;
 use App\Notifications\ScholarshipTestInviteNotification;
+use App\Support\Scholarships\AptitudeTestConfig;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
@@ -21,6 +22,7 @@ final class SendAptitudeTest
 {
     public function __construct(
         private readonly AdminAudit $audit,
+        private readonly AptitudeTestConfig $config,
     ) {}
 
     public function handle(User $actor, Application $application): Application
@@ -30,6 +32,11 @@ final class SendAptitudeTest
             ApplicationStatus::UnderReview,
         ], true)) {
             throw new UnprocessableEntityHttpException('The aptitude test can only be sent for submitted or under-review scholarship applications.');
+        }
+
+        // An applicant cannot take a test that has no questions, so it cannot be sent until staff have written it.
+        if ($this->config->problems() !== []) {
+            throw new UnprocessableEntityHttpException('Add questions to the aptitude test before sending it (see /admin/scholarship-test/questions).');
         }
 
         $application->loadMissing(['scholarship', 'scholarshipDetail', 'programme']);

@@ -86,7 +86,6 @@ final class CertificateEligibility
             ->get(['enrolment_id', 'class_session_id'])
             ->groupBy('enrolment_id');
 
-        $meets = static fn (?int $value, int $minimum): bool => $minimum === 0 || ($value !== null && $value >= $minimum);
         $results = [];
 
         foreach ($enrolments as $enrolment) {
@@ -98,10 +97,14 @@ final class CertificateEligibility
                 ? 0
                 : ($present->get($enrolment->id)?->whereIn('class_session_id', $own->pluck('id')->all())->count() ?? 0);
 
-            $rulesMet = $meets($assessment?->completion_percent, $rules['min_completion'])
-                && $meets($assessment?->average_grade, $rules['min_grade'])
-                && ($rules['min_attendance'] === 0 || ($recorded > 0 && $attended * 100 >= $rules['min_attendance'] * $recorded))
-                && (! $rules['require_capstone'] || (bool) $assessment?->capstone_approved);
+            $rulesMet = ! in_array(false, self::criteria(
+                $assessment?->completion_percent,
+                $assessment?->average_grade,
+                $recorded,
+                $attended,
+                (bool) $assessment?->capstone_approved,
+                $rules,
+            ), true);
 
             $recommended = (bool) $assessment?->facilitator_recommended;
 
@@ -119,6 +122,25 @@ final class CertificateEligibility
         }
 
         return $results;
+    }
+
+    /**
+     * Whether each rule is met, from the learner's figures. The one place the rule maths lives: {@see evaluateMany()} uses
+     * it for `rules_met`, and the student progress screen uses it to show which criteria are met.
+     *
+     * @param  array{min_completion: int, min_attendance: int, min_grade: int, require_capstone: bool}  $rules
+     * @return array{completion: bool, attendance: bool, grade: bool, capstone: bool}
+     */
+    public static function criteria(?int $completion, ?int $grade, int $sessionsRecorded, int $sessionsAttended, bool $capstoneApproved, array $rules): array
+    {
+        $meets = static fn (?int $value, int $minimum): bool => $minimum === 0 || ($value !== null && $value >= $minimum);
+
+        return [
+            'completion' => $meets($completion, $rules['min_completion']),
+            'attendance' => $rules['min_attendance'] === 0 || ($sessionsRecorded > 0 && $sessionsAttended * 100 >= $rules['min_attendance'] * $sessionsRecorded),
+            'grade' => $meets($grade, $rules['min_grade']),
+            'capstone' => ! $rules['require_capstone'] || $capstoneApproved,
+        ];
     }
 
     /**

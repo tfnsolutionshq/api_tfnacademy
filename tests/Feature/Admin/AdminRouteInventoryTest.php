@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 use App\Models\Application;
+use App\Models\AptitudeQuestion;
+use App\Models\AssignmentSubmission;
 use App\Models\BlogCategory;
 use App\Models\BlogPost;
 use App\Models\CareerRole;
@@ -17,13 +19,16 @@ use App\Models\Faq;
 use App\Models\HubBooking;
 use App\Models\HubSpace;
 use App\Models\InboxRequest;
+use App\Models\LevelModule;
 use App\Models\MediaAsset;
+use App\Models\ModuleItem;
 use App\Models\NotificationTemplate;
 use App\Models\Payment;
 use App\Models\ProgrammeCategory;
 use App\Models\ProgrammeLevel;
 use App\Models\ProgrammeVersion;
 use App\Models\PromoCode;
+use App\Models\QuizQuestion;
 use App\Models\Role;
 use App\Models\TalentProfile;
 use App\Models\Testimonial;
@@ -99,6 +104,13 @@ function resolvedAdminRequest(RoutingRoute $route): array
     $version = ProgrammeVersion::query()->firstOrCreate(['programme_id' => $programme->id, 'version' => 1], ['snapshot' => []]);
     $session = ClassSession::query()->first() ?? ClassSession::factory()->create(['cohort_id' => $cohort->id]);
     $enrolment = Enrolment::query()->first() ?? Enrolment::factory()->create(['cohort_id' => $cohort->id]);
+    $module = LevelModule::query()->where('programme_level_id', $level->id)->first() ?? LevelModule::factory()->create(['programme_level_id' => $level->id]);
+    $moduleItem = ModuleItem::query()->where('level_module_id', $module->id)->first() ?? ModuleItem::factory()->assignment()->create(['level_module_id' => $module->id]);
+    $submission = AssignmentSubmission::query()->first() ?? AssignmentSubmission::query()->create([
+        'enrolment_id' => $enrolment->id, 'module_item_id' => $moduleItem->id, 'notes' => 'work', 'submitted_at' => now(),
+    ]);
+
+    $quizQuestion = QuizQuestion::query()->where('module_item_id', $moduleItem->id)->first() ?? QuizQuestion::factory()->create(['module_item_id' => $moduleItem->id]);
 
     $parameters = [
         '{staff}' => $staff->id,
@@ -107,6 +119,11 @@ function resolvedAdminRequest(RoutingRoute $route): array
         '{notification}' => fake()->uuid(),
         '{programme}' => $programme->id,
         '{level}' => $level->id,
+        '{module}' => $module->id,
+        '{item}' => $moduleItem->id,
+        '{submission}' => $submission->id,
+        '{question}' => $quizQuestion->id,
+        '{aptitudeQuestion}' => (AptitudeQuestion::query()->first() ?? AptitudeQuestion::factory()->create())->id,
         '{space}' => (HubSpace::query()->first() ?? HubSpace::factory()->create())->id,
         '{booking}' => (HubBooking::query()->first() ?? HubBooking::factory()->create())->id,
         '{certificate}' => (Certificate::query()->first() ?? Certificate::factory()->create(['programme_id' => $programme->id]))->id,

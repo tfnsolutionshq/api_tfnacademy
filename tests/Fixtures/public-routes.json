@@ -1,0 +1,888 @@
+[
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "/",
+        "name": null,
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "_scramble/dev-tools/devtools.js",
+        "name": "scramble.dev-tools.asset",
+        "middleware": [
+            "Dedoc\\Scramble\\Http\\Middleware\\RestrictedDocsAccess",
+            "web"
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "api/v1/applications",
+        "name": "api.v1.applications.store",
+        "middleware": [
+            "api",
+            "honeypot",
+            "throttle:public-form"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "api/v1/applications/{reference}",
+        "name": "api.v1.applications.show",
+        "middleware": [
+            "api",
+            "throttle:application-lookup"
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "api/v1/applications/{reference}/payments",
+        "name": "api.v1.applications.payments.store",
+        "middleware": [
+            "api",
+            "throttle:payment-init"
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "api/v1/auth/change-password",
+        "name": "api.v1.auth.change-password",
+        "middleware": [
+            "active",
+            "api",
+            "auth:sanctum",
+            "throttle:admin-api"
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "api/v1/auth/forgot-password",
+        "name": "api.v1.auth.forgot-password",
+        "middleware": [
+            "api",
+            "throttle:login"
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "api/v1/auth/login",
+        "name": "api.v1.auth.login",
+        "middleware": [
+            "api",
+            "throttle:login"
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "api/v1/auth/logout",
+        "name": "api.v1.auth.logout",
+        "middleware": [
+            "active",
+            "api",
+            "auth:sanctum",
+            "throttle:admin-api"
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "api/v1/auth/logout-all",
+        "name": "api.v1.auth.logout-all",
+        "middleware": [
+            "active",
+            "api",
+            "auth:sanctum",
+            "throttle:admin-api"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "api/v1/auth/me",
+        "name": "api.v1.auth.me",
+        "middleware": [
+            "active",
+            "api",
+            "auth:sanctum",
+            "throttle:admin-api"
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "api/v1/auth/reset-password",
+        "name": "api.v1.auth.reset-password",
+        "middleware": [
+            "api",
+            "throttle:login"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "api/v1/blog",
+        "name": "api.v1.blog.index",
+        "middleware": [
+            "api",
+            "throttle:public-read"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "api/v1/blog/categories",
+        "name": "api.v1.blog.categories",
+        "middleware": [
+            "api",
+            "throttle:public-read"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "api/v1/blog/{slug}",
+        "name": "api.v1.blog.show",
+        "middleware": [
+            "api",
+            "throttle:public-read"
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "api/v1/careers/applications",
+        "name": "api.v1.careers.applications.store",
+        "middleware": [
+            "api",
+            "feature:careers",
+            "honeypot",
+            "throttle:public-form"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "api/v1/careers/roles",
+        "name": "api.v1.careers.roles.index",
+        "middleware": [
+            "api",
+            "feature:careers",
+            "throttle:public-read"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "api/v1/careers/roles/{code}",
+        "name": "api.v1.careers.roles.show",
+        "middleware": [
+            "api",
+            "feature:careers",
+            "throttle:public-read"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "api/v1/certificates/verify/{number}",
+        "name": "api.v1.certificates.verify",
+        "middleware": [
+            "api",
+            "throttle:certificate-verify"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "api/v1/certifications",
+        "name": "api.v1.certifications.index",
+        "middleware": [
+            "api",
+            "throttle:public-read"
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "api/v1/consultations",
+        "name": "api.v1.consultations.store",
+        "middleware": [
+            "api",
+            "feature:talent",
+            "honeypot",
+            "throttle:public-form"
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "api/v1/contact",
+        "name": "api.v1.contact.store",
+        "middleware": [
+            "api",
+            "honeypot",
+            "throttle:public-form"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "api/v1/corporate",
+        "name": "api.v1.corporate.index",
+        "middleware": [
+            "api",
+            "feature:corporate",
+            "throttle:public-read"
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "api/v1/corporate/requests",
+        "name": "api.v1.corporate.requests.store",
+        "middleware": [
+            "api",
+            "feature:corporate",
+            "honeypot",
+            "throttle:public-form"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "api/v1/faqs",
+        "name": "api.v1.faqs.index",
+        "middleware": [
+            "api",
+            "throttle:public-read"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "api/v1/health",
+        "name": "api.v1.health",
+        "middleware": [
+            "api",
+            "throttle:public-read"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "api/v1/home",
+        "name": "api.v1.home",
+        "middleware": [
+            "api",
+            "throttle:public-read"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "api/v1/hub",
+        "name": "api.v1.hub.index",
+        "middleware": [
+            "api",
+            "feature:hub",
+            "throttle:public-read"
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "api/v1/hub/bookings",
+        "name": "api.v1.hub.bookings.store",
+        "middleware": [
+            "api",
+            "feature:hub",
+            "honeypot",
+            "throttle:public-form"
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "api/v1/hub/quote",
+        "name": "api.v1.hub.quote",
+        "middleware": [
+            "api",
+            "feature:hub",
+            "throttle:public-read"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "api/v1/hub/spaces",
+        "name": "api.v1.hub.spaces.index",
+        "middleware": [
+            "api",
+            "feature:hub",
+            "throttle:public-read"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "api/v1/hub/spaces/{slug}",
+        "name": "api.v1.hub.spaces.show",
+        "middleware": [
+            "api",
+            "feature:hub",
+            "throttle:public-read"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "api/v1/kids",
+        "name": "api.v1.kids.index",
+        "middleware": [
+            "api",
+            "feature:kids",
+            "throttle:public-read"
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "api/v1/kids/registrations",
+        "name": "api.v1.kids.registrations.store",
+        "middleware": [
+            "api",
+            "feature:kids",
+            "honeypot",
+            "throttle:public-form"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "api/v1/lookups",
+        "name": "api.v1.lookups",
+        "middleware": [
+            "api",
+            "throttle:public-read"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "api/v1/me/notifications",
+        "name": "api.v1.me.notifications.index",
+        "middleware": [
+            "active",
+            "api",
+            "auth:sanctum",
+            "password.changed",
+            "throttle:admin-api"
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "api/v1/me/notifications/read-all",
+        "name": "api.v1.me.notifications.read-all",
+        "middleware": [
+            "active",
+            "api",
+            "auth:sanctum",
+            "password.changed",
+            "throttle:admin-api"
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "api/v1/me/notifications/{notification}/read",
+        "name": "api.v1.me.notifications.read",
+        "middleware": [
+            "active",
+            "api",
+            "auth:sanctum",
+            "password.changed",
+            "throttle:admin-api"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "api/v1/me/talent-consent",
+        "name": "api.v1.me.talent-consent.show",
+        "middleware": [
+            "active",
+            "api",
+            "auth:sanctum",
+            "password.changed",
+            "throttle:admin-api"
+        ]
+    },
+    {
+        "methods": [
+            "PUT"
+        ],
+        "uri": "api/v1/me/talent-consent",
+        "name": "api.v1.me.talent-consent.update",
+        "middleware": [
+            "active",
+            "api",
+            "auth:sanctum",
+            "password.changed",
+            "throttle:admin-api"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "api/v1/payments/{reference}",
+        "name": "api.v1.payments.show",
+        "middleware": [
+            "api",
+            "throttle:application-lookup"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "api/v1/payments/{reference}/receipt",
+        "name": "api.v1.payments.receipt",
+        "middleware": [
+            "api",
+            "throttle:application-lookup"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "api/v1/payments/{reference}/receipt/download",
+        "name": "api.v1.payments.receipt.download",
+        "middleware": [
+            "api",
+            "signed",
+            "throttle:public-read"
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "api/v1/payments/{reference}/renew",
+        "name": "api.v1.payments.renew",
+        "middleware": [
+            "api",
+            "throttle:payment-init"
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "api/v1/payments/{reference}/transfer-made",
+        "name": "api.v1.payments.transfer-made",
+        "middleware": [
+            "api",
+            "throttle:payment-init"
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "api/v1/payments/{reference}/verify",
+        "name": "api.v1.payments.verify",
+        "middleware": [
+            "api",
+            "throttle:application-lookup"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "api/v1/programme-categories",
+        "name": "api.v1.programme-categories.index",
+        "middleware": [
+            "api",
+            "throttle:public-read"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "api/v1/programmes",
+        "name": "api.v1.programmes.index",
+        "middleware": [
+            "api",
+            "throttle:public-read"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "api/v1/programmes/featured",
+        "name": "api.v1.programmes.featured",
+        "middleware": [
+            "api",
+            "throttle:public-read"
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "api/v1/programmes/recommend",
+        "name": "api.v1.programmes.recommend",
+        "middleware": [
+            "api",
+            "throttle:public-read"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "api/v1/programmes/{slug}",
+        "name": "api.v1.programmes.show",
+        "middleware": [
+            "api",
+            "throttle:public-read"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "api/v1/programmes/{slug}/syllabus",
+        "name": "api.v1.programmes.syllabus",
+        "middleware": [
+            "api",
+            "throttle:public-read"
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "api/v1/promo-codes/validate",
+        "name": "api.v1.promo-codes.validate",
+        "middleware": [
+            "api",
+            "throttle:promo-check"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "api/v1/public/certificates/{number}",
+        "name": "api.v1.public.certificates.show",
+        "middleware": [
+            "api",
+            "throttle:certificate-verify"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "api/v1/scholarships",
+        "name": "api.v1.scholarships.index",
+        "middleware": [
+            "api",
+            "throttle:public-read"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "api/v1/scholarships/{code}",
+        "name": "api.v1.scholarships.show",
+        "middleware": [
+            "api",
+            "throttle:public-read"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "api/v1/settings/public",
+        "name": "api.v1.settings.public",
+        "middleware": [
+            "api",
+            "throttle:public-read"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "api/v1/site/slots",
+        "name": "api.v1.site.slots",
+        "middleware": [
+            "api",
+            "throttle:public-read"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "api/v1/talent",
+        "name": "api.v1.talent.index",
+        "middleware": [
+            "api",
+            "feature:talent",
+            "throttle:public-read"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "api/v1/talent/{code}",
+        "name": "api.v1.talent.show",
+        "middleware": [
+            "api",
+            "feature:talent",
+            "throttle:public-read"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "api/v1/testimonials",
+        "name": "api.v1.testimonials.index",
+        "middleware": [
+            "api",
+            "throttle:public-read"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "api/v1/video-categories",
+        "name": "api.v1.video-categories.index",
+        "middleware": [
+            "api",
+            "throttle:public-read"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "api/v1/videos",
+        "name": "api.v1.videos.index",
+        "middleware": [
+            "api",
+            "throttle:public-read"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "api/v1/videos/{video}",
+        "name": "api.v1.videos.show",
+        "middleware": [
+            "api",
+            "throttle:public-read"
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "api/v1/webhooks/paystack",
+        "name": "api.v1.webhooks.paystack",
+        "middleware": [
+            "api"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "docs/api",
+        "name": "scramble.docs.ui",
+        "middleware": [
+            "Dedoc\\Scramble\\Http\\Middleware\\RestrictedDocsAccess",
+            "web"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "docs/api.json",
+        "name": "scramble.docs.document",
+        "middleware": [
+            "Dedoc\\Scramble\\Http\\Middleware\\RestrictedDocsAccess",
+            "web"
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "email/verification-notification",
+        "name": "verification.send",
+        "middleware": [
+            "auth",
+            "throttle:6,1",
+            "web"
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "forgot-password",
+        "name": "password.email",
+        "middleware": [
+            "guest",
+            "throttle:login",
+            "web"
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "login",
+        "name": "login",
+        "middleware": [
+            "guest",
+            "web"
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "logout",
+        "name": "logout",
+        "middleware": [
+            "auth",
+            "web"
+        ]
+    },
+    {
+        "methods": [
+            "POST"
+        ],
+        "uri": "reset-password",
+        "name": "password.store",
+        "middleware": [
+            "guest",
+            "throttle:login",
+            "web"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "sanctum/csrf-cookie",
+        "name": "sanctum.csrf-cookie",
+        "middleware": [
+            "web"
+        ]
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "storage/{path}",
+        "name": "storage.local",
+        "middleware": []
+    },
+    {
+        "methods": [
+            "PUT"
+        ],
+        "uri": "storage/{path}",
+        "name": "storage.local.upload",
+        "middleware": []
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "up",
+        "name": null,
+        "middleware": []
+    },
+    {
+        "methods": [
+            "GET"
+        ],
+        "uri": "verify-email/{id}/{hash}",
+        "name": "verification.verify",
+        "middleware": [
+            "auth",
+            "signed",
+            "throttle:6,1",
+            "web"
+        ]
+    }
+]

@@ -5,7 +5,9 @@ declare(strict_types=1);
 use App\Enums\ApplicationStatus;
 use App\Enums\EnrolmentStatus;
 use App\Enums\PaymentStatus;
+use App\Enums\SubmissionStatus;
 use App\Models\Application;
+use App\Models\AssignmentSubmission;
 use App\Models\BlogPost;
 use App\Models\CareerRole;
 use App\Models\Certificate;
@@ -20,10 +22,13 @@ use App\Models\EnrolmentAssessment;
 use App\Models\Faq;
 use App\Models\HubBooking;
 use App\Models\HubSpace;
+use App\Models\LevelModule;
 use App\Models\MediaAsset;
+use App\Models\ModuleItem;
 use App\Models\NotificationDelivery;
 use App\Models\Payment;
 use App\Models\Programme;
+use App\Models\ProgrammeLevel;
 use App\Models\ProgrammeVersion;
 use App\Models\PromoCode;
 use App\Models\Scholarship;
@@ -62,6 +67,14 @@ function growData(Programme $programme, Cohort $cohort, HubSpace $space, User $a
             ['programme_id' => $programme->id, 'cohort_id' => $cohort->id, 'status' => EnrolmentStatus::Active, 'user_id' => $student->id, 'activated_at' => now()],
         );
         EnrolmentAssessment::query()->create(['enrolment_id' => $enrolment->id, 'completion_percent' => 95, 'average_grade' => 80, 'capstone_approved' => true, 'facilitator_recommended' => true]);
+
+        // Learning content and a graded submission for the item and submission lists.
+        $learningModule = LevelModule::query()->whereHas('level', fn ($q) => $q->where('programme_id', $programme->id))->firstOrFail();
+        $task = ModuleItem::factory()->assignment()->create(['level_module_id' => $learningModule->id]);
+        AssignmentSubmission::query()->create([
+            'enrolment_id' => $enrolment->id, 'module_item_id' => $task->id, 'notes' => 'done', 'status' => SubmissionStatus::Graded,
+            'is_late' => false, 'submitted_at' => now(), 'score' => 80, 'feedback' => 'ok', 'graded_at' => now(),
+        ]);
 
         $session = ClassSession::factory()->past()->create(['cohort_id' => $cohort->id]);
         SessionAttendance::query()->create(['class_session_id' => $session->id, 'enrolment_id' => $enrolment->id, 'present' => true]);
@@ -132,14 +145,16 @@ test('no list, dashboard or report runs more queries as the data grows', functio
     $programme = Programme::factory()->create();
     $cohort = Cohort::factory()->create(['programme_id' => $programme->id, 'status' => 'running', 'seats_total' => 500]);
     $space = HubSpace::factory()->create();
+    $level = ProgrammeLevel::factory()->create(['programme_id' => $programme->id]);
+    $module = LevelModule::factory()->create(['programme_level_id' => $level->id, 'is_published' => true]);
     growData($programme, $cohort, $space, $actor, 2);
 
     $adminUris = adminRoutes()
         ->filter(static fn (RoutingRoute $route): bool => in_array('GET', $route->methods(), true)
             && str_ends_with((string) $route->getName(), '.index'))
         ->map(static fn (RoutingRoute $route): string => str_replace(
-            ['{cohort}', '{programme}'],
-            [$cohort->id, $programme->id],
+            ['{cohort}', '{programme}', '{level}', '{module}'],
+            [$cohort->id, $programme->id, $level->id, $module->id],
             '/'.$route->uri(),
         ).'?per_page=100')
         ->values()->all();
