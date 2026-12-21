@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
+use App\Enums\LookupGroup;
 use App\Models\Application;
+use App\Models\LookupOption;
 use Database\Seeders\LookupOptionSeeder;
 use Database\Seeders\ProgrammeSeeder;
 use Database\Seeders\ScholarshipSeeder;
@@ -126,4 +128,12 @@ test('status lookup is rate limited at 10 requests per minute per ip', function 
         ->getJson("/api/v1/applications/{$application->reference}?email=owner@example.com")
         ->assertStatus(429)
         ->assertJsonPath('code', 'RATE_LIMITED');
+});
+
+test('"Graduate" is an accepted current status', function (): void {
+    $this->seed(LookupOptionSeeder::class);
+    (require database_path('migrations/2026_12_24_300000_add_graduate_current_status_option.php'))->up();
+
+    expect(LookupOption::query()->forGroup(LookupGroup::CurrentStatuses)->where('is_enabled', true)->pluck('label')->all())
+        ->toContain('Graduate', 'Graduate, looking for work');
 });

@@ -50,6 +50,7 @@ use App\Services\Payments\PaymentGateway;
 use App\Services\Payments\PaystackGateway;
 use App\Services\WhatsApp\NullWhatsAppSender;
 use App\Services\WhatsApp\WhatsAppSender;
+use App\Support\FrontendUrl;
 use Carbon\CarbonImmutable;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -110,7 +111,7 @@ class AppServiceProvider extends ServiceProvider
 
         ResetPassword::createUrlUsing(function (object $notifiable, string $token): string {
             /** @var User $notifiable */
-            return config('app.frontend_url')."/password-reset/$token?email={$notifiable->getEmailForPasswordReset()}";
+            return FrontendUrl::resetPassword($token, $notifiable->getEmailForPasswordReset());
         });
 
         // Admin API: `{staff}` resolves only users holding a non-student role.

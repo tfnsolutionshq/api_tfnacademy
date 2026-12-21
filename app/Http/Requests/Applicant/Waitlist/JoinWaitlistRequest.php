@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Requests\Applicant\Waitlist;
 
 use App\Enums\LookupGroup;
+use App\Enums\TrainingEnvironment;
 use App\Models\LookupOption;
 use App\Models\Programme;
 use App\Rules\DateOfBirth;
@@ -117,11 +118,11 @@ class JoinWaitlistRequest extends FormRequest
             return;
         }
 
-        $option = LookupOption::query()->forGroup(LookupGroup::TrainingEnvironments)->where('code', $code)->first();
+        // The waitlist accepts both environments, including remote, even while remote is switched off for applications.
+        $known = TrainingEnvironment::tryFrom($code) !== null
+            || LookupOption::query()->forGroup(LookupGroup::TrainingEnvironments)->where('code', $code)->exists();
 
-        if ($code === 'remote' || ($option !== null && ! $option->is_enabled)) {
-            $validator->errors()->add('environment', 'Remote / online training is coming soon. Please choose in-person training.');
-        } elseif ($option === null) {
+        if (! $known) {
             $validator->errors()->add('environment', 'Choose an available training environment.');
         }
     }

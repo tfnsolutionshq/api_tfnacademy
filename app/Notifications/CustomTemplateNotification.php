@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Notifications;
 
 use App\Models\NotificationTemplate;
+use App\Support\FrontendUrl;
 
 /**
  * A staff-created template sent by hand. The wording is copied in, so editing or deleting the template
@@ -47,7 +48,7 @@ final class CustomTemplateNotification extends TemplatedNotification
             'programme' => $this->programme,
             'cohort_name' => $this->cohortName,
             'start_date' => $this->startDate,
-            'login_link' => rtrim((string) config('app.frontend_url'), '/').'/login',
+            'login_link' => FrontendUrl::login(),
         ];
     }
 

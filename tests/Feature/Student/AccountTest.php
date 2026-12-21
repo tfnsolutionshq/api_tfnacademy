@@ -158,13 +158,14 @@ test('a new account from admin or payment must set a password before any student
     $this->getJson(STUDENT_API.'/profile', ['Authorization' => 'Bearer '.$login->json('data.token')])->assertOk();
 });
 
-test('the welcome email tells a new student how to set a password', function (): void {
+test('the welcome email gives a new student a set-password button', function (): void {
     $this->seed(NotificationTemplateSeeder::class);
     $student = userWithRole('student');
 
     $mail = (new StudentInvitationNotification('token', Application::factory()->create()))->toMail($student);
 
-    expect($mail->outroLines)->toContain('Use "Forgot password" on the login page to set your password.');
+    expect($mail->actionText)->toBe('Set your password')
+        ->and($mail->actionUrl)->toContain('/set-password?token=token&email=');
 });
 
 /* ---- profile ---- */

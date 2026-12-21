@@ -87,7 +87,12 @@ final class JoinWaitlist
 
     private function notify(WaitlistEntry $entry): void
     {
-        $entry->notify(new ApplicantWaitlistNotification($entry));
+        // Sent immediately (no queue). A mail failure must not undo or fail the signup, so it is reported only.
+        try {
+            $entry->notify(new ApplicantWaitlistNotification($entry));
+        } catch (\Throwable $e) {
+            report($e);
+        }
 
         $configured = Setting::getValue('contact_email');
         $mailbox = is_string($configured) && trim($configured) !== ''
@@ -95,7 +100,11 @@ final class JoinWaitlist
             : (string) config('mail.from.address', 'info@tfnacademy.ng');
 
         if ($mailbox !== '') {
-            Notification::route('mail', $mailbox)->notify(new AdmissionsNewWaitlistEntryNotification($entry));
+            try {
+                Notification::route('mail', $mailbox)->notify(new AdmissionsNewWaitlistEntryNotification($entry));
+            } catch (\Throwable $e) {
+                report($e);
+            }
         }
     }
 }

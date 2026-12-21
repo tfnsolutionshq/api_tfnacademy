@@ -5,18 +5,14 @@ declare(strict_types=1);
 namespace App\Notifications;
 
 use App\Models\WaitlistEntry;
-use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
 /**
- * Queued alert to the admissions mailbox about a new waitlist entry.
+ * Immediate alert to the admissions mailbox about a new waitlist entry.
  */
-final class AdmissionsNewWaitlistEntryNotification extends Notification implements ShouldQueue
+final class AdmissionsNewWaitlistEntryNotification extends Notification
 {
-    use Queueable;
-
     public function __construct(
         public readonly WaitlistEntry $entry,
     ) {}

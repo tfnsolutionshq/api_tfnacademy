@@ -72,7 +72,7 @@ test('lookups endpoint returns all form option lists with remote training disabl
         ->assertJsonCount(16, 'data.states')
         ->assertJsonCount(3, 'data.genders')
         ->assertJsonCount(7, 'data.education_levels')
-        ->assertJsonCount(5, 'data.current_statuses')
+        ->assertJsonCount(6, 'data.current_statuses')
         ->assertJsonCount(9, 'data.heard_about_options')
         ->assertJsonCount(3, 'data.starting_points')
         ->assertJsonCount(9, 'data.contact_topics')

@@ -20,6 +20,7 @@ use App\Notifications\SessionReminderNotification;
 use App\Notifications\StudentInvitationNotification;
 use App\Services\WhatsApp\WhatsAppSender;
 use App\Support\Templates\TemplateRenderer;
+use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Notifications\SendQueuedNotifications;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Queue;
@@ -84,15 +85,41 @@ test('an edited template changes the email that is sent, and fixed lines remain'
         ->and($mail->actionUrl)->toBe('https://chat.whatsapp.com/abc');
 });
 
-test('the welcome email carries the login page as its button', function (): void {
-    $student = userWithRole('student', ['name' => 'Ada Obi', 'email' => 'ada@example.com']);
+test('the welcome email has a set-password button for the frontend', function (): void {
+    config(['app.frontend_url' => 'http://localhost:5173']);
+    $student = userWithRole('student', ['name' => 'Ada Obi', 'email' => 'ada+test@example.com']);
     $mail = (new StudentInvitationNotification('tok123'))->toMail($student);
 
     expect($mail->greeting)->toBe('Welcome, Ada Obi!')
-        ->and($mail->actionText)->toBe('Login')
-        ->and($mail->actionUrl)->toEndWith('/login')
+        ->and($mail->actionText)->toBe('Set your password')
+        ->and($mail->actionUrl)->toBe('http://localhost:5173/set-password?token=tok123&email=ada%2Btest%40example.com')
         // No programme, so that line is left out.
         ->and(implode(' ', [...$mail->introLines, ...$mail->outroLines]))->not->toContain('Programme:');
+});
+
+test('the welcome email still gets its set-password button when staff edited the wording without it', function (): void {
+    config(['app.frontend_url' => 'http://localhost:5173']);
+    messageTemplate(TemplateKey::Welcome)->update(['body' => "Hi {{first_name}}\n{{login_link}}"]);
+    $student = userWithRole('student', ['email' => 'ada@example.com']);
+
+    $mail = (new StudentInvitationNotification('tok123'))->toMail($student);
+
+    expect($mail->actionText)->toBe('Set your password')
+        ->and($mail->actionUrl)->toBe('http://localhost:5173/set-password?token=tok123&email=ada%40example.com');
+});
+
+test('the forgot-password email links to the frontend reset page', function (): void {
+    config(['app.frontend_url' => 'http://localhost:5173']);
+    Notification::fake();
+    $student = userWithRole('student', ['email' => 'ada@example.com']);
+
+    $this->postJson('/api/v1/auth/forgot-password', ['email' => $student->email])->assertOk();
+
+    Notification::assertSentTo($student, ResetPassword::class, function (ResetPassword $n) use ($student): bool {
+        $url = (new ReflectionClass(ResetPassword::class))->getProperty('createUrlCallback')->getValue();
+
+        return str_starts_with((string) $url($student, $n->token), 'http://localhost:5173/reset-password?token='.$n->token.'&email=ada%40example.com');
+    });
 });
 
 /* ---- delivery ---- */
@@ -240,15 +267,15 @@ test('templates can be listed, edited and previewed with validation and audit', 
     $this->getJson('/api/v1/admin/notification-templates?sort=-key')->assertOk()->assertJsonPath('data.0.key', 'welcome');
     $this->getJson('/api/v1/admin/notification-templates?sort=updated_at')->assertOk();
 
-    $this->patchJson($url, ['body' => 'Hi {{amount}} {{login_link}}'])->assertJsonValidationErrors(['body']);
+    $this->patchJson($url, ['body' => 'Hi {{amount}} {{set_password_link}}'])->assertJsonValidationErrors(['body']);
     $this->patchJson($url, ['body' => 'No link here'])->assertJsonValidationErrors(['body']);
-    $this->patchJson($url, ['body' => '{{login_link}} {{first_name}'])->assertJsonValidationErrors(['body']);
+    $this->patchJson($url, ['body' => '{{set_password_link}} {{first_name}'])->assertJsonValidationErrors(['body']);
     $this->patchJson($url, ['automatic_enabled' => true])->assertJsonValidationErrors(['automatic_enabled']);
-    $this->patchJson($url, ['body' => "Hi {{first_name}}\n{{login_link}}"])->assertOk();
+    $this->patchJson($url, ['body' => "Hi {{first_name}}\n{{set_password_link}}"])->assertOk();
 
-    $this->postJson("{$url}/preview", ['body' => "Yo {{first_name}}\n{{login_link}}"])
+    $this->postJson("{$url}/preview", ['body' => "Yo {{first_name}}\n{{set_password_link}}"])
         ->assertOk()->assertJsonPath('data.lines.0.text', 'Yo Ada')->assertJsonPath('data.lines.1.type', 'action');
-    expect($welcome->refresh()->body)->toBe("Hi {{first_name}}\n{{login_link}}")
+    expect($welcome->refresh()->body)->toBe("Hi {{first_name}}\n{{set_password_link}}")
         ->and(auditCount('settings.template_updated', $admin->id))->toBe(1);
 });
 

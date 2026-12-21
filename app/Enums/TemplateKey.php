@@ -38,7 +38,7 @@ enum TemplateKey: string
     public function placeholders(): array
     {
         return match ($this) {
-            self::Welcome => ['first_name', 'programme', 'login_link'],
+            self::Welcome => ['first_name', 'programme', 'set_password_link', 'login_link'],
             self::PaymentReceipt => ['first_name', 'programme', 'amount'],
             self::CohortAllocated => ['first_name', 'programme', 'cohort_name', 'start_date'],
             self::SessionReminder => ['first_name', 'programme', 'cohort_name', 'start_date', 'time'],
@@ -61,7 +61,7 @@ enum TemplateKey: string
     public function requiredPlaceholders(): array
     {
         return match ($this) {
-            self::Welcome => ['login_link'],
+            self::Welcome => ['set_password_link'],
             self::PaymentReceipt => ['amount'],
             default => [],
         };
@@ -141,8 +141,8 @@ enum TemplateKey: string
             self::Welcome => [
                 'A student account has been created for you at TFN Academy.',
                 'Programme: {{programme}}',
-                'Log in to access your student portal.',
-                '{{login_link}}',
+                'Set your password to access your student portal.',
+                '{{set_password_link}}',
             ],
             self::PaymentReceipt => [
                 'Your payment of {{amount}} for {{programme}} has been confirmed.',
@@ -180,6 +180,6 @@ enum TemplateKey: string
      */
     public static function linkLabels(): array
     {
-        return ['login_link' => 'Login', 'cert_link' => 'Verify your certificate'];
+        return ['set_password_link' => 'Set your password', 'login_link' => 'Login', 'cert_link' => 'Verify your certificate'];
     }
 }

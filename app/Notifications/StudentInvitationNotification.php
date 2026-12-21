@@ -6,6 +6,8 @@ namespace App\Notifications;
 
 use App\Enums\TemplateKey;
 use App\Models\Application;
+use App\Support\FrontendUrl;
+use App\Support\Templates\TemplateRenderer;
 use Illuminate\Contracts\Queue\ShouldBeEncrypted;
 use Illuminate\Notifications\Messages\MailMessage;
 
@@ -29,16 +31,24 @@ final class StudentInvitationNotification extends TemplatedNotification implemen
         return [
             'first_name' => self::firstName((string) data_get($notifiable, 'name')),
             'programme' => $this->application?->loadMissing('programme')->programme->name,
-            'login_link' => rtrim((string) config('app.frontend_url'), '/').'/login',
+            'set_password_link' => FrontendUrl::setPassword($this->token, (string) data_get($notifiable, 'email')),
+            'login_link' => FrontendUrl::login(),
         ];
     }
 
     /**
-     * A new account has a random password, so the student has to set one first.
+     * A new account has a random password, so the student has to set one first. If staff edited the wording and
+     * dropped the set-password link, the button is added here so the invitation never goes out without it.
      */
-    protected function appendFixedLines(MailMessage $mail): void
+    public function toMail(object $notifiable): MailMessage
     {
-        $mail->line('Use "Forgot password" on the login page to set your password.');
+        $mail = parent::toMail($notifiable);
+
+        if (! in_array('set_password_link', TemplateRenderer::placeholders($this->wording()->body), true)) {
+            $mail->action('Set your password', (string) $this->values($notifiable)['set_password_link']);
+        }
+
+        return $mail;
     }
 
     protected function greeting(object $notifiable): string

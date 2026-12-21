@@ -89,7 +89,7 @@ test('validation', function (array $overrides, string $field): void {
     'bad email' => [['email' => 'nope'], 'email'],
     'bad phone' => [['phone' => '123'], 'phone'],
     'state too long' => [['state' => str_repeat('a', 101)], 'state'],
-    'remote environment' => [['environment' => 'remote'], 'environment'],
+    'unknown environment' => [['environment' => 'moon'], 'environment'],
     'no consent' => [['consent' => false], 'consent'],
     'honeypot filled' => [['website' => 'spam'], 'website'],
 ]);
@@ -154,4 +154,11 @@ test('the staff list is refused to guests, students and staff without applicatio
         actingAsRole($role);
         $this->getJson('/api/v1/admin/waitlist')->assertForbidden();
     }
+});
+
+test('remote learning is accepted on the waitlist', function (): void {
+    $this->postJson(WAITLIST, waitlistPayload($this->programme, ['environment' => 'remote']))->assertCreated();
+
+    expect(WaitlistEntry::query()->count())->toBe(1)
+        ->and(WaitlistEntry::query()->first()->environment->value)->toBe('remote');
 });

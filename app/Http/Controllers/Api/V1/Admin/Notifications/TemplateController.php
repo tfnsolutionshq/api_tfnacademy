@@ -92,7 +92,7 @@ class TemplateController extends AdminController
             'first_name' => 'Ada', 'programme' => 'Frontend Development', 'amount' => '₦150,000.00',
             'cohort_name' => 'Cohort 3', 'start_date' => '12 January 2027', 'time' => '10:00',
             'assignment_name' => 'Landing page', 'days_left' => '2', 'cert_link' => 'https://example.com/verify',
-            'minutes_left' => '10', 'login_link' => 'https://example.com/set-password',
+            'minutes_left' => '10', 'login_link' => 'https://example.com/login', 'set_password_link' => 'https://example.com/set-password',
         ];
 
         return $this->ok([
