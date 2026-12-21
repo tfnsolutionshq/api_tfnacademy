@@ -60,7 +60,7 @@ class JoinWaitlistRequest extends FormRequest
             'email' => ['required', 'string', 'max:255', new EmailAddress],
             'phone' => ['required', 'string', new NigerianPhone],
             'whatsapp' => ['nullable', 'string', new NigerianPhone],
-            'state' => ['required', 'string', Rule::in($this->enabledLabels(LookupGroup::States))],
+            'state' => ['required', 'string', 'max:100'],
             'heard_about' => ['nullable', 'string', Rule::in($this->enabledLabels(LookupGroup::HeardAboutOptions))],
             'environment' => ['required', 'string', 'max:30'],
             'consent' => ['required', 'accepted'],

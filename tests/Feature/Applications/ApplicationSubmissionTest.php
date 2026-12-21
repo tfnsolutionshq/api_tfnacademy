@@ -251,7 +251,7 @@ test('enforces all validation rules with friendly error messages', function (
     'invalid email' => [['email' => 'not-an-email'], 'email', 'Enter an email address like name@example.com.'],
     'invalid nigerian phone' => [['phone' => '01234567890'], 'phone', 'Enter a Nigerian number starting with 07, 08 or 09, or +234.'],
     'invalid whatsapp' => [['whatsapp' => '12345'], 'whatsapp', 'Enter a Nigerian number starting with 07, 08 or 09, or +234.'],
-    'invalid state' => [['state' => 'Atlantis'], 'state', 'Choose your state of residence.'],
+    'state too long' => [['state' => str_repeat('a', 101)], 'state', 'State of residence must be 100 characters or fewer.'],
     'short address' => [['address' => 'AB'], 'address', 'Enter your address or city.'],
     'invalid education_level' => [['education_level' => 'PhD'], 'education_level', 'Choose your highest level of education.'],
     'invalid current_status' => [['current_status' => 'Retired'], 'current_status', 'Choose your current status.'],

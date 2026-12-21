@@ -88,7 +88,7 @@ test('validation', function (array $overrides, string $field): void {
     'one-word name' => [['name' => 'Ada'], 'name'],
     'bad email' => [['email' => 'nope'], 'email'],
     'bad phone' => [['phone' => '123'], 'phone'],
-    'unknown state' => [['state' => 'Atlantis'], 'state'],
+    'state too long' => [['state' => str_repeat('a', 101)], 'state'],
     'remote environment' => [['environment' => 'remote'], 'environment'],
     'no consent' => [['consent' => false], 'consent'],
     'honeypot filled' => [['website' => 'spam'], 'website'],

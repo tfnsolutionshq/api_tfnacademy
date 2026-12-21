@@ -82,7 +82,7 @@ class EnrolStudentRequest extends FormRequest
             'guardian_phone' => [$guardian, 'string', new NigerianPhone],
             'phone' => ['required', 'string', new NigerianPhone],
             'whatsapp' => ['nullable', 'string', new NigerianPhone],
-            'state' => ['required', 'string', Rule::in($this->labels(LookupGroup::States))],
+            'state' => ['required', 'string', 'max:100'],
             'address' => ['required', 'string', 'min:3', 'max:500'],
             'education_level' => ['required', 'string', Rule::in($this->labels(LookupGroup::EducationLevels))],
             'current_status' => ['required', 'string', Rule::in($this->labels(LookupGroup::CurrentStatuses))],

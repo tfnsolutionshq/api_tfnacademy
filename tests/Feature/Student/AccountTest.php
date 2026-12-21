@@ -248,7 +248,7 @@ test('profile validation', function (array $payload, string $field): void {
     'empty name' => [['name' => ''], 'name'],
     'bad phone' => [['phone' => '12345'], 'phone'],
     'bad whatsapp' => [['whatsapp' => 'abc'], 'whatsapp'],
-    'unknown state' => [['state' => 'Atlantis'], 'state'],
+    'state too long' => [['state' => str_repeat('a', 101)], 'state'],
 ]);
 
 /* ---- preferences ---- */
