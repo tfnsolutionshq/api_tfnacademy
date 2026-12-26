@@ -20,6 +20,7 @@
 /storage/pail
 /vendor
 /docs/
+!/docs/specs/
 /config/cors.php
 AGENTS.md
 CLAUDE.md
