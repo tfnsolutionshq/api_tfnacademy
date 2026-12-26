@@ -1,0 +1,129 @@
+{
+  "_note": "Source: STATES, FAQS, form option lists in the prototype.",
+  "states": [
+    "Anambra",
+    "Lagos",
+    "Abuja (FCT)",
+    "Enugu",
+    "Imo",
+    "Abia",
+    "Ebonyi",
+    "Delta",
+    "Edo",
+    "Rivers",
+    "Oyo",
+    "Ogun",
+    "Kano",
+    "Kaduna",
+    "Other state",
+    "Outside Nigeria"
+  ],
+  "genders": [
+    "Female",
+    "Male",
+    "Prefer not to say"
+  ],
+  "education_levels": [
+    "Primary or secondary school student",
+    "SSCE holder",
+    "ND or HND",
+    "University student",
+    "University graduate",
+    "Postgraduate",
+    "Other"
+  ],
+  "current_statuses": [
+    "In school or university",
+    "Graduate, looking for work",
+    "Working full-time",
+    "Self-employed or running a business",
+    "Something else",
+    "Graduate"
+  ],
+  "heard_about_options": [
+    "Instagram",
+    "TikTok",
+    "X (Twitter)",
+    "LinkedIn",
+    "WhatsApp",
+    "Friend or family",
+    "Event or school visit",
+    "Search engine",
+    "Other"
+  ],
+  "starting_points": [
+    "Beginner",
+    "Advanced",
+    "Unsure"
+  ],
+  "training_environments": [
+    {
+      "code": "inperson",
+      "enabled": true
+    },
+    {
+      "code": "remote",
+      "enabled": false,
+      "note": "Coming soon: reject in API"
+    }
+  ],
+  "contact_topics": [
+    "Choosing a programme",
+    "Corporate training",
+    "Scholarships",
+    "Requirements and setup",
+    "Fees and payment",
+    "Kids & Teens programmes",
+    "Hiring talent",
+    "Partnerships",
+    "Something else"
+  ],
+  "engagement_types": [
+    "Full-time hire",
+    "Contract or freelance",
+    "Project-based work",
+    "Not sure yet"
+  ],
+  "faqs": [
+    {
+      "question": "Do I need any tech experience?",
+      "answer": "No. Beginner stages start from basic computer skills, and programmes such as Prompt Engineering & AI and Virtual Assistant only need you to be comfortable with a phone or computer. If you already have experience, you can start at an advanced stage.",
+      "sort_order": 1
+    },
+    {
+      "question": "How do I apply, and what happens next?",
+      "answer": "Choose your programme and complete your details, then pay the standard course fee online or by bank transfer, or apply for a scholarship instead. After payment you can join your cohort’s WhatsApp community, and admissions shares your start date and onboarding details.",
+      "sort_order": 2
+    },
+    {
+      "question": "Are classes in person or online?",
+      "answer": "Classes are in person and hybrid, based in Awka, Anambra State. Online and virtual learning is coming soon.",
+      "sort_order": 3
+    },
+    {
+      "question": "What do I need to take part?",
+      "answer": "A laptop that meets the minimum specification, a stable internet connection and a power backup. Each programme page lists its free tools, and the Admissions page has the full requirements.",
+      "sort_order": 4
+    },
+    {
+      "question": "Will I get a certification?",
+      "answer": "Every programme prepares you for internationally recognised certifications. Exam booking is done after your training. Employers can confirm a TFN Academy certificate using our Verify certificate page.",
+      "sort_order": 5
+    },
+    {
+      "question": "Can I join more than one programme?",
+      "answer": "Many learners start with one. If you want to combine two, tell admissions when you apply and they will help you plan it.",
+      "sort_order": 6
+    },
+    {
+      "question": "Is there a minimum age?",
+      "answer": "No. Children and teenagers can join our holiday programmes, and admissions will guide every applicant to the right programme.",
+      "sort_order": 7
+    },
+    {
+      "question": "How much does it cost?",
+      "answer": "Every programme has the same standard course fee, shown when you apply. You can pay online through our payment gateway or by bank transfer, and scholarships can cover part or all of it.",
+      "sort_order": 8
+    }
+  ]
+}

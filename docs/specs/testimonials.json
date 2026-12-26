@@ -1,0 +1,61 @@
+{
+  "_note": "Source: STORIES. Sample (OD-05). Replace with real consented content.",
+  "items": [
+    {
+      "student_name": "Chiamaka Obi",
+      "programme_slug": "frontend",
+      "programme_label": "Frontend Development",
+      "quote": "I came in knowing no code. By the end I had a live portfolio site and my first freelance client.",
+      "sort_order": 1
+    },
+    {
+      "student_name": "Tunde Adeyemi",
+      "programme_slug": "cloud",
+      "programme_label": "Cloud & DevOps",
+      "quote": "The projects made the difference. I could show real AWS work in my interviews.",
+      "sort_order": 2
+    },
+    {
+      "student_name": "Zainab Bello",
+      "programme_slug": "marketing",
+      "programme_label": "Digital Marketing",
+      "quote": "I ran my first paid campaign for a real business before the programme even ended.",
+      "sort_order": 3
+    },
+    {
+      "student_name": "Emeka Okafor",
+      "programme_slug": "backend",
+      "programme_label": "Backend Development",
+      "quote": "Building and deploying a real API gave me the confidence to apply for developer roles.",
+      "sort_order": 4
+    },
+    {
+      "student_name": "Amaka Udeh",
+      "programme_slug": "graphics",
+      "programme_label": "Graphics Design",
+      "quote": "I left with a brand kit, a case study and the courage to price my own work.",
+      "sort_order": 5
+    },
+    {
+      "student_name": "Ifeoma Nwosu",
+      "programme_slug": "data",
+      "programme_label": "Data Analytics & BI",
+      "quote": "Turning raw spreadsheets into a dashboard my manager actually uses was a proud moment.",
+      "sort_order": 6
+    },
+    {
+      "student_name": "Kelechi Onuoha",
+      "programme_slug": "va",
+      "programme_label": "Virtual Assistant",
+      "quote": "I now support two clients abroad with calendars, inboxes and research, all remotely.",
+      "sort_order": 7
+    },
+    {
+      "student_name": "Seun Ajayi",
+      "programme_slug": "video",
+      "programme_label": "Video Editing",
+      "quote": "My showreel got me my first paid shoot. The sound and colour modules changed my edits.",
+      "sort_order": 8
+    }
+  ]
+}

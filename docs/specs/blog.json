@@ -1,0 +1,312 @@
+{
+  "_note": "Source: BLOG. Body converted to structured blocks. Sample content (OD-05).",
+  "categories": [
+    {
+      "name": "Career Guides",
+      "sort_order": 1
+    },
+    {
+      "name": "Industry Insights",
+      "sort_order": 2
+    },
+    {
+      "name": "Study Tips",
+      "sort_order": 3
+    },
+    {
+      "name": "Kids & Teens",
+      "sort_order": 4
+    }
+  ],
+  "articles": [
+    {
+      "slug": "choose-your-first-tech-skill",
+      "title": "How to choose your first tech skill",
+      "category": "Career Guides",
+      "read_time_label": "5 min read",
+      "excerpt": "Too many options can freeze you. Here is a simple way to pick one skill and start.",
+      "cover_icon": "compass",
+      "status": "published",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Most beginners do not struggle to find a tech skill. They struggle to choose one. Every list online says something different, and it is easy to spend months comparing instead of learning."
+        },
+        {
+          "type": "heading",
+          "text": "Start with what you enjoy"
+        },
+        {
+          "type": "paragraph",
+          "text": "Think about the kind of work that holds your attention. Do you like building things, designing them, analysing information or organising people? The answer points to a family of skills rather than a single tool."
+        },
+        {
+          "type": "heading",
+          "text": "Ask three practical questions"
+        },
+        {
+          "type": "list",
+          "items": [
+            "What problem do I enjoy solving?",
+            "Can I start with the equipment and time I have right now?",
+            "Is there a clear path from this skill to paid work or my own business?"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Pick one and commit"
+        },
+        {
+          "type": "paragraph",
+          "text": "Choosing a good-enough skill and sticking with it beats endlessly searching for the perfect one. You can always add a second skill once the first one pays off."
+        }
+      ]
+    },
+    {
+      "slug": "beginner-projects-for-your-portfolio",
+      "title": "Five beginner projects that make a portfolio stand out",
+      "category": "Career Guides",
+      "read_time_label": "4 min read",
+      "excerpt": "Employers want proof. These starter projects show real skill without needing years of experience.",
+      "cover_icon": "layers",
+      "status": "published",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "A portfolio is simply proof that you can do the work. You do not need a long list. A few well-finished projects tell a stronger story than many half-built ones."
+        },
+        {
+          "type": "heading",
+          "text": "Five ideas to start with"
+        },
+        {
+          "type": "list",
+          "items": [
+            "A personal website that explains who you are and what you do.",
+            "A budget or task tracker that solves a small daily problem.",
+            "A landing page or social campaign for a local business.",
+            "A dashboard built from open public data.",
+            "A brand kit for a small business you know."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Finish and explain"
+        },
+        {
+          "type": "paragraph",
+          "text": "For every project, write a short note on the problem, what you built and what you learned. Clear explanations show how you think, which matters as much as the final result."
+        }
+      ]
+    },
+    {
+      "slug": "what-does-a-devops-engineer-do",
+      "title": "What does a DevOps engineer actually do?",
+      "category": "Industry Insights",
+      "read_time_label": "5 min read",
+      "excerpt": "A plain-language look at the role that keeps modern software running.",
+      "cover_icon": "cloud",
+      "status": "published",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "When an app loads quickly, updates without breaking and stays online during a busy day, there is usually a DevOps engineer behind it. The role sits between building software and running it."
+        },
+        {
+          "type": "heading",
+          "text": "The everyday work"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Automating how code is tested and released.",
+            "Setting up and managing cloud servers and containers.",
+            "Monitoring systems and responding when something fails.",
+            "Keeping costs and security under control."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Skills to start with"
+        },
+        {
+          "type": "paragraph",
+          "text": "Comfort with Linux and the command line, a cloud platform such as AWS, version control with Git and an understanding of containers form a strong base. From there, automation tools and monitoring come naturally."
+        }
+      ]
+    },
+    {
+      "slug": "digital-marketing-skills-businesses-need",
+      "title": "Digital marketing skills businesses look for",
+      "category": "Industry Insights",
+      "read_time_label": "4 min read",
+      "excerpt": "From content to analytics, here is what turns marketing knowledge into results.",
+      "cover_icon": "megaphone",
+      "status": "published",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Businesses rarely hire someone only to post online. They want people who can bring in customers and show what worked. That takes a mix of creative and analytical skills."
+        },
+        {
+          "type": "heading",
+          "text": "Skills that stand out"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Writing clear, persuasive copy for different channels.",
+            "Running and measuring paid campaigns on Google and Meta.",
+            "Understanding search and how people find a business online.",
+            "Reading analytics and turning numbers into decisions."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Show results, not just activity"
+        },
+        {
+          "type": "paragraph",
+          "text": "When you describe your work, lead with outcomes: the audience you reached, the leads you generated and what you changed after reading the data."
+        }
+      ]
+    },
+    {
+      "slug": "learn-faster-studying-part-time",
+      "title": "How to learn faster when you study part-time",
+      "category": "Study Tips",
+      "read_time_label": "4 min read",
+      "excerpt": "Short, regular practice beats occasional long sessions. A few habits that help.",
+      "cover_icon": "book-open",
+      "status": "published",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Studying around school, work or family is challenging, but it is also common. The learners who progress are rarely the ones with the most free time. They are the ones with a steady routine."
+        },
+        {
+          "type": "heading",
+          "text": "Build a routine you can keep"
+        },
+        {
+          "type": "paragraph",
+          "text": "Short, regular practice sessions are more effective than rare marathons. Fix a time, protect it and keep a list of what you will tackle next so you never waste time deciding."
+        },
+        {
+          "type": "heading",
+          "text": "Learn by doing"
+        },
+        {
+          "type": "paragraph",
+          "text": "Apply every new idea to a small project straight away. Building something, even something simple, makes concepts stick far better than re-reading notes."
+        },
+        {
+          "type": "heading",
+          "text": "Ask for help early"
+        },
+        {
+          "type": "paragraph",
+          "text": "Getting stuck is part of learning. Share your questions with classmates and instructors before frustration builds up."
+        }
+      ]
+    },
+    {
+      "slug": "start-as-a-virtual-assistant",
+      "title": "Getting started as a virtual assistant for global clients",
+      "category": "Career Guides",
+      "read_time_label": "5 min read",
+      "excerpt": "Remote admin support is a practical way to earn from home. Here is how to begin.",
+      "cover_icon": "headphones",
+      "status": "published",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Founders, coaches and small companies around the world need reliable help with scheduling, email, research and customer messages. A good virtual assistant makes that work disappear."
+        },
+        {
+          "type": "heading",
+          "text": "Build the core skills"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Calendar and inbox management.",
+            "Spreadsheets, documents and presentations.",
+            "Clear written communication and professionalism.",
+            "Project and automation tools such as Trello and Zapier."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Choose a niche and package your service"
+        },
+        {
+          "type": "paragraph",
+          "text": "Specialising, for example in e-commerce or real estate, makes you easier to remember and easier to price. Define what you offer, how you work and how clients can reach you, then build a small portfolio of sample work."
+        }
+      ]
+    },
+    {
+      "slug": "why-kids-should-learn-digital-skills",
+      "title": "Why children should start learning digital skills early",
+      "category": "Kids & Teens",
+      "read_time_label": "4 min read",
+      "excerpt": "Digital skills are life skills. Starting young builds confidence, creativity and safety.",
+      "cover_icon": "smile",
+      "status": "published",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Children already spend time with phones, games and videos. Teaching them to create with technology, not just consume it, builds skills they will use in school and in any future career."
+        },
+        {
+          "type": "heading",
+          "text": "More than coding"
+        },
+        {
+          "type": "paragraph",
+          "text": "Digital skills include creating and editing content, thinking through problems step by step, using AI tools sensibly and staying safe online. These help children in every subject."
+        },
+        {
+          "type": "heading",
+          "text": "Learning should be fun"
+        },
+        {
+          "type": "paragraph",
+          "text": "Projects work best: a simple game, a poster, a short video or a small app. When children make something they are proud of, they want to learn more."
+        }
+      ]
+    },
+    {
+      "slug": "certifications-that-help-beginners",
+      "title": "How certifications help beginners get noticed",
+      "category": "Career Guides",
+      "read_time_label": "4 min read",
+      "excerpt": "A certification is not a shortcut, but it can open doors when paired with real projects.",
+      "cover_icon": "award",
+      "status": "published",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Employers often receive many applications that look alike. A recognised certification gives them a quick signal that you have covered the fundamentals."
+        },
+        {
+          "type": "heading",
+          "text": "Pair certificates with proof"
+        },
+        {
+          "type": "paragraph",
+          "text": "A certification shows what you studied. A project shows what you can do. Together they make a much stronger case than either one alone."
+        },
+        {
+          "type": "heading",
+          "text": "Choose certifications that fit your path"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pick credentials that match the roles you want, such as cloud, security, data or project management, and prepare properly. Practice questions and hands-on labs matter more than memorising notes."
+        }
+      ]
+    }
+  ]
+}

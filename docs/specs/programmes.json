@@ -1,0 +1,3208 @@
+{
+  "_note": "Source: TRACKS, CATS, SEATS in prototype. seats are SAMPLE figures; real seats live on cohorts. icon is a Lucide icon key for the frontend only.",
+  "categories": [
+    {
+      "slug": "software",
+      "name": "Software & Web",
+      "icon": "code",
+      "sort_order": 1
+    },
+    {
+      "slug": "infra",
+      "name": "Cloud, Security & IT",
+      "icon": "shield-check",
+      "sort_order": 2
+    },
+    {
+      "slug": "data",
+      "name": "Data & AI",
+      "icon": "bar-chart-3",
+      "sort_order": 3
+    },
+    {
+      "slug": "creative",
+      "name": "Creative & Marketing",
+      "icon": "palette",
+      "sort_order": 4
+    },
+    {
+      "slug": "business",
+      "name": "Business & Management",
+      "icon": "briefcase",
+      "sort_order": 5
+    }
+  ],
+  "featured_slugs": [
+    "fullstack",
+    "mobile",
+    "data",
+    "cloud",
+    "cyber",
+    "marketing",
+    "graphics",
+    "business",
+    "product",
+    "va"
+  ],
+  "programmes": [
+    {
+      "slug": "frontend",
+      "name": "Frontend Development",
+      "short_name": "Frontend Development",
+      "category": "software",
+      "icon": "layout-template",
+      "tagline": "Build the websites and web apps people actually click.",
+      "tags": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS"
+      ],
+      "tools_text": "Node.js LTS, VS Code with Tailwind and React extensions, Chrome DevTools, and Vercel, Netlify and Figma accounts.",
+      "certifications": [
+        "Meta Front-End Developer Professional Certificate",
+        "freeCodeCamp Responsive Web Design Certification",
+        "freeCodeCamp JavaScript Algorithms and Data Structures Certification"
+      ],
+      "sort_order": 1,
+      "is_featured": false,
+      "sample_seats_available": 14,
+      "five_questions": {
+        "need_to_know": "HTML, CSS and JavaScript deeply; React as the core framework; Tailwind CSS and Bootstrap 5 for rapid styling; responsive design, accessibility, performance and deployment.",
+        "able_to_do": "Turn any design into a fast, responsive, accessible web interface; build React applications with state, routing and API data; deploy and maintain them on modern hosting.",
+        "real_world_problem": "A business with no web presence — or a slow, dated, mobile-unfriendly one — gets a modern, fast, conversion-focused website or web app built and deployed by the student.",
+        "proof_project": "A multi-page responsive business website (Beginner) and a full React single-page application with routing, state management and API integration, deployed with CI (Advanced).",
+        "career_translation": "Employment: frontend developer — the most abundant entry role in tech. Entrepreneurship: freelance websites and web apps for businesses. Further learning: backend track (full-stack), UI/UX design, advanced React/Next.js."
+      },
+      "levels": [
+        {
+          "kind": "Beginner",
+          "sort_order": 1,
+          "prerequisites": "Basic HTML/CSS knowledge recommended but not mandatory. We cover the fundamentals.",
+          "expectations": "Master modern frontend development from the ground up. Build responsive, interactive websites and single-page applications using React, Tailwind CSS, Bootstrap 5, and modern JavaScript. Deploy your portfolio to the web.",
+          "modules": [
+            {
+              "sort_order": 1,
+              "name": "Web Fundamentals & JavaScript Essentials",
+              "description": "HTML5 semantic elements, CSS3, Flexbox, Grid, responsive design, ES6+ syntax, DOM manipulation, events, fetch API, async/await",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 2,
+              "name": "Modern CSS with Tailwind & Bootstrap",
+              "description": "Utility-first CSS with Tailwind (configuration, custom themes, responsive modifiers, dark mode), Bootstrap 5 grid system & components, when to choose each framework, component extraction",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 3,
+              "name": "React Fundamentals & Routing",
+              "description": "JSX, components, props, state, useEffect, useState, conditional rendering, React Router, nested routes, lazy loading",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 4,
+              "name": "State Management, Hooks & API Integration",
+              "description": "useContext, useReducer, custom hooks, REST API consumption, axios, error handling, loading states, pagination",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 5,
+              "name": "Git, Build Tools & Deployment",
+              "description": "Git and GitHub workflows, Vite, bundling, environment variables, Vercel and Netlify deployment",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 6,
+              "name": "Capstone: E-Commerce Frontend",
+              "description": "Build a full e-commerce frontend with a cart, checkout flow and user authentication, deployed to Vercel",
+              "is_capstone": true,
+              "is_certification_prep": false
+            }
+          ],
+          "projects": [
+            {
+              "sort_order": 1,
+              "label": "Project 1",
+              "description": "Responsive landing page with Tailwind, rebuilt in Bootstrap 5 with a comparison write-up.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 2,
+              "label": "Project 2",
+              "description": "Interactive JavaScript calculator and to-do list.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 3,
+              "label": "Project 3",
+              "description": "Movie/Recipe search app with external API.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 4,
+              "label": "Capstone",
+              "description": "Full E-Commerce frontend with cart, checkout flow, user auth, and deployed to Vercel.",
+              "is_capstone": true
+            }
+          ]
+        },
+        {
+          "kind": "Advanced",
+          "sort_order": 2,
+          "prerequisites": "Completion of Beginner Frontend OR solid React + JavaScript experience (6+ months) OR built 2+ production-like React apps.",
+          "expectations": "Build enterprise-grade frontend applications with advanced state management, performance optimization, testing, and modern architecture patterns. Prepare for senior frontend and full-stack roles.",
+          "modules": [
+            {
+              "sort_order": 1,
+              "name": "Advanced React, TypeScript & Patterns",
+              "description": "Compound components, React.memo, useMemo, useCallback, code splitting, TypeScript fundamentals, interfaces, generics, prop typing",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 2,
+              "name": "Advanced State Management & Backend Integration",
+              "description": "Redux Toolkit (RTK), Zustand, React Query (TanStack Query), GraphQL with Apollo Client, WebSockets, real-time updates, JWT, OAuth",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 3,
+              "name": "Testing, Performance & Accessibility",
+              "description": "Jest, React Testing Library, integration testing, Cypress/Playwright, Lighthouse optimization, Core Web Vitals, ARIA, keyboard navigation",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 4,
+              "name": "Micro-Frontends & Design Systems",
+              "description": "Micro-frontend architecture, Module Federation, Storybook, design tokens, headless UI",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 5,
+              "name": "Capstone: SaaS Application",
+              "description": "Build a full SaaS application with multi-tenancy, role-based UI, real-time notifications and strong automated test coverage",
+              "is_capstone": true,
+              "is_certification_prep": false
+            }
+          ],
+          "projects": [
+            {
+              "sort_order": 1,
+              "label": "Project 1",
+              "description": "Real-time collaborative whiteboard with WebSockets.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 2,
+              "label": "Project 2",
+              "description": "SaaS analytics dashboard with React Query, TypeScript, and charts.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 3,
+              "label": "Capstone",
+              "description": "Full SaaS application with multi-tenancy, role-based UI, real-time notifications, 90%+ test coverage, and performance budget compliance.",
+              "is_capstone": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "backend",
+      "name": "Backend Development",
+      "short_name": "Backend Development",
+      "category": "software",
+      "icon": "server",
+      "tagline": "Build the APIs and databases behind every app.",
+      "tags": [
+        "Python",
+        "Django",
+        "FastAPI"
+      ],
+      "tools_text": "Python 3.11+, PostgreSQL, Docker, Postman, PHP 8.2, Composer and the Laravel installer. Render or Railway free tier.",
+      "certifications": [
+        "Python Institute PCAP",
+        "Python Institute PCPP",
+        "AWS Certified Developer – Associate",
+        "Meta Back-End Developer Professional Certificate"
+      ],
+      "sort_order": 2,
+      "is_featured": false,
+      "sample_seats_available": 9,
+      "five_questions": {
+        "need_to_know": "Python programming, Django and FastAPI as the core stack, Laravel (PHP) for expanded knowledge, databases (PostgreSQL), REST API design, authentication, caching, testing and deployment.",
+        "able_to_do": "Design, build, secure and deploy production APIs and server-side systems: data models, auth, payments, background jobs, documentation — and read a Laravel codebase confidently.",
+        "real_world_problem": "Any organisation whose records, orders or payments live in notebooks and WhatsApp — the student builds the system that runs the business properly.",
+        "proof_project": "A complete REST API with authentication and PostgreSQL (Beginner) and a production-grade, tested, Dockerised multi-service backend with payments and CI/CD (Advanced), plus a Laravel rebuild of one module.",
+        "career_translation": "Employment: backend developer (Python/PHP remain among the most-hired skills). Entrepreneurship: build systems for SMEs, SaaS products. Further learning: cloud/DevOps track, system design, senior engineering paths."
+      },
+      "levels": [
+        {
+          "kind": "Beginner",
+          "sort_order": 1,
+          "prerequisites": "Basic programming concepts (variables, loops, functions). No prior Python experience required — Python is taught from the ground up.",
+          "expectations": "Learn to build robust server-side applications with Python as the core language — Django and Django REST Framework for full-featured applications, and FastAPI for modern high-performance APIs. Understand databases, REST APIs, authentication, and deployment. Laravel (PHP) is introduced for expanded knowledge and freelance-market range. By the end, you will build and deploy a complete backend API.",
+          "modules": [
+            {
+              "sort_order": 1,
+              "name": "Backend Fundamentals & HTTP",
+              "description": "Client-server architecture, HTTP methods, status codes, REST principles, API design basics, Postman",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 2,
+              "name": "Python Programming Essentials",
+              "description": "Python syntax, data structures, functions, OOP, virtual environments, pip, error handling, file I/O",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 3,
+              "name": "Django Fundamentals",
+              "description": "Django project structure, models, views, templates, admin panel, Django ORM, migrations",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 4,
+              "name": "Databases, SQL & Django REST Framework",
+              "description": "Relational databases, PostgreSQL, CRUD, joins, indexes, normalization, DRF serializers, viewsets, routers",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 5,
+              "name": "FastAPI, Authentication & Security",
+              "description": "FastAPI basics, Pydantic models, JWT authentication, bcrypt hashing, CORS, input validation, Swagger documentation",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 6,
+              "name": "Laravel Foundations (Expanded Knowledge)",
+              "description": "PHP and Composer basics, Laravel project structure, Blade, Eloquent ORM, Artisan",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 7,
+              "name": "Deployment & Git Workflows",
+              "description": "Environment variables, deploying to Render and Railway, Git workflows, API documentation",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 8,
+              "name": "Capstone: Blog API or E-Commerce Backend",
+              "description": "Build a complete Blog API or E-Commerce backend with Django REST Framework or FastAPI, authentication and a database, deployed to the cloud",
+              "is_capstone": true,
+              "is_certification_prep": false
+            }
+          ],
+          "projects": [
+            {
+              "sort_order": 1,
+              "label": "Project 1",
+              "description": "Django blog with admin panel and PostgreSQL.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 2,
+              "label": "Project 2",
+              "description": "Task manager REST API in FastAPI with JWT authentication.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 3,
+              "label": "Project 3",
+              "description": "Laravel rebuild of the blog with Blade and Eloquent (expanded knowledge).",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 4,
+              "label": "Capstone",
+              "description": "Full-featured API for a social platform with user profiles, posts, comments, likes, JWT authentication, and deployed to cloud with documentation.",
+              "is_capstone": true
+            }
+          ]
+        },
+        {
+          "kind": "Advanced",
+          "sort_order": 2,
+          "prerequisites": "Completion of Beginner Backend OR 6+ months building APIs with Python (Django/FastAPI) or a comparable framework.",
+          "expectations": "Master high-performance Python backend architecture — advanced Django and FastAPI, microservices, real-time systems, advanced databases, and cloud-native development. Laravel is practiced at a working level (queues, events, Sanctum) for expanded knowledge. Build systems that handle scale, security, and complexity.",
+          "modules": [
+            {
+              "sort_order": 1,
+              "name": "Advanced Django, FastAPI & Async Python",
+              "description": "DRF advanced (permissions, throttling, filtering), Django signals & middleware, async views, FastAPI dependency injection, background tasks, Pydantic v2, asyncio",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 2,
+              "name": "Advanced Databases, Caching & Microservices",
+              "description": "Query optimization, connection pooling, Redis caching, CQRS, service boundaries, message brokers (RabbitMQ, Kafka), API Gateway",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 3,
+              "name": "Real-Time Systems, Security & Testing",
+              "description": "Django Channels, WebSockets, OAuth2/OIDC, RBAC/ABAC, OWASP Top 10, pytest, factory_boy, integration testing, load testing (k6)",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 4,
+              "name": "Laravel in Practice (Expanded Knowledge)",
+              "description": "Queues, events, broadcasting, Sanctum",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 5,
+              "name": "Containers & Cloud-Native Deployment",
+              "description": "Docker for Python services, Kubernetes deployments, health checks, logging, monitoring",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 6,
+              "name": "Capstone: Scalable Fintech Backend",
+              "description": "Build a fintech backend with transaction processing, a multi-service architecture and Kubernetes deployment",
+              "is_capstone": true,
+              "is_certification_prep": false
+            }
+          ],
+          "projects": [
+            {
+              "sort_order": 1,
+              "label": "Project 1",
+              "description": "Real-time trading/auction platform with Django Channels/WebSockets and Redis pub/sub.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 2,
+              "label": "Project 2",
+              "description": "Microservices e-commerce backend with Kafka and Docker.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 3,
+              "label": "Capstone",
+              "description": "Scalable fintech backend with transaction processing, fraud detection hooks, multi-service architecture, comprehensive testing, and Kubernetes deployment.",
+              "is_capstone": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "fullstack",
+      "name": "Full-Stack Web Development",
+      "short_name": "Full-Stack Web Development",
+      "category": "software",
+      "icon": "blocks",
+      "tagline": "Build and launch complete web products, from interface to database.",
+      "tags": [
+        "React & Next.js",
+        "Node.js",
+        "PostgreSQL"
+      ],
+      "tools_text": "Node.js LTS, VS Code, Git and GitHub, Postman, PostgreSQL, Docker Desktop, and Vercel, Render or Railway accounts. 8GB RAM minimum (16GB recommended).",
+      "certifications": [
+        "Meta Front-End Developer Professional Certificate",
+        "Meta Back-End Developer Professional Certificate",
+        "AWS Certified Developer – Associate",
+        "OpenJS Node.js Application Developer (JSNAD)"
+      ],
+      "sort_order": 3,
+      "is_featured": true,
+      "sample_seats_available": 12,
+      "five_questions": {
+        "need_to_know": "How the whole web stack fits together: HTML, CSS, JavaScript and TypeScript, React and Next.js, Node.js APIs, databases (PostgreSQL and MongoDB), authentication, Git, deployment and basic DevOps.",
+        "able_to_do": "Design, build and deploy complete web applications end to end: user interface, API, database, authentication, payments and hosting, and work smoothly with both frontend and backend teams.",
+        "real_world_problem": "A small business or startup that needs a working web product but cannot afford separate frontend and backend teams. The student builds and launches the whole thing.",
+        "proof_project": "A complete e-commerce or booking application with user accounts, an admin dashboard and live deployment (Beginner), and a scalable SaaS product with payments, real-time features, testing and CI/CD (Advanced).",
+        "career_translation": "Employment: full-stack developer, web developer, software engineer. Entrepreneurship: build websites and web apps for clients, or launch your own SaaS product. Further learning: Cloud & DevOps, Mobile Development and system design."
+      },
+      "levels": [
+        {
+          "kind": "Beginner",
+          "sort_order": 1,
+          "prerequisites": "Basic computer skills and logical thinking. No programming experience required; we start from the fundamentals.",
+          "expectations": "Learn to build complete web applications from the ground up using JavaScript, React, Node.js and a database, and deploy them live.",
+          "modules": [
+            {
+              "sort_order": 1,
+              "name": "Web Foundations: HTML, CSS & Responsive Design",
+              "description": "Semantic HTML, CSS3, Flexbox, Grid, responsive layouts, accessibility basics, Tailwind CSS, browser DevTools",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 2,
+              "name": "JavaScript & TypeScript Essentials",
+              "description": "Variables, functions, arrays and objects, ES6+, DOM manipulation, async/await, fetch, modules, TypeScript basics",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 3,
+              "name": "Git, GitHub & Developer Workflow",
+              "description": "Version control, branching and pull requests, command line, npm, debugging, code reviews, project structure",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 4,
+              "name": "React & Next.js Frontend",
+              "description": "Components, props and state, hooks, forms and validation, routing, data fetching, Next.js pages and layouts, server and client components",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 5,
+              "name": "Node.js, Express & REST APIs",
+              "description": "Node.js runtime, Express routing and middleware, REST API design, request validation, error handling, API testing with Postman",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 6,
+              "name": "Databases & Authentication",
+              "description": "PostgreSQL and SQL basics, MongoDB basics, ORMs (Prisma), data modelling, password hashing, JWT and session authentication, role-based access",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 7,
+              "name": "Deployment & Web Security Basics",
+              "description": "Environment variables, deploying to Vercel and Render or Railway, domains and HTTPS, CORS, input sanitisation, common web vulnerabilities, logging",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 8,
+              "name": "Capstone: Full-Stack Web Application",
+              "description": "Design, build and deploy a complete web application with user accounts, a database, an API and a polished interface",
+              "is_capstone": true,
+              "is_certification_prep": false
+            }
+          ],
+          "projects": [
+            {
+              "sort_order": 1,
+              "label": "Project 1",
+              "description": "Responsive portfolio website built with Tailwind CSS.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 2,
+              "label": "Project 2",
+              "description": "Interactive JavaScript app, such as a budget tracker, with local storage.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 3,
+              "label": "Project 3",
+              "description": "REST API with Express and PostgreSQL, tested in Postman.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 4,
+              "label": "Capstone",
+              "description": "E-commerce or booking application with authentication, an admin dashboard and live deployment.",
+              "is_capstone": true
+            }
+          ]
+        },
+        {
+          "kind": "Advanced",
+          "sort_order": 2,
+          "prerequisites": "Completion of Beginner Full-Stack Web Development OR solid JavaScript and React experience plus at least one API built with Node.js.",
+          "expectations": "Build production-grade, scalable web products with advanced TypeScript, testing, real-time features, payments, performance work and CI/CD.",
+          "modules": [
+            {
+              "sort_order": 1,
+              "name": "Advanced TypeScript & Application Architecture",
+              "description": "Generics, utility types, project architecture, clean code, design patterns, monorepos, API contracts, error-handling strategies",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 2,
+              "name": "Advanced Frontend: State, Performance & Accessibility",
+              "description": "TanStack Query, Zustand and Redux Toolkit, server-side rendering and caching, performance optimisation, Core Web Vitals, accessibility, internationalisation",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 3,
+              "name": "Backend Depth: NestJS, GraphQL & Real-Time",
+              "description": "NestJS structure, dependency injection, GraphQL, WebSockets, background jobs and queues, file uploads, email and notifications, rate limiting",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 4,
+              "name": "Payments, Integrations & Security",
+              "description": "Payment gateways (Paystack, Flutterwave), webhooks, third-party APIs, OAuth and social login, OWASP Top 10, secrets management, data protection",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 5,
+              "name": "Testing, CI/CD & Cloud Deployment",
+              "description": "Unit, integration and end-to-end tests, GitHub Actions pipelines, Docker, cloud hosting, monitoring and logging, zero-downtime releases",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 6,
+              "name": "Capstone: SaaS Product",
+              "description": "Design and launch a multi-user SaaS product with subscriptions, real-time features, automated tests and a CI/CD pipeline",
+              "is_capstone": true,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 7,
+              "name": "Career Prep: Portfolio, Interviews & Freelancing",
+              "description": "Portfolio polish, technical interviews, system design basics, open-source contributions, pricing and winning freelance clients",
+              "is_capstone": false,
+              "is_certification_prep": false
+            }
+          ],
+          "projects": [
+            {
+              "sort_order": 1,
+              "label": "Project 1",
+              "description": "Real-time chat or notification system with WebSockets.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 2,
+              "label": "Project 2",
+              "description": "Payment-enabled checkout using Paystack or Flutterwave, with webhooks.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 3,
+              "label": "Project 3",
+              "description": "CI/CD pipeline with automated tests and Docker deployment.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 4,
+              "label": "Capstone",
+              "description": "Multi-tenant SaaS application with subscriptions, admin analytics and live deployment.",
+              "is_capstone": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mobile",
+      "name": "Mobile Development",
+      "short_name": "Mobile Development",
+      "category": "software",
+      "icon": "smartphone",
+      "tagline": "Ship Android and iOS apps with Flutter and React Native.",
+      "tags": [
+        "Flutter",
+        "React Native",
+        "Dart"
+      ],
+      "tools_text": "Flutter SDK, Android Studio, VS Code, Node.js LTS and Expo (Expo Go on your phone). A physical Android phone is recommended, and a Play Console account ($25) when you publish.",
+      "certifications": [
+        "Meta React Native Specialization (Coursera)",
+        "Google UX Design Certificate",
+        "AWS Certified Developer – Associate"
+      ],
+      "sort_order": 4,
+      "is_featured": true,
+      "sample_seats_available": 7,
+      "five_questions": {
+        "need_to_know": "Dart and Flutter, JavaScript/TypeScript and React Native (Expo), mobile UI patterns, state management, API integration, local storage, testing, and store publishing.",
+        "able_to_do": "Design, build, test and publish cross-platform mobile apps in both major frameworks — consuming APIs, storing data locally, handling authentication and real-time sync, and shipping to the Play Store.",
+        "real_world_problem": "A business, church, school or startup that needs its service in customers’ pockets — the student delivers a working, published mobile app on both major frameworks.",
+        "proof_project": "A published Task Manager or E-Commerce app (Beginner) and a production-grade Fintech/HealthTech app with backend, real-time sync, 80%+ test coverage and CI/CD (Advanced) — in Flutter or React Native.",
+        "career_translation": "Employment: mobile developer (Flutter/React Native are the two most-demanded cross-platform skills). Entrepreneurship: build apps for clients or launch your own product. Further learning: Associate Android Developer, Meta React Native Specialization, backend tracks."
+      },
+      "levels": [
+        {
+          "kind": "Beginner",
+          "sort_order": 1,
+          "prerequisites": "Basic programming logic understanding. No mobile development experience required. JavaScript knowledge is NOT required — it is taught inside the course.",
+          "expectations": "Learn Dart + Flutter and JavaScript + React Native — the two most in-demand cross-platform stacks. Build beautiful apps for iOS and Android in both frameworks, and by the end publish a functional app to the Google Play Store.",
+          "modules": [
+            {
+              "sort_order": 1,
+              "name": "Dart Programming Fundamentals",
+              "description": "Variables, data types, control flow, functions, OOP in Dart, collections, null safety, async/await",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 2,
+              "name": "Flutter Widgets, Layouts & Navigation",
+              "description": "Flutter architecture, stateless vs stateful widgets, Material Design, Row, Column, Stack, ListView, GridView, navigation, multi-screen apps",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 3,
+              "name": "State Management, APIs & Local Storage",
+              "description": "setState, Provider, HTTP requests, JSON parsing, error handling, loading states, TextField, Form widget, validation, SharedPreferences, SQLite (sqflite)",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 4,
+              "name": "React Native Essentials with Expo",
+              "description": "JavaScript and TypeScript essentials for Dart developers, Expo setup and Expo Go, core components (View, Text, Image, StyleSheet), React Navigation, fetching API data, Flutter vs React Native — strengths and when to choose which",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 5,
+              "name": "App Publishing & Release",
+              "description": "App signing, Play Store Console, app icons, splash screens, release builds, store listing and review requirements",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 6,
+              "name": "Capstone: Task Manager or E-Commerce App",
+              "description": "Build a Task Manager or E-Commerce app in Flutter or React Native with full features, then publish it",
+              "is_capstone": true,
+              "is_certification_prep": false
+            }
+          ],
+          "projects": [
+            {
+              "sort_order": 1,
+              "label": "Project 1",
+              "description": "Personal Portfolio App with multiple screens.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 2,
+              "label": "Project 2",
+              "description": "Weather App consuming OpenWeatherMap API (built in Flutter, then rebuilt in React Native).",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 3,
+              "label": "Project 3",
+              "description": "Note-taking app with local SQLite storage.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 4,
+              "label": "Capstone",
+              "description": "Full-featured Task Management or Food Delivery App in Flutter or React Native with API integration, local storage, and published to Play Store.",
+              "is_capstone": true
+            }
+          ]
+        },
+        {
+          "kind": "Advanced",
+          "sort_order": 2,
+          "prerequisites": "Completion of the TFN Beginner Mobile Development level OR at least 1 published app OR 6+ months Flutter/React Native experience.",
+          "expectations": "Master advanced state management, backend integration, real-time features, and native platform bridges — in both Flutter and React Native. Build production-ready apps with clean architecture, automated testing, and CI/CD for mobile, and learn to choose the right framework for each project.",
+          "modules": [
+            {
+              "sort_order": 1,
+              "name": "Advanced Dart, Design Patterns & Clean Architecture",
+              "description": "Generics, extensions, mixins, SOLID principles, repository pattern, dependency injection (GetIt), layered design",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 2,
+              "name": "Advanced State Management & Firebase",
+              "description": "BLoC pattern (flutter_bloc), Riverpod, Firebase (Auth, Firestore, Cloud Functions), push notifications (FCM)",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 3,
+              "name": "React Native Advanced & Native Integration",
+              "description": "React Navigation in depth, Expo modules & EAS, native device APIs in React Native (camera, geolocation, biometrics), platform channels in Flutter, GraphQL & WebSockets, cross-framework architecture decisions",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 4,
+              "name": "Testing, Performance & CI/CD for Mobile",
+              "description": "Unit & widget testing, Jest for React Native, Flutter DevTools & React DevTools, Codemagic, GitHub Actions, EAS Build & Submit, beta distribution",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 5,
+              "name": "Capstone: Production-Grade Mobile App",
+              "description": "Build a production-grade fintech or health-tech app in Flutter or React Native with a full backend, real-time sync, comprehensive testing, CI/CD and store submission",
+              "is_capstone": true,
+              "is_certification_prep": false
+            }
+          ],
+          "projects": [
+            {
+              "sort_order": 1,
+              "label": "Project 1",
+              "description": "Chat app with Firebase real-time database and push notifications.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 2,
+              "label": "Project 2",
+              "description": "Fintech app with biometric auth and GraphQL backend (features built across Flutter and React Native).",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 3,
+              "label": "Capstone",
+              "description": "Full production-ready app in Flutter or React Native with clean architecture, 80%+ test coverage, CI/CD pipeline, and published to stores.",
+              "is_capstone": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "cloud",
+      "name": "Cloud & DevOps",
+      "short_name": "Cloud & DevOps",
+      "category": "infra",
+      "icon": "cloud",
+      "tagline": "Run apps on AWS that stay up when everyone shows up.",
+      "tags": [
+        "AWS",
+        "Docker",
+        "Kubernetes"
+      ],
+      "tools_text": "AWS CLI, Docker Desktop, Terraform, kubectl, Helm and an AWS Free Tier account (card for verification only).",
+      "certifications": [
+        "AWS Certified Cloud Practitioner",
+        "AWS Solutions Architect Associate",
+        "AWS DevOps Engineer Professional",
+        "Kubernetes CKA/CKAD",
+        "Terraform Associate"
+      ],
+      "sort_order": 5,
+      "is_featured": true,
+      "sample_seats_available": 18,
+      "five_questions": {
+        "need_to_know": "How cloud computing works (IaaS, PaaS, SaaS), core AWS services — compute, storage, networking, databases and IAM — plus containers, Infrastructure as Code, CI/CD, monitoring and cost control.",
+        "able_to_do": "Design, deploy, secure, automate and monitor real workloads on AWS: VPCs, EC2, RDS, S3, Docker, Kubernetes/EKS, Terraform and GitOps pipelines — with costs and security under control.",
+        "real_world_problem": "A business whose website crashes under traffic, loses data, or burns money on servers — the student migrates it to a scalable, monitored, cost-efficient cloud architecture.",
+        "proof_project": "A scalable, auto-healing WordPress deployment on AWS (Beginner) and an end-to-end DevOps pipeline for a fintech-style microservices app with security scanning and disaster recovery (Advanced).",
+        "career_translation": "Employment: cloud support engineer, DevOps associate, solutions architect path. Entrepreneurship: cloud migration and management services for SMEs. Further learning: AWS Solutions Architect Associate → Professional, CKA, Terraform Associate."
+      },
+      "levels": [
+        {
+          "kind": "Beginner",
+          "sort_order": 1,
+          "prerequisites": "Basic computer literacy. No prior IT experience required.",
+          "expectations": "Build foundational cloud knowledge using AWS. Deploy virtual servers, manage storage, and understand networking basics. By the end, you will deploy a static website on AWS and understand core cloud concepts.",
+          "modules": [
+            {
+              "sort_order": 1,
+              "name": "Linux & Command-Line Essentials",
+              "description": "Linux file system, users and permissions, package managers, SSH, shell basics, simple Bash scripts, working confidently in the terminal",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 2,
+              "name": "Introduction to Cloud Computing",
+              "description": "Cloud models (IaaS, PaaS, SaaS), AWS global infrastructure, shared responsibility model, setting up AWS Free Tier account",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 3,
+              "name": "AWS Core Services: Compute & Storage",
+              "description": "EC2 instances, AMIs, instance types, SSH/Session Manager, S3 buckets, object storage, EBS volumes, storage classes",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 4,
+              "name": "AWS Core Services: Networking",
+              "description": "VPC, subnets, route tables, internet gateways, security groups, NACLs, Elastic IPs",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 5,
+              "name": "AWS Core Services: Databases & IAM",
+              "description": "RDS (MySQL/PostgreSQL), DynamoDB basics, IAM users, groups, roles, policies, MFA, best practices",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 6,
+              "name": "Monitoring, Billing & IaC Basics",
+              "description": "CloudWatch, CloudTrail, AWS Budgets, Cost Explorer, CloudFormation basics, YAML templates",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 7,
+              "name": "Introduction to DevOps",
+              "description": "DevOps culture, CI/CD concepts, version control with Git, GitHub basics, branching strategies",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 8,
+              "name": "Docker Fundamentals",
+              "description": "Containerization concepts, Dockerfile, Docker Compose, container registries (ECR), running containers on EC2",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 9,
+              "name": "Capstone: Scalable Web Application on AWS",
+              "description": "Deploy a multi-tier web application on AWS using EC2, RDS, S3 and VPC, with load balancing, monitoring and a short architecture write-up",
+              "is_capstone": true,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 10,
+              "name": "Certification Prep: AWS Cloud Practitioner",
+              "description": "Exam domains review, mock tests, cost and security scenarios, exam strategy",
+              "is_capstone": false,
+              "is_certification_prep": true
+            }
+          ],
+          "projects": [
+            {
+              "sort_order": 1,
+              "label": "Project 1",
+              "description": "Deploy a static resume website on S3 with CloudFront.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 2,
+              "label": "Project 2",
+              "description": "Create a 3-tier VPC and launch a LAMP stack.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 3,
+              "label": "Project 3",
+              "description": "Set up automated billing alerts and IAM for a mock startup team.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 4,
+              "label": "Capstone",
+              "description": "Deploy a scalable WordPress blog with auto-scaling and RDS.",
+              "is_capstone": true
+            }
+          ]
+        },
+        {
+          "kind": "Advanced",
+          "sort_order": 2,
+          "prerequisites": "Completion of Beginner Cloud & DevOps OR AWS Cloud Practitioner certification OR equivalent hands-on AWS experience (6+ months).",
+          "expectations": "Master containerization, orchestration, CI/CD pipelines, and infrastructure automation. You will architect production-grade systems, implement GitOps workflows, and prepare for professional DevOps and Solutions Architect roles.",
+          "modules": [
+            {
+              "sort_order": 1,
+              "name": "Advanced AWS Architecture",
+              "description": "Multi-region architectures, disaster recovery, AWS Well-Architected Framework, cost optimization, advanced VPC design",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 2,
+              "name": "Kubernetes (EKS)",
+              "description": "K8s architecture, pods, deployments, services, ingress, configmaps, secrets, Helm charts, EKS cluster management",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 3,
+              "name": "Infrastructure as Code: Terraform",
+              "description": "HCL syntax, state management, modules, remote backends, workspaces, Terraform Cloud, multi-provider setups",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 4,
+              "name": "CI/CD Pipelines & GitOps",
+              "description": "GitHub Actions, AWS CodePipeline, Jenkins, blue-green deployments, ArgoCD, Flux, GitOps principles",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 5,
+              "name": "Monitoring, Security & Observability",
+              "description": "Prometheus, Grafana, container scanning (Trivy), secrets management (Vault), DevSecOps practices",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 6,
+              "name": "Capstone: Microservices on EKS",
+              "description": "Design and deploy a microservices architecture on EKS with full CI/CD, monitoring and auto-scaling",
+              "is_capstone": true,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 7,
+              "name": "Certification Prep: Solutions Architect Associate",
+              "description": "Mock exams, hands-on labs, exam strategy and review",
+              "is_capstone": false,
+              "is_certification_prep": true
+            }
+          ],
+          "projects": [
+            {
+              "sort_order": 1,
+              "label": "Project 1",
+              "description": "Containerize a Node.js application and deploy to EKS with Helm.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 2,
+              "label": "Project 2",
+              "description": "Build a Terraform module library for reusable AWS infrastructure.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 3,
+              "label": "Project 3",
+              "description": "Create a GitOps pipeline with ArgoCD for automated deployments.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 4,
+              "label": "Capstone",
+              "description": "End-to-end DevOps pipeline for a fintech-like application with security scanning, multi-env deployment, and disaster recovery.",
+              "is_capstone": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "cyber",
+      "name": "Cybersecurity",
+      "short_name": "Cybersecurity",
+      "category": "infra",
+      "icon": "shield-check",
+      "tagline": "Find the weak spots before attackers do.",
+      "tags": [
+        "Ethical hacking",
+        "SOC",
+        "Cloud security"
+      ],
+      "tools_text": "VirtualBox or VMware, Kali Linux VM, Wireshark, Nmap and Burp Suite Community Edition. A signed Ethical Use Agreement is required.",
+      "certifications": [
+        "CompTIA Security+",
+        "CompTIA CySA+",
+        "Certified Ethical Hacker (CEH)",
+        "(ISC)² SSCP",
+        "AWS Certified Security – Specialty"
+      ],
+      "sort_order": 6,
+      "is_featured": true,
+      "sample_seats_available": 11,
+      "five_questions": {
+        "need_to_know": "Security fundamentals (CIA triad, threats, vulnerabilities), networking for security, operating systems, cryptography basics, attacker techniques, defensive operations, governance and Nigerian/international cyber law.",
+        "able_to_do": "Harden systems and networks, analyse threats and logs, run authorised vulnerability assessments and penetration tests, respond to incidents, and write professional security reports.",
+        "real_world_problem": "A business losing money or trust to fraud, breaches and weak security — the student finds the holes before criminals do, fixes them, and builds a security culture.",
+        "proof_project": "A full vulnerability assessment and hardening of a small-business environment (Beginner) and an authorised end-to-end penetration test with a professional report and remediation plan (Advanced).",
+        "career_translation": "Employment: SOC analyst, security analyst, junior penetration tester. Entrepreneurship: security audits and awareness training for SMEs. Further learning: Security+, CySA+, CEH, then OSCP and specialisations."
+      },
+      "levels": [
+        {
+          "kind": "Beginner",
+          "sort_order": 1,
+          "prerequisites": "Basic IT knowledge (operating systems, networks). No security experience required. A curious mindset and ethical standards are essential.",
+          "expectations": "Build a solid foundation in cybersecurity principles, network security, and threat awareness. Learn to identify vulnerabilities, secure systems, and understand attacker methodologies. Prepare for entry-level SOC analyst or security technician roles.",
+          "modules": [
+            {
+              "sort_order": 1,
+              "name": "Cybersecurity Fundamentals & Networking",
+              "description": "CIA triad, security governance, risk management, compliance (GDPR, NDPR) and the Nigerian Cybercrimes Act, TCP/IP, OSI model, subnetting, DNS, firewalls, IDS/IPS, Wireshark",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 2,
+              "name": "Operating System Security & Threats",
+              "description": "Windows security (AD, Group Policy), Linux hardening, patch management, malware types, social engineering, phishing, DDoS, OWASP Top 10 basics",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 3,
+              "name": "Identity, Access Management & Cryptography",
+              "description": "Authentication methods, MFA, RBAC, SSO concepts, symmetric/asymmetric encryption, hashing, PKI, SSL/TLS, certificate management",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 4,
+              "name": "Security Operations & Assessment",
+              "description": "SOC operations, SIEM basics (Splunk, Wazuh), log analysis, incident response lifecycle, vulnerability assessment, penetration testing lifecycle, CTF exercises",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 5,
+              "name": "Capstone: Security Assessment",
+              "description": "Hands-on labs, network security audit, Linux hardening, phishing simulation and a vulnerability assessment report",
+              "is_capstone": true,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 6,
+              "name": "Certification Prep: CompTIA Security+",
+              "description": "Exam domains review, mock tests, exam strategy",
+              "is_capstone": false,
+              "is_certification_prep": true
+            }
+          ],
+          "projects": [
+            {
+              "sort_order": 1,
+              "label": "Project 1",
+              "description": "Network security audit of a mock corporate network using Wireshark and Nmap.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 2,
+              "label": "Project 2",
+              "description": "Harden a Linux server against CIS benchmarks.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 3,
+              "label": "Project 3",
+              "description": "Phishing awareness campaign simulation.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 4,
+              "label": "Capstone",
+              "description": "Complete security assessment (network + web app + policy) with executive summary, technical findings, and remediation roadmap.",
+              "is_capstone": true
+            }
+          ]
+        },
+        {
+          "kind": "Advanced",
+          "sort_order": 2,
+          "prerequisites": "Completion of Beginner Cybersecurity OR CompTIA Security+ certified OR 6+ months in IT/security role.",
+          "expectations": "Master offensive security, advanced defense strategies, cloud security, and enterprise security architecture. Prepare for ethical hacking, advanced SOC analyst, and security engineering roles.",
+          "modules": [
+            {
+              "sort_order": 1,
+              "name": "Advanced Penetration Testing & Network Security",
+              "description": "Web app exploitation (SQLi, XSS, CSRF, RCE), privilege escalation, lateral movement, network segmentation, zero-trust architecture, threat hunting",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 2,
+              "name": "Malware Analysis, Cloud Security & SIEM",
+              "description": "Static/dynamic analysis, sandboxing, YARA rules, AWS/Azure security architecture, container security, Splunk advanced queries, SOAR, threat intelligence",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 3,
+              "name": "DevSecOps, Forensics & Governance",
+              "description": "Secure SDLC, SAST/DAST, container scanning, secrets management, disk/memory forensics (Volatility), incident command, enterprise security architecture, GRC",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 4,
+              "name": "Capstone: Red Team vs Blue Team",
+              "description": "A full web application penetration test, a red team versus blue team exercise, and an enterprise security assessment with a board presentation",
+              "is_capstone": true,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 5,
+              "name": "Certification Prep: CEH & SSCP",
+              "description": "Exam domains review, mock tests, exam strategy",
+              "is_capstone": false,
+              "is_certification_prep": true
+            }
+          ],
+          "projects": [
+            {
+              "sort_order": 1,
+              "label": "Project 1",
+              "description": "Full web application penetration test with detailed exploitation and remediation report.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 2,
+              "label": "Project 2",
+              "description": "Design a zero-trust network architecture for a hybrid cloud enterprise.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 3,
+              "label": "Capstone",
+              "description": "End-to-end red team exercise with full kill chain, blue team detection analysis, and executive board presentation.",
+              "is_capstone": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "network",
+      "name": "Network Engineering",
+      "short_name": "Network Engineering",
+      "category": "infra",
+      "icon": "network",
+      "tagline": "Design, secure and fix real networks.",
+      "tags": [
+        "Routing",
+        "Switching",
+        "Network security"
+      ],
+      "tools_text": "Cisco Packet Tracer (free via Cisco Networking Academy), Wireshark, Draw.io and a Cisco NetAcad account. GNS3 is optional.",
+      "certifications": [
+        "Cisco Certified Support Technician (CCST) Networking",
+        "CompTIA Network+ (N10-009)",
+        "Cisco CCNA 200-301"
+      ],
+      "sort_order": 7,
+      "is_featured": false,
+      "sample_seats_available": 16,
+      "five_questions": {
+        "need_to_know": "How networks work end-to-end: devices, cabling, the OSI/TCP-IP models, IP addressing and subnetting, switching and routing, wireless, network security, monitoring and troubleshooting.",
+        "able_to_do": "Design, build, secure and troubleshoot small-business networks: configure switches, routers and access points, produce addressing plans and documentation, and diagnose faults methodically.",
+        "real_world_problem": "A school, office or SME with a slow, flat, insecure network and no documentation — the student designs and demonstrates a segmented, secure, fully documented replacement.",
+        "proof_project": "A complete simulated network for a 3-building school or SME — VLANs, VLSM addressing, routing, secure wireless, ACLs and monitoring — built in Packet Tracer, documented and defended.",
+        "career_translation": "Employment: network support technician, NOC analyst, IT infrastructure roles. Entrepreneurship: network installation and support services for schools, offices and cybercafés. Further learning: CompTIA Network+, CCST, then CCNA."
+      },
+      "levels": [
+        {
+          "kind": "Single course",
+          "sort_order": 1,
+          "prerequisites": "Basic computer literacy (installing software, using files and folders). No prior networking or programming experience required.",
+          "expectations": "Understand how networks really work — from the cable to the cloud. You will design, build, secure and troubleshoot small-business networks in hands-on simulations, master IP addressing and subnetting, and finish ready for entry-level networking roles and the CompTIA Network+ / CCST certifications.",
+          "modules": [
+            {
+              "sort_order": 1,
+              "name": "Networking Foundations & Models",
+              "description": "Network types (LAN, WAN, MAN), topologies, network devices (routers, switches, access points, firewalls, modems), OSI & TCP/IP models, encapsulation, cables & media (copper, fibre), Ethernet standards",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 2,
+              "name": "IP Addressing, Subnetting & Network Services",
+              "description": "IPv4 addressing, subnet masks, network/broadcast addresses, VLSM subnetting practice, IPv6 basics, private vs public addressing, NAT, DHCP, DNS, ARP, ICMP",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 3,
+              "name": "Switching & Routing",
+              "description": "Switch operation, MAC tables, VLANs, trunking (802.1Q), inter-VLAN routing, STP basics, port security, static routing, default routes, dynamic routing with OSPF, router-on-a-stick",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 4,
+              "name": "Wireless & Network Security",
+              "description": "Wireless standards (802.11 a/b/g/n/ac/ax), WPA2/WPA3, SOHO network setup, wireless channels & coverage, common attacks (spoofing, DoS, rogue APs), ACLs, firewall concepts, VPN basics, AAA & password policy, physical security",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 5,
+              "name": "Monitoring, Troubleshooting & Modern Networks",
+              "description": "Structured troubleshooting method, ping/traceroute/ipconfig toolkit, Wireshark packet capture & analysis, Syslog & SNMP basics, WAN/ISP technologies (fibre, LTE, VSAT), cloud networking concepts, SDN & virtualisation intro",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 6,
+              "name": "Capstone: Network Design Project",
+              "description": "Complete a network design project, apply documentation standards, and present and defend your design",
+              "is_capstone": true,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 7,
+              "name": "Certification Prep & Career Pathways",
+              "description": "CompTIA Network+ and CCST Networking exam preparation, timed mock exams, career pathways in networking",
+              "is_capstone": false,
+              "is_certification_prep": true
+            }
+          ],
+          "projects": [
+            {
+              "sort_order": 1,
+              "label": "Project 1",
+              "description": "Subnetting & VLSM workbook solving real allocation scenarios.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 2,
+              "label": "Project 2",
+              "description": "Multi-site routed network with VLANs built in Packet Tracer.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 3,
+              "label": "Project 3",
+              "description": "Network security policy with ACLs, wireless hardening and monitoring.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 4,
+              "label": "Capstone",
+              "description": "Complete network design and working simulation for a 3-building school or SME — addressing plan, VLANs, routing, wireless, security, monitoring and full documentation.  (see the Weekly Project Schedule).",
+              "is_capstone": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "itsupport",
+      "name": "IT Support",
+      "short_name": "IT Support",
+      "category": "infra",
+      "icon": "headset",
+      "tagline": "Be the person every organisation relies on when technology breaks.",
+      "tags": [
+        "Hardware",
+        "Troubleshooting",
+        "Microsoft 365"
+      ],
+      "tools_text": "VirtualBox or VMware, Windows and Linux ISO images, Cisco Packet Tracer, Wireshark, a Microsoft 365 or Google Workspace trial account, and a free ticketing tool such as Freshdesk or osTicket.",
+      "certifications": [
+        "CompTIA A+ (Core 1 and Core 2)",
+        "Google IT Support Professional Certificate",
+        "ITIL 4 Foundation",
+        "Microsoft 365 Fundamentals (MS-900)"
+      ],
+      "sort_order": 8,
+      "is_featured": false,
+      "sample_seats_available": 6,
+      "five_questions": {
+        "need_to_know": "How computers, operating systems, peripherals and networks work; structured troubleshooting; user and device management; Microsoft 365 and Google Workspace administration; security hygiene; and help-desk practice with ITIL basics.",
+        "able_to_do": "Assemble and configure computers, install and troubleshoot software, fix common network and printer faults, manage users and permissions, support remote users, handle tickets professionally and document every fix.",
+        "real_world_problem": "An office where computers keep failing, Wi-Fi is unreliable, passwords lock people out and nobody tracks issues. The student sets up a reliable, secure and documented IT environment.",
+        "proof_project": "A fully documented small-office IT setup: workstations, user accounts, network, backups, a help-desk ticket process and a troubleshooting knowledge base.",
+        "career_translation": "Employment: IT support specialist, help-desk technician, desktop support officer, systems support associate. Entrepreneurship: managed IT support for homes and small businesses, device setup and repair. Further learning: Network Engineering, Cloud & DevOps or Cybersecurity."
+      },
+      "levels": [
+        {
+          "kind": "Single course",
+          "sort_order": 1,
+          "prerequisites": "Basic computer literacy. No prior IT experience required.",
+          "expectations": "Become the person organisations rely on when technology breaks. You will assemble and troubleshoot computers, manage operating systems and users, support networks and cloud tools, and work a help desk professionally.",
+          "modules": [
+            {
+              "sort_order": 1,
+              "name": "IT Fundamentals & Computer Hardware",
+              "description": "Computer components, assembling and upgrading a PC, peripherals, mobile devices, power and UPS, safe handling, reading specifications, BIOS and UEFI",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 2,
+              "name": "Operating Systems: Windows, Linux & macOS",
+              "description": "Installation and imaging, file systems, user and group management, permissions, command-line basics, updates, drivers, system tools, virtual machines",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 3,
+              "name": "Networking for Support Technicians",
+              "description": "TCP/IP, IP addressing, DHCP and DNS, Wi-Fi setup and troubleshooting, routers and switches, cabling basics, VPNs, ping, ipconfig and traceroute",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 4,
+              "name": "Troubleshooting Methodology & Common Faults",
+              "description": "Structured troubleshooting, diagnosing boot, performance, software, printer and peripheral problems, malware removal, data recovery, backups, documenting fixes",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 5,
+              "name": "Microsoft 365 & Google Workspace Administration",
+              "description": "Creating and managing accounts, password resets, multi-factor authentication, email and calendar setup, shared drives and permissions, licensing, mobile device management basics, onboarding and offboarding",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 6,
+              "name": "Security Basics & Cloud Essentials",
+              "description": "Malware and phishing awareness, endpoint protection, encryption, backup strategies, cloud storage and SaaS basics, remote desktop tools, access control, data protection and privacy (NDPR)",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 7,
+              "name": "Help Desk Practice, ITIL & Customer Service",
+              "description": "Ticketing systems, incidents versus requests, prioritisation and SLAs, ITIL 4 basics, communication skills, handling difficult users, remote support, knowledge-base writing, escalation",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 8,
+              "name": "Capstone: Small-Office IT Setup",
+              "description": "Plan, build and document an IT environment with workstations, users, network, backups and a help-desk process, then present your handover",
+              "is_capstone": true,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 9,
+              "name": "Certification Prep: CompTIA A+ & Google IT Support",
+              "description": "Exam domains review, performance-based practice, mock tests, exam strategy",
+              "is_capstone": false,
+              "is_certification_prep": true
+            }
+          ],
+          "projects": [
+            {
+              "sort_order": 1,
+              "label": "Project 1",
+              "description": "Build, test and document a PC, with a hardware inventory and test log.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 2,
+              "label": "Project 2",
+              "description": "Design and configure a small network with Wi-Fi, DHCP and DNS in a simulator, and document it.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 3,
+              "label": "Project 3",
+              "description": "Set up a Microsoft 365 or Google Workspace tenant with users, groups, MFA and an onboarding checklist.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 4,
+              "label": "Capstone",
+              "description": "Complete small-office IT setup with a ticketing process and knowledge base.",
+              "is_capstone": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "data",
+      "name": "Data Analytics & BI",
+      "short_name": "Data Analytics",
+      "category": "data",
+      "icon": "bar-chart-3",
+      "tagline": "Turn messy data into decisions people act on.",
+      "tags": [
+        "SQL",
+        "Power BI",
+        "Python"
+      ],
+      "tools_text": "Excel, Power BI Desktop (Windows), Tableau Public, Python/Anaconda, PostgreSQL, and Kaggle and Google Colab accounts.",
+      "certifications": [
+        "Google Data Analytics Certificate",
+        "Microsoft Power BI Data Analyst (PL-300)",
+        "Tableau Desktop Specialist",
+        "AWS Certified Data Engineer – Associate",
+        "Microsoft Azure Data Scientist Associate (DP-100)"
+      ],
+      "sort_order": 9,
+      "is_featured": true,
+      "sample_seats_available": 21,
+      "five_questions": {
+        "need_to_know": "Data fundamentals, Excel, SQL, Power BI and Tableau, Python for analysis (pandas), statistics that matter, data cleaning, visualisation and the basics of data engineering and storytelling.",
+        "able_to_do": "Take messy real-world data, clean it, analyse it, and turn it into dashboards, reports and recommendations a decision-maker actually uses.",
+        "real_world_problem": "A business guessing instead of knowing — sales, customers, inventory, campaigns. The student replaces opinion with evidence: dashboards that answer “what is happening and why”.",
+        "proof_project": "A sales-performance analysis with an interactive Power BI dashboard (Beginner) and an end-to-end analytics pipeline — SQL + Python + executive dashboard with data-driven recommendations (Advanced).",
+        "career_translation": "Employment: data analyst, BI analyst — among the fastest-growing roles in Nigeria and globally. Entrepreneurship: analytics and dashboard services for SMEs. Further learning: data engineering, data science, PL-300 certification."
+      },
+      "levels": [
+        {
+          "kind": "Beginner",
+          "sort_order": 1,
+          "prerequisites": "Basic math and Excel knowledge. No programming or statistics background required.",
+          "expectations": "Learn to clean, analyze, and visualize data to drive business decisions. Master Excel, SQL, Python, and BI tools. Build a portfolio of dashboards and analytical reports.",
+          "modules": [
+            {
+              "sort_order": 1,
+              "name": "Data Analytics Fundamentals & Excel",
+              "description": "Data lifecycle, analytical thinking, KPIs, advanced Excel formulas, pivot tables, VLOOKUP/XLOOKUP, Power Query basics",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 2,
+              "name": "SQL for Data Analysis",
+              "description": "SELECT, WHERE, JOINs, GROUP BY, HAVING, subqueries, window functions, CTEs, data cleaning with SQL",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 3,
+              "name": "Python for Data Analysis & Statistics",
+              "description": "Pandas, NumPy basics, data cleaning, handling missing data, descriptive statistics, probability, hypothesis testing, correlation, A/B testing",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 4,
+              "name": "Data Visualization with Power BI & Tableau",
+              "description": "Visualization best practices, Power BI (data import, modeling, DAX, dashboards), Tableau (worksheets, calculated fields, dashboards, stories)",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 5,
+              "name": "Capstone: SME Analytics Project",
+              "description": "End-to-end analytics project for a Nigerian SME: SQL database, Python analysis and an executive dashboard",
+              "is_capstone": true,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 6,
+              "name": "Certification Prep: Google Data Analytics",
+              "description": "Course review, practice assessments, exam strategy",
+              "is_capstone": false,
+              "is_certification_prep": true
+            }
+          ],
+          "projects": [
+            {
+              "sort_order": 1,
+              "label": "Project 1",
+              "description": "Sales performance dashboard in Excel with interactive slicers.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 2,
+              "label": "Project 2",
+              "description": "Customer segmentation analysis using SQL on a retail database.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 3,
+              "label": "Project 3",
+              "description": "E-Commerce data cleaning and analysis with Python Pandas.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 4,
+              "label": "Capstone",
+              "description": "Comprehensive business intelligence solution for a Nigerian SME dataset with SQL database, Python analysis, and executive dashboard in Power BI.",
+              "is_capstone": true
+            }
+          ]
+        },
+        {
+          "kind": "Advanced",
+          "sort_order": 2,
+          "prerequisites": "Completion of Beginner Data Analytics OR equivalent experience with SQL, Python Pandas, and at least one BI tool.",
+          "expectations": "Master advanced analytics, predictive modeling, big data technologies, and enterprise BI architecture. Build machine learning models, automate data pipelines, and design self-service analytics platforms.",
+          "modules": [
+            {
+              "sort_order": 1,
+              "name": "Advanced SQL, Data Engineering & Python",
+              "description": "Complex window functions, recursive CTEs, query optimization, Apache Airflow, web scraping, API ingestion, data quality frameworks",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 2,
+              "name": "Predictive Analytics & Machine Learning",
+              "description": "Multiple regression, logistic regression, time series (ARIMA, Prophet), clustering, decision trees, Scikit-learn pipeline, feature engineering, model evaluation",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 3,
+              "name": "Advanced BI, Big Data & Cloud Analytics",
+              "description": "Advanced DAX, Tableau Server/Cloud, Apache Spark (PySpark), cloud warehouses (Snowflake, BigQuery), dbt, data lake concepts",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 4,
+              "name": "Capstone: Analytics Platform",
+              "description": "Design an end-to-end analytics platform with an automated data pipeline, predictive models and executive dashboards",
+              "is_capstone": true,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 5,
+              "name": "Certification Prep: PL-300 & Tableau Specialist",
+              "description": "Exam domains review, practice tests, exam strategy",
+              "is_capstone": false,
+              "is_certification_prep": true
+            }
+          ],
+          "projects": [
+            {
+              "sort_order": 1,
+              "label": "Project 1",
+              "description": "Automated data pipeline with Airflow extracting from APIs, transforming, and loading to warehouse.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 2,
+              "label": "Project 2",
+              "description": "Customer churn prediction model with Python and deployed insights dashboard.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 3,
+              "label": "Capstone",
+              "description": "Full analytics platform for a retail/e-commerce company with data pipeline, predictive models, executive dashboards, and strategic recommendations.",
+              "is_capstone": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ai",
+      "name": "Prompt Engineering & AI Automation",
+      "short_name": "Prompt Engineering & AI",
+      "category": "data",
+      "icon": "bot",
+      "tagline": "Put AI to work in your studies, job or business. No coding needed.",
+      "tags": [
+        "AI assistants",
+        "Prompting",
+        "Automation"
+      ],
+      "tools_text": "Accounts on at least two AI assistants (ChatGPT, Gemini, Claude or Copilot; free tiers are fine), Canva (free) and a free Zapier or Make account. No programming tools needed.",
+      "certifications": [
+        "Google AI Essentials",
+        "Microsoft Certified: Azure AI Fundamentals (AI-900)",
+        "AWS Certified AI Practitioner (AIF-C01)"
+      ],
+      "sort_order": 10,
+      "is_featured": false,
+      "sample_seats_available": 13,
+      "five_questions": {
+        "need_to_know": "What AI is (in plain language), the major AI assistants and tools, practical prompting, using AI for work, business, teaching, learning and home, simple no-code automation, and responsible/safe AI use.",
+        "able_to_do": "Use AI confidently for documents, planning, marketing, teaching, learning and home management; build personal prompt libraries; set up simple automations; verify AI output and stay safe from scams and misuse.",
+        "real_world_problem": "The hours every professional, teacher, parent or entrepreneur loses to repetitive writing, planning and admin — the student reclaims that time and raises quality with AI workflows.",
+        "proof_project": "My AI Transformation Project: a complete AI-assisted workflow for one real area of the student’s life or work — demonstrated live with a prompt library and measured time savings.",
+        "career_translation": "Employment: AI-literate staff outperform peers in any role — administration, teaching, management. Entrepreneurship: run a leaner business or offer AI-assistance services. Further learning: data, digital marketing or advanced automation paths."
+      },
+      "levels": [
+        {
+          "kind": "Single course",
+          "sort_order": 1,
+          "prerequisites": "Basic smartphone or computer skills (browsing, email, WhatsApp). No programming, mathematics or technical background required. This course is built for lecturers, teachers, students, home managers, CEOs, entrepreneurs and anyone who wants AI working for them.",
+          "expectations": "Learn to use AI confidently and safely in business, education, home and everyday life. You will master practical prompting, use AI for documents, planning, marketing, teaching, learning and home management, set up simple no-code automations, and leave with a personal AI workflow that saves you real hours every week. We use AI tools — we do not build language models.",
+          "modules": [
+            {
+              "sort_order": 1,
+              "name": "AI in Everyday Life: Foundations for Everyone",
+              "description": "What AI is in plain language; where AI already runs your day (search, maps, banking, recommendations); the major assistants (ChatGPT, Gemini, Claude, Copilot, Meta AI); free vs paid tools; setting up accounts safely; what AI can and cannot do; myths, fears and honest limits",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 2,
+              "name": "Talking to AI: Practical Prompting Skills",
+              "description": "Asking clear questions; giving context and examples; role prompting; iterating and refining; prompt formulas for everyday tasks; voice and image inputs; fact-checking AI answers; avoiding hallucination traps",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 3,
+              "name": "AI for Work & Business",
+              "description": "Emails, letters and documents; reports, proposals and meeting minutes; spreadsheets and budgets; presentations; marketing content and social media; customer service replies; business planning and entrepreneurship; AI for CEOs and managers — summarisation and decision support",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 4,
+              "name": "AI for Teaching, Learning & Personal Growth",
+              "description": "For lecturers and teachers: lesson plans, quizzes, marking rubrics, differentiated materials. For students: study plans, revision aids, exam practice. Research assistance and citation caution; language learning; CVs, cover letters and interview preparation; personal development plans",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 5,
+              "name": "AI at Home & in Daily Life",
+              "description": "Meal planning and family budgets; travel planning; health and fitness information (and its limits); supporting children’s learning safely; creative projects — stories, images, music and videos; daily planning and smart routines",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 6,
+              "name": "Everyday Automation, Safety & Responsible AI",
+              "description": "What automation is (no coding); simple automations with Zapier or Make; calendar, email and reminder automation; AI bias and misinformation; privacy and personal data; scams, deepfakes and verification; Nigeria’s NDPA in plain terms; when NOT to use AI",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 7,
+              "name": "Capstone: Your AI Transformation Project",
+              "description": "Choose one real area of your life or work; design, build and demonstrate a complete AI-assisted workflow; measure the before/after difference; present your results",
+              "is_capstone": true,
+              "is_certification_prep": false
+            }
+          ],
+          "projects": [
+            {
+              "sort_order": 1,
+              "label": "Project 1",
+              "description": "Personal prompt library (25+ prompts refined for your real tasks).",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 2,
+              "label": "Project 2",
+              "description": "One-week content & customer-response pack for a real or mock business.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 3,
+              "label": "Project 3",
+              "description": "Family/home AI assistant kit — three working helpers for home life.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 4,
+              "label": "Capstone",
+              "description": "My AI Transformation Project — a complete AI-assisted workflow for one real area of your life or work, demonstrated live with measured time savings.  (see the Weekly Project Schedule).",
+              "is_capstone": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "marketing",
+      "name": "Digital Marketing",
+      "short_name": "Digital Marketing",
+      "category": "creative",
+      "icon": "megaphone",
+      "tagline": "Grow brands with content, ads and the numbers behind them.",
+      "tags": [
+        "SEO",
+        "Paid ads",
+        "Analytics"
+      ],
+      "tools_text": "Canva, CapCut, Meta Business Suite, Google Ads Editor and Mailchimp. A smartphone with a good camera.",
+      "certifications": [
+        "Google Digital Marketing & E-commerce Certificate",
+        "Google Analytics Certification (GA4)",
+        "Google Ads Certifications (Search, Display, Video)",
+        "Meta Digital Marketing Associate",
+        "HubSpot Content Marketing Certification"
+      ],
+      "sort_order": 11,
+      "is_featured": true,
+      "sample_seats_available": 10,
+      "five_questions": {
+        "need_to_know": "Branding and positioning, content marketing, social media strategy, SEO, paid advertising (Meta/Google), email marketing, analytics, and campaign planning with real budgets.",
+        "able_to_do": "Build a brand from strategy to visuals, run content calendars, launch and optimise paid campaigns, rank content on search, grow email lists, and prove ROI with analytics.",
+        "real_world_problem": "A good business nobody has heard of — the student builds its brand, fills its funnel with customers, and proves the marketing spend paid for itself.",
+        "proof_project": "A complete brand kit and 30-day content engine for a real or mock business (Beginner) and a full multi-channel campaign with paid ads, SEO and measured ROI (Advanced).",
+        "career_translation": "Employment: digital marketer, social media manager, brand strategist. Entrepreneurship: marketing agency or freelance services; market your own business. Further learning: Google/Meta/HubSpot certifications, growth marketing."
+      },
+      "levels": [
+        {
+          "kind": "Beginner",
+          "sort_order": 1,
+          "prerequisites": "Basic social media usage. Creativity and communication skills. No marketing background required.",
+          "expectations": "Master the fundamentals of digital marketing, brand building, and online customer acquisition. Learn to run campaigns on Google, Meta, and LinkedIn, create content strategies, and measure results.",
+          "modules": [
+            {
+              "sort_order": 1,
+              "name": "Digital Marketing Fundamentals & Brand Strategy",
+              "description": "Marketing funnel, customer journey, digital channels, brand positioning, value proposition, target audience, brand voice, visual identity, storytelling",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 2,
+              "name": "Content Creation, Social Media & SEO",
+              "description": "Content types, blog writing, social media copy, Canva, CapCut, platform strategy (Instagram, TikTok, LinkedIn, Facebook), keyword research, on-page SEO, Google Search Console",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 3,
+              "name": "Paid Advertising & Email Marketing",
+              "description": "Google Ads basics (Search, Display), Meta Ads (Facebook/Instagram), campaign structure, bidding, targeting, list building, segmentation, Mailchimp/Brevo, email automation",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 4,
+              "name": "Analytics & Conversion Tracking",
+              "description": "Google Analytics 4, event tracking, conversion tracking, UTM parameters",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 5,
+              "name": "Capstone: 30-Day Campaign",
+              "description": "Create and run a 30-day digital marketing campaign with strategy, content, ads and an analytics report",
+              "is_capstone": true,
+              "is_certification_prep": false
+            }
+          ],
+          "projects": [
+            {
+              "sort_order": 1,
+              "label": "Project 1",
+              "description": "Brand identity package for a Nigerian startup.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 2,
+              "label": "Project 2",
+              "description": "30-day social media content calendar with designed posts.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 3,
+              "label": "Project 3",
+              "description": "SEO-optimized blog post with keyword research.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 4,
+              "label": "Capstone",
+              "description": "Complete digital marketing campaign for a real client or mock business with strategy deck, content assets, ad campaigns, and performance report.",
+              "is_capstone": true
+            }
+          ]
+        },
+        {
+          "kind": "Advanced",
+          "sort_order": 2,
+          "prerequisites": "Completion of Beginner Digital Marketing OR six or more months running campaigns OR experience managing a real ad budget.",
+          "expectations": "Master advanced marketing strategy, marketing automation, growth hacking, e-commerce optimization, and marketing analytics. Learn to lead marketing teams and drive scalable growth.",
+          "modules": [
+            {
+              "sort_order": 1,
+              "name": "Advanced Strategy, SEO & Content",
+              "description": "Integrated marketing communications, competitive positioning, technical SEO audit, schema markup, Core Web Vitals, content clusters, programmatic SEO",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 2,
+              "name": "Advanced Paid Media, Automation & E-commerce",
+              "description": "Performance Max, Shopping, YouTube Ads, LinkedIn Ads, TikTok Ads, HubSpot/Salesforce, lead scoring, nurture sequences, Shopify/WooCommerce optimization, CRO",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 3,
+              "name": "Growth Hacking, Analytics & Leadership",
+              "description": "AARRR, pirate metrics, viral loops, referral programs, community-led growth, advanced GA4, Looker Studio, BigQuery, attribution modeling, team structure, budget allocation",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 4,
+              "name": "Capstone: Scale-Up Growth Campaign",
+              "description": "Build a growth strategy for a scale-up, run a final campaign with a simulated budget, and present it in a board-style review",
+              "is_capstone": true,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 5,
+              "name": "Certification Prep: Google Ads",
+              "description": "Advanced Google Ads certification preparation, practice tests, review",
+              "is_capstone": false,
+              "is_certification_prep": true
+            }
+          ],
+          "projects": [
+            {
+              "sort_order": 1,
+              "label": "Project 1",
+              "description": "Technical SEO audit and remediation plan for an e-commerce site.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 2,
+              "label": "Project 2",
+              "description": "Multi-channel ad campaign with attribution analysis.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 3,
+              "label": "Project 3",
+              "description": "Marketing automation workflow with lead scoring.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 4,
+              "label": "Capstone",
+              "description": "Comprehensive marketing strategy for a Nigerian tech scale-up entering 2 new markets, with channel strategy, budget, team structure, and 12-month forecast.",
+              "is_capstone": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "social",
+      "name": "Social Media Management",
+      "short_name": "Social Media Management",
+      "category": "creative",
+      "icon": "share-2",
+      "tagline": "Grow communities and customers for brands on every platform.",
+      "tags": [
+        "Content strategy",
+        "Community",
+        "Analytics"
+      ],
+      "tools_text": "Canva, CapCut, Meta Business Suite, Buffer or Later (free tiers), Google Analytics, and a smartphone with a good camera and the main social apps installed.",
+      "certifications": [
+        "Meta Social Media Marketing Professional Certificate",
+        "HubSpot Social Media Marketing Certification",
+        "Hootsuite Platform Certification"
+      ],
+      "sort_order": 12,
+      "is_featured": false,
+      "sample_seats_available": 19,
+      "five_questions": {
+        "need_to_know": "How social platforms work, content strategy, copywriting and visual content, community management, scheduling and analytics, paid social basics, influencer collaboration, social listening and crisis handling.",
+        "able_to_do": "Plan and run social media for a brand: build a strategy and content calendar, create and schedule content, grow and engage a community, run basic paid campaigns and report on performance.",
+        "real_world_problem": "A business posting at random with little engagement or sales from social media. The student builds a consistent, data-led presence that grows followers and leads.",
+        "proof_project": "A managed social media campaign for a real or simulated brand: strategy, content calendar, published content, community playbook and an analytics report.",
+        "career_translation": "Employment: social media manager, community manager, content creator, social media strategist. Entrepreneurship: a social media management agency or freelance service for SMEs. Further learning: Digital Marketing, Branding & Communications or Video Editing."
+      },
+      "levels": [
+        {
+          "kind": "Single course",
+          "sort_order": 1,
+          "prerequisites": "Active use of social media. Creativity and communication skills. No marketing background required.",
+          "expectations": "Learn to manage social media professionally. You will build strategies, create content, manage communities, run paid campaigns and report results, finishing with a month-long campaign for a brand.",
+          "modules": [
+            {
+              "sort_order": 1,
+              "name": "Social Media Landscape & Strategy",
+              "description": "Platform comparison (Instagram, TikTok, Facebook, LinkedIn, X, YouTube, WhatsApp Channels), audience research, goals and KPIs, competitor audit, strategy documents",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 2,
+              "name": "Content Strategy & Planning",
+              "description": "Content pillars, formats, hooks and storytelling, content calendars, trends and seasonality, user-generated content, repurposing content across platforms",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 3,
+              "name": "Content Creation: Copy, Visuals & Video",
+              "description": "Captions and copywriting, Canva design, smartphone photography, short-form video with CapCut, thumbnails and carousels, brand consistency, accessibility (alt text and captions)",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 4,
+              "name": "Community Management & Engagement",
+              "description": "Responding to comments and DMs, tone and moderation, community building, handling complaints and trolls, crisis response, social customer care, engagement tactics",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 5,
+              "name": "Scheduling, Tools & Workflow",
+              "description": "Meta Business Suite, Buffer, Hootsuite or Later, approval workflows, team collaboration, content libraries, reporting templates, time management",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 6,
+              "name": "Paid Social & Influencer Marketing",
+              "description": "Boosting posts, Meta Ads Manager basics, audience targeting, budgets, A/B testing, influencer selection and briefs, collaboration agreements, tracking results",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 7,
+              "name": "Analytics, Reporting & Growth",
+              "description": "Platform insights, key metrics, UTM tracking, social listening, monthly reports, optimisation cycles, presenting results to clients",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 8,
+              "name": "Capstone: Run a Brand’s Social Presence",
+              "description": "Manage a real or simulated brand’s social media for a month: strategy, content calendar, published content, engagement and a performance report",
+              "is_capstone": true,
+              "is_certification_prep": false
+            }
+          ],
+          "projects": [
+            {
+              "sort_order": 1,
+              "label": "Project 1",
+              "description": "Platform audit and strategy for a local brand.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 2,
+              "label": "Project 2",
+              "description": "Month-long content calendar with designed posts.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 3,
+              "label": "Project 3",
+              "description": "Short-form video series and a community response playbook.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 4,
+              "label": "Capstone",
+              "description": "Month-long social media campaign with an analytics report.",
+              "is_capstone": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "graphics",
+      "name": "Graphics Design",
+      "short_name": "Graphics Design",
+      "category": "creative",
+      "icon": "palette",
+      "tagline": "Create visuals that make brands look credible and memorable.",
+      "tags": [
+        "Photoshop",
+        "Illustrator",
+        "Brand identity"
+      ],
+      "tools_text": "Adobe Photoshop, Illustrator and InDesign (trial or licence), Figma and Canva. A laptop with 16GB RAM is recommended; a graphics tablet is optional.",
+      "certifications": [
+        "Adobe Certified Professional: Visual Design (Photoshop)",
+        "Adobe Certified Professional: Graphic Design & Illustration (Illustrator)",
+        "Canva Design Essentials"
+      ],
+      "sort_order": 13,
+      "is_featured": true,
+      "sample_seats_available": 8,
+      "five_questions": {
+        "need_to_know": "Design principles (layout, hierarchy, typography and colour), industry tools (Photoshop, Illustrator, Figma, Canva), brand assets, print and digital production, file formats and the client workflow.",
+        "able_to_do": "Design logos, social media graphics, flyers, brochures, packaging mock-ups and brand kits; prepare files for print and web; and manage client briefs, feedback and revisions.",
+        "real_world_problem": "A business whose visuals look inconsistent and unprofessional and cost it customers’ trust. The student creates a clear, consistent visual identity and marketing materials.",
+        "proof_project": "A design portfolio with a logo and brand kit, a social campaign and print collateral (Beginner), and a complete brand identity system with packaging and a published case study (Advanced).",
+        "career_translation": "Employment: graphic designer, social media designer, brand designer, print production assistant. Entrepreneurship: a design studio or freelance services on global marketplaces. Further learning: UI/UX design, motion design or art direction."
+      },
+      "levels": [
+        {
+          "kind": "Beginner",
+          "sort_order": 1,
+          "prerequisites": "No design experience required. Creativity and willingness to practise; all tools are taught from scratch.",
+          "expectations": "Learn design from first principles. You will master layout, type and colour, work confidently in Photoshop, Illustrator and Canva, and finish with a brand starter kit for a small business.",
+          "modules": [
+            {
+              "sort_order": 1,
+              "name": "Design Principles & Visual Thinking",
+              "description": "Layout, hierarchy, balance, contrast, alignment, white space, grids, visual storytelling, design critique, mood boards",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 2,
+              "name": "Typography & Colour Theory",
+              "description": "Type anatomy, font pairing, readability, colour psychology, colour models (RGB and CMYK), palettes, contrast and accessibility, brand colours",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 3,
+              "name": "Photoshop: Image Editing & Social Graphics",
+              "description": "Layers, masks, selections, retouching, compositing, text effects, social media post and ad design, exporting for web",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 4,
+              "name": "Illustrator: Logos, Icons & Vector Art",
+              "description": "Pen tool, shapes and paths, logo construction, icon design, vector illustration, artboards, export formats (SVG, PDF, PNG), presenting a logo",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 5,
+              "name": "Canva & Figma for Fast Design",
+              "description": "Templates and brand kits, presentations, flyers and posters, collaboration, design system basics, quick-turnaround workflows",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 6,
+              "name": "Print & Digital Production",
+              "description": "Print versus screen, bleed and margins, resolution, file formats, flyers, brochures and business cards, mock-ups, working with printers",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 7,
+              "name": "Capstone: Brand Starter Kit",
+              "description": "Create a complete starter kit for a small business: logo, colour palette, typography, social templates, flyer and business card",
+              "is_capstone": true,
+              "is_certification_prep": false
+            }
+          ],
+          "projects": [
+            {
+              "sort_order": 1,
+              "label": "Project 1",
+              "description": "Poster or flyer for a local event.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 2,
+              "label": "Project 2",
+              "description": "Logo set with variations.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 3,
+              "label": "Project 3",
+              "description": "Social media post templates for a business.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 4,
+              "label": "Capstone",
+              "description": "Brand starter kit with a short presentation.",
+              "is_capstone": true
+            }
+          ]
+        },
+        {
+          "kind": "Advanced",
+          "sort_order": 2,
+          "prerequisites": "Completion of Beginner Graphics Design OR a portfolio of at least three projects and working knowledge of Photoshop and Illustrator.",
+          "expectations": "Move from single designs to complete systems. You will build brand identities, packaging and campaign assets, and learn to price, pitch and publish your work professionally.",
+          "modules": [
+            {
+              "sort_order": 1,
+              "name": "Brand Identity Systems & Strategy",
+              "description": "Brand research, positioning, brand voice, logo systems, identity guidelines, brand books, applying an identity across touchpoints",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 2,
+              "name": "Advanced Illustration & Composition",
+              "description": "Advanced vector techniques, custom illustration, texture and shading, photo manipulation, creative concepts and art direction",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 3,
+              "name": "Packaging & Print Design",
+              "description": "Dielines, packaging mock-ups, label design, brochures, editorial layout with InDesign, preflight and colour management, working with print vendors",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 4,
+              "name": "Motion & Digital Campaign Design",
+              "description": "Animated social posts, banner ads, email design, presentation design, basic motion with After Effects or Canva, campaign consistency",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 5,
+              "name": "UI Basics for Graphic Designers",
+              "description": "Web and app interface fundamentals, Figma components, landing page design, design handoff, accessibility, working with developers",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 6,
+              "name": "Freelancing, Pricing & Portfolio",
+              "description": "Briefs, quotes and contracts, pricing models, client communication, handling revisions, Behance and Dribbble portfolios, marketplaces, licensing and intellectual property",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 7,
+              "name": "Capstone: Full Brand Identity & Case Study",
+              "description": "Develop a complete brand identity with guidelines, packaging, campaign assets and a published case study",
+              "is_capstone": true,
+              "is_certification_prep": false
+            }
+          ],
+          "projects": [
+            {
+              "sort_order": 1,
+              "label": "Project 1",
+              "description": "Brand guidelines document.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 2,
+              "label": "Project 2",
+              "description": "Product packaging with realistic mock-ups.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 3,
+              "label": "Project 3",
+              "description": "Multi-channel campaign set across social, banner and print.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 4,
+              "label": "Capstone",
+              "description": "Full brand identity, packaging and a published case study.",
+              "is_capstone": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "video",
+      "name": "Video Editing",
+      "short_name": "Video Editing",
+      "category": "creative",
+      "icon": "clapperboard",
+      "tagline": "Turn raw footage into stories people watch to the end.",
+      "tags": [
+        "Premiere Pro",
+        "After Effects",
+        "Colour grading"
+      ],
+      "tools_text": "Adobe Premiere Pro and After Effects (trial or licence), DaVinci Resolve (free), CapCut, Audacity and Canva. A laptop with 16GB RAM and a dedicated GPU, external storage, and a smartphone with a good camera are recommended.",
+      "certifications": [
+        "Adobe Certified Professional: Video Design (Premiere Pro)",
+        "Adobe Certified Professional: Visual Effects & Motion Graphics (After Effects)"
+      ],
+      "sort_order": 14,
+      "is_featured": false,
+      "sample_seats_available": 15,
+      "five_questions": {
+        "need_to_know": "Visual storytelling, shot composition, editing principles, audio basics, colour, motion graphics, social video formats, export settings and a professional content workflow.",
+        "able_to_do": "Plan and edit videos from raw footage: cut and sequence, add transitions, titles, music and sound, colour-correct, create motion graphics, and export for YouTube, Instagram, TikTok and broadcast.",
+        "real_world_problem": "A brand or creator with hours of raw footage and weak engagement. The student turns it into polished, story-driven videos that hold attention.",
+        "proof_project": "A showreel of edited pieces: a promo, a social video series and an event highlight (Beginner), plus a motion-graphics-enhanced brand film with colour grade and sound design (Advanced).",
+        "career_translation": "Employment: video editor, social media video producer, motion graphics assistant, content creator. Entrepreneurship: video production for weddings, events, churches and brands, or a YouTube and TikTok content business. Further learning: motion design, cinematography or 3D."
+      },
+      "levels": [
+        {
+          "kind": "Beginner",
+          "sort_order": 1,
+          "prerequisites": "No editing experience required. A laptop capable of video editing and a creative eye.",
+          "expectations": "Learn the full editing workflow from storytelling to export. You will cut footage, add sound, titles and colour, edit for social media, and deliver polished videos for real audiences.",
+          "modules": [
+            {
+              "sort_order": 1,
+              "name": "Storytelling & Video Fundamentals",
+              "description": "Story structure, shot types and composition, smartphone camera basics, lighting basics, aspect ratios, frame rates, resolutions, formats and codecs",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 2,
+              "name": "Editing Foundations in Premiere Pro & CapCut",
+              "description": "Interface and workflow, importing and organising media, cutting and trimming, the timeline, transitions, keyframes, speed ramping, multi-camera basics, keyboard shortcuts",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 3,
+              "name": "Audio: Music, Voice & Sound Design",
+              "description": "Audio levels, noise reduction, voice-over recording, music selection and licensing, sound effects, mixing, syncing audio",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 4,
+              "name": "Titles, Graphics & Colour Basics",
+              "description": "Lower thirds, captions and subtitles, text animation, logos, colour correction versus colour grading, LUTs, skin-tone handling, basic masking",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 5,
+              "name": "Editing for Social Media & Marketing",
+              "description": "Reels, Shorts and TikTok formats, hooks and retention, vertical editing, content calendars, thumbnails, platform specifications, repurposing long-form content",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 6,
+              "name": "Export, Delivery & Workflow",
+              "description": "Export settings by platform, compression, project backups, file management, client feedback and revisions, copyright and licensing, showreel basics",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 7,
+              "name": "Capstone: Brand Promo or Mini-Documentary",
+              "description": "Plan, shoot or source, edit and deliver a short promotional video or mini-documentary with titles, music, colour and a social cut-down",
+              "is_capstone": true,
+              "is_certification_prep": false
+            }
+          ],
+          "projects": [
+            {
+              "sort_order": 1,
+              "label": "Project 1",
+              "description": "Short story edit from provided footage.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 2,
+              "label": "Project 2",
+              "description": "Social media video series with three vertical edits.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 3,
+              "label": "Project 3",
+              "description": "Event highlight reel with music and captions.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 4,
+              "label": "Capstone",
+              "description": "Brand promo or mini-documentary with social cut-downs.",
+              "is_capstone": true
+            }
+          ]
+        },
+        {
+          "kind": "Advanced",
+          "sort_order": 2,
+          "prerequisites": "Completion of Beginner Video Editing OR a portfolio of at least three edited videos and working knowledge of Premiere Pro, DaVinci Resolve or similar.",
+          "expectations": "Level up to professional post-production with motion graphics, advanced colour grading, sound design, and efficient workflows for client and agency work.",
+          "modules": [
+            {
+              "sort_order": 1,
+              "name": "Advanced Editing Craft & Pacing",
+              "description": "Narrative and documentary editing, J-cuts and L-cuts, rhythm and pacing, multi-camera editing, B-roll strategy, proxy workflows, editing interviews",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 2,
+              "name": "Motion Graphics with After Effects",
+              "description": "Keyframes and easing, shape and text animation, motion templates, masking and tracking, logo animation, lower-third packages, expressions basics",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 3,
+              "name": "Colour Grading in DaVinci Resolve",
+              "description": "Primary and secondary correction, scopes, node workflow, matching shots, creative looks, creating LUTs, log footage, HDR basics",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 4,
+              "name": "Sound Design, Mixing & Delivery Standards",
+              "description": "Dialogue clean-up, Foley, ambience, music editing, loudness standards, mixing for broadcast and web, captions and accessibility",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 5,
+              "name": "The Business of Video: Clients, Pricing & Production",
+              "description": "Briefs and proposals, pricing and contracts, managing edits as projects, collaboration and cloud review tools, building a showreel and personal brand, finding clients",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 6,
+              "name": "Capstone: Professional Brand Film",
+              "description": "Produce a polished brand film with motion graphics, colour grade, sound design and multiple deliverables for different platforms",
+              "is_capstone": true,
+              "is_certification_prep": false
+            }
+          ],
+          "projects": [
+            {
+              "sort_order": 1,
+              "label": "Project 1",
+              "description": "Animated logo and lower-third package.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 2,
+              "label": "Project 2",
+              "description": "Colour-graded cinematic short from log footage.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 3,
+              "label": "Project 3",
+              "description": "Documentary-style interview piece with sound design.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 4,
+              "label": "Capstone",
+              "description": "Professional brand film with platform-specific cut-downs.",
+              "is_capstone": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "branding",
+      "name": "Branding & Communications",
+      "short_name": "Branding & Communications",
+      "category": "creative",
+      "icon": "badge-check",
+      "tagline": "Shape how people see an organisation, and say it clearly.",
+      "tags": [
+        "Brand strategy",
+        "Copywriting",
+        "Public relations"
+      ],
+      "tools_text": "Canva, Google Workspace or Microsoft 365, Notion or Trello, Grammarly (free), Meta Business Suite and Google Alerts. A smartphone with a good camera is recommended.",
+      "certifications": [
+        "HubSpot Content Marketing Certification",
+        "Google Digital Marketing & E-commerce Certificate",
+        "Meta Certified Digital Marketing Associate"
+      ],
+      "sort_order": 15,
+      "is_featured": false,
+      "sample_seats_available": 5,
+      "five_questions": {
+        "need_to_know": "Brand strategy and positioning, brand identity, storytelling and copywriting, public relations, internal and external communications, content planning, reputation and crisis communication, and how to measure brand impact.",
+        "able_to_do": "Build a brand strategy and voice, write persuasive copy, craft press releases and media pitches, plan integrated campaigns, manage reputation and report on results.",
+        "real_world_problem": "An organisation with a good product but a confusing message and no consistent voice. The student builds a clear brand story and a communications plan people can follow.",
+        "proof_project": "A complete brand and communications playbook: strategy, voice guide, messaging, content calendar, media kit and crisis response plan.",
+        "career_translation": "Employment: brand strategist, communications officer, PR associate, content strategist, copywriter. Entrepreneurship: a brand and communications consultancy for SMEs, NGOs and personal brands. Further learning: Digital Marketing, Graphics Design or public relations."
+      },
+      "levels": [
+        {
+          "kind": "Single course",
+          "sort_order": 1,
+          "prerequisites": "No prior experience required. A good command of English and an interest in storytelling and how brands shape perception.",
+          "expectations": "Learn how brands are built and communicated. You will define positioning, write in a consistent voice, work with the media, plan communications and measure impact, ending with a full brand and communications playbook.",
+          "modules": [
+            {
+              "sort_order": 1,
+              "name": "Brand Fundamentals & Positioning",
+              "description": "What a brand is, brand architecture, purpose, vision and values, positioning statements, target audiences, competitor analysis, personal versus corporate branding",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 2,
+              "name": "Brand Identity & Visual Language",
+              "description": "Brand names and taglines, logo and visual identity briefs, colour and typography direction, brand guidelines, working with designers, consistency across touchpoints",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 3,
+              "name": "Brand Voice, Storytelling & Copywriting",
+              "description": "Tone of voice, storytelling frameworks, headlines, web and social copy, scripts, editing and proofreading, writing for different audiences, persuasive writing",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 4,
+              "name": "Public Relations & Media Relations",
+              "description": "PR fundamentals, press releases, media lists and pitching, interviews and spokesperson training, events and sponsorships, influencer and community relations, working with journalists",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 5,
+              "name": "Integrated Communications & Content Planning",
+              "description": "Communication strategy, channel selection, campaign planning, content calendars, internal communications, newsletters, stakeholder messaging",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 6,
+              "name": "Reputation, Crisis Communication & Ethics",
+              "description": "Reputation management, monitoring and listening, crisis response plans, handling negative feedback, transparency, advertising ethics and standards in Nigeria (APCON), data privacy",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 7,
+              "name": "Measuring Brand Impact",
+              "description": "Brand awareness metrics, sentiment analysis, media monitoring, survey tools, reporting, return on communications, dashboards and presentations",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 8,
+              "name": "Capstone: Brand & Communications Playbook",
+              "description": "Build the full brand strategy, voice guide, content calendar, media kit and crisis plan for a real or simulated organisation, and present it",
+              "is_capstone": true,
+              "is_certification_prep": false
+            }
+          ],
+          "projects": [
+            {
+              "sort_order": 1,
+              "label": "Project 1",
+              "description": "Brand positioning and audience persona for a Nigerian business.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 2,
+              "label": "Project 2",
+              "description": "Brand voice guide with sample copy across three channels.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 3,
+              "label": "Project 3",
+              "description": "Press release and media pitch for a product or event launch.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 4,
+              "label": "Capstone",
+              "description": "Complete brand and communications playbook with a final presentation.",
+              "is_capstone": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "business",
+      "name": "Business Development",
+      "short_name": "Business Development",
+      "category": "business",
+      "icon": "handshake",
+      "tagline": "Find customers, close deals and build the partnerships that grow a business.",
+      "tags": [
+        "Prospecting",
+        "Sales & pitching",
+        "Partnerships"
+      ],
+      "tools_text": "HubSpot CRM (free), Google Workspace or Microsoft 365, Canva, a LinkedIn account, Notion or Trello, and Excel or Google Sheets.",
+      "certifications": [
+        "HubSpot Inbound Sales Certification",
+        "Salesforce Certified Sales Representative",
+        "Certified Professional Sales Person (CPSP)"
+      ],
+      "sort_order": 16,
+      "is_featured": true,
+      "sample_seats_available": 17,
+      "five_questions": {
+        "need_to_know": "How businesses find, win and keep customers: market research, customer discovery, value propositions, prospecting, sales and negotiation, partnerships, pricing, basic financial literacy, and CRM and pipeline management.",
+        "able_to_do": "Research a market, generate and qualify leads, build a sales pipeline in a CRM, pitch and negotiate, structure partnerships, write proposals and business plans, and track growth metrics.",
+        "real_world_problem": "A small business with a good product but no steady stream of customers. The student finds the right customers, builds a repeatable sales process and lands the first deals.",
+        "proof_project": "A go-to-market and sales playbook for a real or simulated business, with a lead pipeline, pitch deck and partnership proposal (Beginner), and a full revenue growth strategy with forecasts and a partnership programme (Advanced).",
+        "career_translation": "Employment: business development executive, sales associate, partnerships officer, account manager. Entrepreneurship: run your own business or consultancy with a repeatable sales engine. Further learning: sales leadership, key-account management or growth strategy."
+      },
+      "levels": [
+        {
+          "kind": "Beginner",
+          "sort_order": 1,
+          "prerequisites": "No prior sales or business experience required. Good communication skills and curiosity about how businesses grow.",
+          "expectations": "Learn how businesses find, win and keep customers. You will research markets, build a lead pipeline, practise pitching and negotiation, and put together a sales and go-to-market plan.",
+          "modules": [
+            {
+              "sort_order": 1,
+              "name": "Business Development Fundamentals",
+              "description": "Business development versus sales and marketing, business models, value propositions, customer segments, ideal customer profile, growth levers, professionalism and ethics",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 2,
+              "name": "Market Research & Customer Discovery",
+              "description": "Desk research, competitor analysis, customer interviews and surveys, market sizing (TAM, SAM, SOM), problem validation, positioning for the Nigerian and wider African market",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 3,
+              "name": "Prospecting & Lead Generation",
+              "description": "Lead sources, LinkedIn and email outreach, phone and WhatsApp etiquette, referral and community channels, lead qualification (BANT), building prospect lists, outreach templates",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 4,
+              "name": "Sales Process, Pitching & Negotiation",
+              "description": "Sales stages, discovery calls, handling objections, storytelling and pitch decks, proposals and quotes, negotiation basics, closing, follow-up, customer onboarding",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 5,
+              "name": "CRM, Pipeline & Sales Metrics",
+              "description": "CRM setup with HubSpot, pipeline stages, activity tracking, conversion rates, forecasting basics, simple dashboards and reporting in spreadsheets",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 6,
+              "name": "Business Planning & Financial Basics",
+              "description": "Business model canvas, revenue models and pricing, costs and margins, break-even, cash-flow basics, simple projections, reading a profit-and-loss statement",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 7,
+              "name": "Capstone: Go-to-Market & Sales Playbook",
+              "description": "Choose a real or simulated business, research its market, build a lead pipeline, write the pitch and proposal, and present a go-to-market plan",
+              "is_capstone": true,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 8,
+              "name": "Certification Prep",
+              "description": "HubSpot Inbound Sales and Salesforce Sales Representative exam domains, practice questions, exam strategy",
+              "is_capstone": false,
+              "is_certification_prep": true
+            }
+          ],
+          "projects": [
+            {
+              "sort_order": 1,
+              "label": "Project 1",
+              "description": "Market research report and customer persona for a Nigerian business.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 2,
+              "label": "Project 2",
+              "description": "Outreach campaign with a prospect list and message sequences across email, LinkedIn and WhatsApp.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 3,
+              "label": "Project 3",
+              "description": "Sales pitch deck and a recorded mock pitch with feedback.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 4,
+              "label": "Capstone",
+              "description": "Go-to-market and sales playbook with a CRM pipeline, proposal and final presentation.",
+              "is_capstone": true
+            }
+          ]
+        },
+        {
+          "kind": "Advanced",
+          "sort_order": 2,
+          "prerequisites": "Completion of Beginner Business Development OR at least one year in sales, marketing or business roles.",
+          "expectations": "Move from closing deals to building growth. You will design account strategies, build partnerships and channels, manage complex sales cycles, forecast revenue and lead a business development function.",
+          "modules": [
+            {
+              "sort_order": 1,
+              "name": "Strategic Account Management",
+              "description": "Account planning, stakeholder mapping, upselling and cross-selling, customer success, renewals and retention, handling churn, customer lifetime value",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 2,
+              "name": "Partnerships, Channels & Alliances",
+              "description": "Partnership models (referral, reseller, strategic), partner identification and due diligence, proposals and agreements, co-marketing, channel programme design, working with agents and distributors",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 3,
+              "name": "B2B, Enterprise & Public-Sector Sales",
+              "description": "Complex sales cycles, buying committees, tenders and procurement (RFPs and RFQs), solution selling, value-based pricing, contract basics, SLAs, compliance considerations",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 4,
+              "name": "Revenue Strategy, Forecasting & Analytics",
+              "description": "Revenue models, pricing strategy, sales forecasting, quotas and territories, pipeline analytics, unit economics (CAC, LTV), dashboards in Sheets or Power BI",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 5,
+              "name": "Negotiation, Leadership & Ethical Selling",
+              "description": "Advanced negotiation, deal structuring, building and coaching a sales team, incentive design, anti-bribery and corruption awareness, executive presence",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 6,
+              "name": "New Markets & Funding Basics",
+              "description": "Cross-border trade basics, entering new markets, localisation, payments and currency considerations, investor pitching, funding options and grant applications for small businesses",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 7,
+              "name": "Capstone: Growth Strategy & Partnership Programme",
+              "description": "Build a complete growth strategy for a business: revenue plan, partnership programme, key-account plan, forecast and an investor-style presentation",
+              "is_capstone": true,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 8,
+              "name": "Certification Prep",
+              "description": "Exam preparation for HubSpot, Salesforce and CPSP: mock tests, scenario practice, review",
+              "is_capstone": false,
+              "is_certification_prep": true
+            }
+          ],
+          "projects": [
+            {
+              "sort_order": 1,
+              "label": "Project 1",
+              "description": "Key-account plan with expansion and retention strategy.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 2,
+              "label": "Project 2",
+              "description": "Partnership proposal and channel programme for a real or simulated company.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 3,
+              "label": "Project 3",
+              "description": "Tender response (RFP) with pricing and a compliance checklist.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 4,
+              "label": "Capstone",
+              "description": "Revenue growth strategy with forecast, partnership programme and an investor-style pitch.",
+              "is_capstone": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "product",
+      "name": "Product Management & Design",
+      "short_name": "Product Management & Design",
+      "category": "business",
+      "icon": "lightbulb",
+      "tagline": "Take a product from idea to launch, from user research to roadmap.",
+      "tags": [
+        "User research",
+        "Figma",
+        "Roadmapping"
+      ],
+      "tools_text": "Figma, Miro, Notion, Slack, Loom, Balsamiq and a GA4 demo account.",
+      "certifications": [
+        "Google Project Management Certificate",
+        "Google UX Design Certificate",
+        "Certified Scrum Product Owner (CSPO)",
+        "Professional Scrum Product Owner (PSPO I)",
+        "PMI Agile Certified Practitioner (PMI-ACP)"
+      ],
+      "sort_order": 17,
+      "is_featured": true,
+      "sample_seats_available": 12,
+      "five_questions": {
+        "need_to_know": "Product thinking, user research, product strategy and roadmapping, UX/UI design with Figma, agile delivery (Scrum/Kanban), product metrics, and stakeholder management.",
+        "able_to_do": "Discover real user problems, validate ideas cheaply, design and test prototypes, write requirements engineers can build from, run a sprint, and measure whether a product actually worked.",
+        "real_world_problem": "Teams building products nobody wants — the student finds what users actually need, designs the solution, and leads the team to ship it.",
+        "proof_project": "A researched, tested product design with an interactive Figma prototype (Beginner) and a complete product launch — strategy, roadmap, backlog, go-to-market and metrics review (Advanced).",
+        "career_translation": "Employment: product manager, product designer, business analyst. Entrepreneurship: found or lead your own product with discipline. Further learning: PSPO/CSM, Google PM/UX certificates, senior product leadership."
+      },
+      "levels": [
+        {
+          "kind": "Beginner",
+          "sort_order": 1,
+          "prerequisites": "No technical background required. Interest in technology, business, and user behavior. Communication skills are essential.",
+          "expectations": "Learn the end-to-end product development lifecycle from ideation to launch. Master user research, prototyping, agile methodologies, and stakeholder management. Build a product portfolio.",
+          "modules": [
+            {
+              "sort_order": 1,
+              "name": "Product Management Fundamentals & Research",
+              "description": "Product lifecycle, types of PMs, user interviews, surveys, persona creation, journey mapping, competitive analysis, TAM/SAM/SOM",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 2,
+              "name": "UX/UI Design & Agile Fundamentals",
+              "description": "Design thinking, wireframing (Balsamiq), prototyping (Figma), usability principles, Scrum roles, ceremonies, user stories, acceptance criteria, sprint planning",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 3,
+              "name": "Product Strategy, Roadmapping & Analytics",
+              "description": "OKRs, prioritization frameworks (RICE, MoSCoW, Kano), roadmaps, AARRR framework, funnel analysis, Google Analytics 4, NPS, CSAT",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 4,
+              "name": "Working with Engineering & Stakeholders",
+              "description": "Working with engineers, release management, feature flags, managing up, cross-functional collaboration, writing PRDs",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 5,
+              "name": "Capstone: Product Case Study",
+              "description": "End-to-end product case study from research to pitch for the Nigerian market",
+              "is_capstone": true,
+              "is_certification_prep": false
+            }
+          ],
+          "projects": [
+            {
+              "sort_order": 1,
+              "label": "Project 1",
+              "description": "User research plan and persona deck for a fintech app.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 2,
+              "label": "Project 2",
+              "description": "Low-fidelity wireframes and prototype for an e-commerce feature in Figma.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 3,
+              "label": "Project 3",
+              "description": "Product roadmap with prioritized features using RICE framework.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 4,
+              "label": "Capstone",
+              "description": "Complete product case study from problem discovery to launch plan with UX prototype, PRD, roadmap, and stakeholder pitch deck.",
+              "is_capstone": true
+            }
+          ]
+        },
+        {
+          "kind": "Advanced",
+          "sort_order": 2,
+          "prerequisites": "Completion of Beginner Product Management OR 1+ year in product/tech role.",
+          "expectations": "Master advanced product strategy, platform product management, data-driven decision making, and organizational leadership. Learn to manage complex products and drive growth.",
+          "modules": [
+            {
+              "sort_order": 1,
+              "name": "Advanced Strategy, Growth & Monetization",
+              "description": "Platform strategy, B2B vs B2C, internationalization, pricing strategy, PLG, growth loops, viral mechanics, LTV/CAC optimization, retention strategies",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 2,
+              "name": "Data-Driven PM, Technical PM & Design Systems",
+              "description": "SQL for PMs, experiment design, statistical significance, system design basics for PMs, API product management, AI/ML product management, advanced Figma, design systems",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 3,
+              "name": "Enterprise Products, Leadership & Ethics",
+              "description": "Enterprise sales cycles, SLAs, security requirements, hiring PMs, product team structure, ProdOps, GDPR/NDPR, ethical AI, accessibility compliance",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 4,
+              "name": "Capstone: 0-to-1 Product Launch",
+              "description": "Launch strategy for a complex platform: market analysis, GTM plan and investor pitch",
+              "is_capstone": true,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 5,
+              "name": "Certification Prep: PSPO & CSPO",
+              "description": "Exam preparation, practice tests, review",
+              "is_capstone": false,
+              "is_certification_prep": true
+            }
+          ],
+          "projects": [
+            {
+              "sort_order": 1,
+              "label": "Project 1",
+              "description": "Design and test a new onboarding flow with A/B test plan.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 2,
+              "label": "Project 2",
+              "description": "Build a comprehensive design system in Figma for a product suite.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 3,
+              "label": "Capstone",
+              "description": "Complete 0-to-1 product launch strategy for a complex platform (e.g., healthtech, edtech) with market analysis, technical requirements, GTM plan, and investor pitch.",
+              "is_capstone": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "project",
+      "name": "Project Management",
+      "short_name": "Project Management",
+      "category": "business",
+      "icon": "folder-kanban",
+      "tagline": "Plan, run and deliver projects on time, on budget and with confidence.",
+      "tags": [
+        "Planning",
+        "Agile & Scrum",
+        "Risk management"
+      ],
+      "tools_text": "MS Project or ProjectLibre, Jira, Trello or Asana (free tiers), Excel or Google Sheets, Miro, Notion, Slack and Loom.",
+      "certifications": [
+        "Certified Associate in Project Management (CAPM)",
+        "Google Project Management Certificate",
+        "PRINCE2 Foundation",
+        "Professional Scrum Master I (PSM I)"
+      ],
+      "sort_order": 18,
+      "is_featured": false,
+      "sample_seats_available": 9,
+      "five_questions": {
+        "need_to_know": "How projects are planned, executed and closed: scoping, scheduling, budgeting, risk and stakeholder management, Agile and traditional methods, project tools, reporting and team leadership.",
+        "able_to_do": "Define scope, build a work breakdown and schedule, manage budget and risk, run Agile ceremonies, track progress with tools, communicate with stakeholders and lead teams to deliver.",
+        "real_world_problem": "A project running late and over budget with unclear roles and unhappy stakeholders. The student restores control with a clear plan, risk log, communication rhythm and delivery tracking.",
+        "proof_project": "A full project management plan (charter, WBS, schedule, budget, risk register and communication plan) for a real or simulated project (Beginner), and the Agile or hybrid delivery of a multi-team programme with dashboards and a closure report (Advanced).",
+        "career_translation": "Employment: project coordinator, project manager, scrum master, PMO analyst. Entrepreneurship: project delivery consultancy for NGOs, SMEs, construction and technology teams. Further learning: PMP, programme management or product management."
+      },
+      "levels": [
+        {
+          "kind": "Beginner",
+          "sort_order": 1,
+          "prerequisites": "No prior project management experience required. Basic computer skills and clear communication.",
+          "expectations": "Learn how to manage projects from initiation to closure: planning, scheduling, budgeting, risk and stakeholder management, using both Agile and traditional approaches.",
+          "modules": [
+            {
+              "sort_order": 1,
+              "name": "Project Management Fundamentals",
+              "description": "Project life cycle, projects versus operations, roles and responsibilities, project charters, success criteria, methodologies (Waterfall, Agile, hybrid), professional ethics",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 2,
+              "name": "Scope, Requirements & Stakeholders",
+              "description": "Requirements gathering, scope statements, work breakdown structure, stakeholder analysis, RACI matrix, managing expectations, change control",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 3,
+              "name": "Scheduling, Budgeting & Resources",
+              "description": "Task sequencing, critical path method, Gantt charts, estimation techniques, resource planning, cost estimating, budgets, earned value basics, MS Project and spreadsheets",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 4,
+              "name": "Risk, Quality & Procurement",
+              "description": "Risk identification and assessment, risk registers, response strategies, quality planning and assurance, issue management, vendor selection and contract basics",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 5,
+              "name": "Agile & Scrum Essentials",
+              "description": "Agile values and principles, Scrum roles, events and artefacts, user stories, backlogs, sprint planning, retrospectives, Kanban, Jira, Trello and Asana",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 6,
+              "name": "Communication, Leadership & Reporting",
+              "description": "Communication planning, effective meetings, status reports and dashboards, negotiation and conflict resolution, team motivation, remote and cross-functional teams",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 7,
+              "name": "Capstone: Project Management Plan",
+              "description": "Plan a real or simulated project end to end: charter, scope, WBS, schedule, budget, risk register, communication plan and a stakeholder presentation",
+              "is_capstone": true,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 8,
+              "name": "Certification Prep",
+              "description": "CAPM and Google Project Management Certificate domains, practice questions, exam strategy",
+              "is_capstone": false,
+              "is_certification_prep": true
+            }
+          ],
+          "projects": [
+            {
+              "sort_order": 1,
+              "label": "Project 1",
+              "description": "Project charter and stakeholder analysis for a community or business project.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 2,
+              "label": "Project 2",
+              "description": "Schedule and budget in Excel or MS Project with a critical path analysis.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 3,
+              "label": "Project 3",
+              "description": "Scrum sprint simulation in Jira with a backlog, sprint plan and retrospective.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 4,
+              "label": "Capstone",
+              "description": "Complete project management plan with a stakeholder presentation.",
+              "is_capstone": true
+            }
+          ]
+        },
+        {
+          "kind": "Advanced",
+          "sort_order": 2,
+          "prerequisites": "Completion of Beginner Project Management OR at least one year coordinating or managing projects.",
+          "expectations": "Lead complex projects and programmes with hybrid delivery, portfolio thinking, advanced risk and cost control, vendor management and leadership of multiple teams.",
+          "modules": [
+            {
+              "sort_order": 1,
+              "name": "Advanced Planning, Estimation & Cost Control",
+              "description": "Advanced scheduling, resource levelling, earned value management, forecasting, contingency and reserves, baselines and variance analysis",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 2,
+              "name": "Agile at Scale & Hybrid Delivery",
+              "description": "Scaling frameworks (SAFe and LeSS overview), release planning, OKRs, hybrid approaches, DevOps awareness, delivery metrics, coaching Agile teams",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 3,
+              "name": "Programme & Portfolio Management",
+              "description": "Programmes versus portfolios, benefits realisation, prioritisation, governance, setting up a PMO, cross-project dependencies, executive reporting",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 4,
+              "name": "Risk, Contracts & Vendor Management",
+              "description": "Quantitative risk analysis, contingency planning, contract types, negotiating with vendors, procurement documents, claims and disputes, compliance",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 5,
+              "name": "Leadership, Change & Stakeholder Influence",
+              "description": "Leading without authority, change management models, handling resistance, coaching, emotional intelligence, executive communication, ethical dilemmas",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 6,
+              "name": "Capstone: Multi-Team Programme Delivery",
+              "description": "Plan and run a simulated multi-team programme with dashboards, risk management, stakeholder reporting and a closure report",
+              "is_capstone": true,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 7,
+              "name": "Certification Prep: PMP-Style Practice, PRINCE2 & PSM I",
+              "description": "Situational question practice, PRINCE2 principles, Scrum Master exam preparation, mock exams",
+              "is_capstone": false,
+              "is_certification_prep": true
+            }
+          ],
+          "projects": [
+            {
+              "sort_order": 1,
+              "label": "Project 1",
+              "description": "Earned value dashboard for a running project.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 2,
+              "label": "Project 2",
+              "description": "Hybrid delivery plan with a release roadmap and KPIs.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 3,
+              "label": "Project 3",
+              "description": "Vendor selection and contract negotiation exercise.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 4,
+              "label": "Capstone",
+              "description": "Programme delivery pack with dashboards and a closure report.",
+              "is_capstone": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "va",
+      "name": "Virtual Assistant",
+      "short_name": "Virtual Assistant",
+      "category": "business",
+      "icon": "headphones",
+      "tagline": "Run the admin so busy founders and executives can focus on growth.",
+      "tags": [
+        "Executive support",
+        "Productivity tools",
+        "Automation"
+      ],
+      "tools_text": "Google Workspace and Microsoft 365 (free or trial), Calendly, Trello or Asana, Notion, Zapier or Make (free tier), Slack, Zoom, Loom and a reliable headset.",
+      "certifications": [
+        "Microsoft Office Specialist (MOS)",
+        "Microsoft 365 Fundamentals (MS-900)",
+        "Google Project Management Certificate"
+      ],
+      "sort_order": 19,
+      "is_featured": true,
+      "sample_seats_available": 20,
+      "five_questions": {
+        "need_to_know": "Administrative support skills: calendar, email and inbox management, document preparation, travel and meeting coordination, customer support, research and data entry, productivity tools, remote-work etiquette, confidentiality and freelancing for international clients.",
+        "able_to_do": "Manage an executive’s calendar and inbox, prepare documents and reports, coordinate meetings and travel, support customers, use project and automation tools, and run a remote VA business.",
+        "real_world_problem": "A busy founder or executive buried in email, scheduling conflicts and admin tasks. The student takes over the workload with reliable systems and clear communication.",
+        "proof_project": "A complete VA toolkit: a managed mock executive’s calendar and inbox, standard operating procedures, a research brief and a service portfolio with pricing.",
+        "career_translation": "Employment: virtual assistant, executive assistant, administrative officer, customer support associate. Entrepreneurship: independent VA services for local and international clients, specialising in a niche such as real estate, e-commerce or coaching. Further learning: Project Management, Digital Marketing or Social Media Management."
+      },
+      "levels": [
+        {
+          "kind": "Single course",
+          "sort_order": 1,
+          "prerequisites": "Basic computer skills and good written English. No prior experience required.",
+          "expectations": "Learn to deliver professional remote administrative support. You will master calendars, inboxes, documents, research and customer support, use automation tools, and set up your own virtual assistant service.",
+          "modules": [
+            {
+              "sort_order": 1,
+              "name": "The Virtual Assistant Profession",
+              "description": "What VAs do, VA niches, remote-work etiquette, professionalism, confidentiality and data protection, time-zone management, setting up a home office, ethics",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 2,
+              "name": "Calendar, Email & Executive Support",
+              "description": "Inbox management, scheduling and calendar tools (Google Calendar, Calendly), meeting preparation, minutes and follow-up, travel booking and itineraries, expense reports, prioritisation",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 3,
+              "name": "Productivity Suites & Document Skills",
+              "description": "Google Workspace and Microsoft 365, Word and Docs, Excel and Sheets formulas, Slides and PowerPoint, PDF tools, templates, formatting professional documents",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 4,
+              "name": "Research, Data Entry & Reporting",
+              "description": "Online research methods, fact-checking, accurate data entry, spreadsheets and databases, simple reports, summarising, using AI assistants responsibly",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 5,
+              "name": "Customer Support & Communication",
+              "description": "Chat, email and phone support, handling complaints, helpdesk tools (Zendesk, Freshdesk), WhatsApp Business, communication tone, CRM basics",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 6,
+              "name": "Project Coordination & Automation Tools",
+              "description": "Task management with Trello, Asana and Notion, writing SOPs, Zapier and Make automations, team communication with Slack, workflow design",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 7,
+              "name": "Business Skills for Freelance VAs",
+              "description": "Choosing a niche, service packages and pricing, proposals and contracts, finding clients on LinkedIn and freelance platforms, getting paid internationally, invoicing, building a portfolio, client retention",
+              "is_capstone": false,
+              "is_certification_prep": false
+            },
+            {
+              "sort_order": 8,
+              "name": "Capstone: Virtual Assistant Toolkit",
+              "description": "Complete a simulated engagement: manage a mock executive’s calendar and inbox, write SOPs, deliver a research brief and present your service portfolio",
+              "is_capstone": true,
+              "is_certification_prep": false
+            }
+          ],
+          "projects": [
+            {
+              "sort_order": 1,
+              "label": "Project 1",
+              "description": "Inbox and calendar management exercise for a mock executive.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 2,
+              "label": "Project 2",
+              "description": "Professional document pack: a report, a spreadsheet and a presentation.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 3,
+              "label": "Project 3",
+              "description": "Automated workflow built with Zapier or Make, with an SOP.",
+              "is_capstone": false
+            },
+            {
+              "sort_order": 4,
+              "label": "Capstone",
+              "description": "Virtual assistant toolkit and service portfolio.",
+              "is_capstone": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

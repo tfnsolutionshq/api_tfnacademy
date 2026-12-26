@@ -1,0 +1,185 @@
+{
+  "_note": "Source: SCHOLS, SCHOL_PERKS, SCHOL_STEPS. Coverage amount = round(course_fee_kobo * percent / 100). First four match the client brief; Young Innovators, Access & Inclusion and Career Switcher are DRAFT additions (OD-14) needing confirmation.",
+  "course_fee_kobo": 15000000,
+  "decision_working_days": 5,
+  "aptitude_test_minutes": 45,
+  "perks": [
+    {
+      "icon": "award",
+      "label": "Up to 100% tuition covered"
+    },
+    {
+      "icon": "hammer",
+      "label": "Real-world projects"
+    },
+    {
+      "icon": "users",
+      "label": "Career mentorship"
+    },
+    {
+      "icon": "badge-check",
+      "label": "Industry certificate"
+    },
+    {
+      "icon": "briefcase",
+      "label": "Job placement support"
+    }
+  ],
+  "process_steps": [
+    {
+      "step": 1,
+      "title": "Choose a track",
+      "description": "Select the course you want to apply for."
+    },
+    {
+      "step": 2,
+      "title": "Fill in your application",
+      "description": "Complete the scholarship application form."
+    },
+    {
+      "step": 3,
+      "title": "Assessment",
+      "description": "Sit our online aptitude test. It takes about 45 minutes."
+    },
+    {
+      "step": 4,
+      "title": "Decision",
+      "description": "Receive your scholarship decision within 5 working days."
+    }
+  ],
+  "scholarships": [
+    {
+      "code": "merit",
+      "name": "Merit Excellence Award",
+      "percent": 100,
+      "icon": "award",
+      "badge": null,
+      "description": "For outstanding academic performers with a demonstrated passion for technology. Open to all Nigerians aged 18–30.",
+      "requirements": [
+        "CGPA of 3.5 or above",
+        "Letter of motivation",
+        "Two references"
+      ],
+      "applicant_prompt": "Your CGPA, and the names and phone numbers of your two referees.",
+      "requires_financial_circumstances": false,
+      "eligibility_rule": {
+        "type": "age_range",
+        "min": 18,
+        "max": 30
+      },
+      "sort_order": 1,
+      "is_draft_addition": false
+    },
+    {
+      "code": "community",
+      "name": "Community Builder Grant",
+      "percent": 50,
+      "icon": "users",
+      "badge": null,
+      "description": "For candidates who show community leadership and a commitment to giving back to their local tech ecosystem after graduation.",
+      "requirements": [
+        "Evidence of a community project",
+        "Interview"
+      ],
+      "applicant_prompt": "Describe your community project and share a link or other proof.",
+      "requires_financial_circumstances": false,
+      "eligibility_rule": null,
+      "sort_order": 2,
+      "is_draft_addition": false
+    },
+    {
+      "code": "women",
+      "name": "Women in Tech Scholarship",
+      "percent": 60,
+      "icon": "sparkles",
+      "badge": null,
+      "description": "For women entering the technology industry, especially from underrepresented states across Nigeria.",
+      "requirements": [
+        "Open to all women",
+        "Letter of motivation"
+      ],
+      "applicant_prompt": "Tell us what you hope to achieve in tech and why it matters to you.",
+      "requires_financial_circumstances": false,
+      "eligibility_rule": {
+        "type": "gender",
+        "equals": "Female"
+      },
+      "sort_order": 3,
+      "is_draft_addition": false
+    },
+    {
+      "code": "talent",
+      "name": "Talent Discovery Bursary",
+      "percent": 40,
+      "icon": "zap",
+      "badge": null,
+      "description": "For candidates who show exceptional raw talent in our aptitude assessment but face financial constraints to enrol.",
+      "requirements": [
+        "Aptitude test score of 85% or above",
+        "Evidence of financial need"
+      ],
+      "applicant_prompt": "Describe the projects, skills or achievements that show your talent.",
+      "requires_financial_circumstances": true,
+      "eligibility_rule": null,
+      "sort_order": 4,
+      "is_draft_addition": false
+    },
+    {
+      "code": "young",
+      "name": "Young Innovators Bursary",
+      "percent": 50,
+      "icon": "smile",
+      "badge": "Kids & Teens",
+      "description": "For children and teenagers with curiosity and creativity who want to join our holiday programmes but need financial support.",
+      "requirements": [
+        "Parent or guardian consent",
+        "A short creative sample or school recommendation",
+        "Evidence of financial need"
+      ],
+      "applicant_prompt": "Tell us about something the young learner has made, built or imagined.",
+      "requires_financial_circumstances": true,
+      "eligibility_rule": {
+        "type": "max_age_exclusive",
+        "value": 18,
+        "guardian_consent_required": true
+      },
+      "sort_order": 5,
+      "is_draft_addition": true
+    },
+    {
+      "code": "inclusion",
+      "name": "Access & Inclusion Grant",
+      "percent": 50,
+      "icon": "heart",
+      "badge": null,
+      "description": "For learners living with a disability who need support to access training, so that talent is never held back by circumstance.",
+      "requirements": [
+        "Short statement of any support needed (optional details)",
+        "Letter of motivation"
+      ],
+      "applicant_prompt": "Share any support you would need to learn comfortably (optional) and why you want to join.",
+      "requires_financial_circumstances": false,
+      "eligibility_rule": null,
+      "sort_order": 6,
+      "is_draft_addition": true
+    },
+    {
+      "code": "switcher",
+      "name": "Career Switcher Grant",
+      "percent": 30,
+      "icon": "compass",
+      "badge": null,
+      "description": "For working adults moving into tech, creative or business roles who want a structured path to a new career.",
+      "requirements": [
+        "Current role and career goal",
+        "Letter of motivation",
+        "One reference"
+      ],
+      "applicant_prompt": "Your current role, the career you want to move into, and the name and phone number of one referee.",
+      "requires_financial_circumstances": false,
+      "eligibility_rule": null,
+      "sort_order": 7,
+      "is_draft_addition": true
+    }
+  ]
+}

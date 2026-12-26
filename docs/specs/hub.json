@@ -1,0 +1,160 @@
+{
+  "_note": "Source: HUB_*. Prices are PLACEHOLDERS in kobo (OD-10). Flexi desk priced per seat and has no hourly plan.",
+  "address": "Office B31, 4th Floor, Awka Trade Centre Complex, Plot 71 Emeka Anyaoku Boulevard, Aroma Junction, 420110, Awka",
+  "closing_time": "18:00",
+  "plans": [
+    {
+      "code": "hourly",
+      "label": "Hourly",
+      "unit": "hour",
+      "description": "Per-hour rate for short sessions and meetings.",
+      "max_units": 10
+    },
+    {
+      "code": "daily",
+      "label": "Daily",
+      "unit": "day",
+      "description": "Single-day access, ideal for one-off needs.",
+      "max_units": 30
+    },
+    {
+      "code": "monthly",
+      "label": "Monthly",
+      "unit": "month",
+      "description": "Flexible monthly access for regular use.",
+      "max_units": 12
+    },
+    {
+      "code": "annual",
+      "label": "Annually",
+      "unit": "year",
+      "description": "Best value for a full year.",
+      "max_units": 5
+    }
+  ],
+  "spaces": [
+    {
+      "slug": "training",
+      "name": "Training room",
+      "capacity": 28,
+      "badge": null,
+      "description": "Host small-size entrepreneurship sessions, workshops and webinar trainings.",
+      "features": [
+        "Up to 28 seats",
+        "Presentation screen and sound",
+        "Stable power and fast Wi-Fi",
+        "Air-conditioned"
+      ],
+      "icon": "presentation",
+      "price_per_seat": false,
+      "sort_order": 1,
+      "prices_kobo": {
+        "hourly": 1000000,
+        "daily": 5000000,
+        "monthly": 70000000,
+        "annual": 750000000
+      }
+    },
+    {
+      "slug": "flexi",
+      "name": "Flexi working desk",
+      "capacity": 12,
+      "badge": null,
+      "description": "A desk of your own in a calm shared space, whenever you need it.",
+      "features": [
+        "Up to 12 seats",
+        "Reliable power and Wi-Fi",
+        "Free drinking water",
+        "Quiet working environment"
+      ],
+      "icon": "laptop",
+      "price_per_seat": true,
+      "sort_order": 2,
+      "prices_kobo": {
+        "daily": 350000,
+        "monthly": 4000000,
+        "annual": 42000000
+      }
+    },
+    {
+      "slug": "meeting",
+      "name": "Enclosed meeting room",
+      "capacity": 10,
+      "badge": "3-in-1 private space",
+      "description": "A fully enclosed, private space for meetings, interviews and focused team sessions.",
+      "features": [
+        "Private and enclosed",
+        "Stable power and fast Wi-Fi",
+        "Air-conditioned",
+        "Ideal for calls and client meetings"
+      ],
+      "icon": "door-closed",
+      "price_per_seat": false,
+      "sort_order": 3,
+      "prices_kobo": {
+        "hourly": 500000,
+        "daily": 2500000,
+        "monthly": 35000000,
+        "annual": 380000000
+      }
+    }
+  ],
+  "amenities": [
+    {
+      "icon": "wifi",
+      "title": "Strong Wi-Fi",
+      "description": "Fast, reliable internet for calls, uploads and deep work.",
+      "sort_order": 1
+    },
+    {
+      "icon": "zap",
+      "title": "Uninterrupted power",
+      "description": "Backup power so outages never interrupt your day.",
+      "sort_order": 2
+    },
+    {
+      "icon": "wind",
+      "title": "Air conditioning",
+      "description": "A cool, comfortable space to work and learn.",
+      "sort_order": 3
+    },
+    {
+      "icon": "shield-check",
+      "title": "Security",
+      "description": "A secure environment for you and your equipment.",
+      "sort_order": 4
+    },
+    {
+      "icon": "car",
+      "title": "Parking",
+      "description": "Convenient parking for members and guests.",
+      "sort_order": 5
+    },
+    {
+      "icon": "glass-water",
+      "title": "Free drinking water",
+      "description": "Stay refreshed throughout the day.",
+      "sort_order": 6
+    },
+    {
+      "icon": "utensils",
+      "title": "Restaurants and cafes nearby",
+      "description": "Good food and coffee a short walk away.",
+      "sort_order": 7
+    },
+    {
+      "icon": "users",
+      "title": "Community of techies",
+      "description": "Meet other developers, designers, founders and freelancers.",
+      "sort_order": 8
+    }
+  ],
+  "budget_ranges": [
+    "Under NGN 100,000",
+    "NGN 100,000 to 300,000",
+    "NGN 300,000 to 700,000",
+    "NGN 700,000 to 1,500,000",
+    "Above NGN 1,500,000",
+    "To be discussed"
+  ]
+}

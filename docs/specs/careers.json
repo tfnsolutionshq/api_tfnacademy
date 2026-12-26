@@ -1,0 +1,145 @@
+{
+  "_note": "Source: CAREERS. Sample roles (OD-11).",
+  "roles": [
+    {
+      "code": "r1",
+      "title": "Programme Instructor: Frontend and Full-Stack",
+      "department": "Teaching",
+      "employment_type": "Full-time",
+      "location": "Awka, in person and hybrid",
+      "summary": "Teach project-based web development and mentor learners from first lesson to capstone.",
+      "responsibilities": [
+        "Deliver engaging, hands-on classes using the TFN curriculum.",
+        "Review learner projects and give clear, constructive feedback.",
+        "Keep content current with industry tools and practices."
+      ],
+      "requirements": [
+        "Proven experience building web applications with React and Node.js.",
+        "Clear communication and patience with beginners.",
+        "Experience mentoring or teaching is an advantage."
+      ],
+      "status": "open",
+      "sort_order": 1
+    },
+    {
+      "code": "r2",
+      "title": "Programme Instructor: Cloud, Security and Networking",
+      "department": "Teaching",
+      "employment_type": "Full-time",
+      "location": "Awka, in person and hybrid",
+      "summary": "Guide learners through AWS, DevOps, cybersecurity and networking labs.",
+      "responsibilities": [
+        "Teach and assess hands-on labs and capstone projects.",
+        "Prepare learners for recognised industry certifications.",
+        "Maintain safe, well-documented lab environments."
+      ],
+      "requirements": [
+        "Relevant certification or equivalent experience (AWS, CompTIA or Cisco).",
+        "Strong practical skills in cloud, security or networking.",
+        "Ability to explain complex ideas simply."
+      ],
+      "status": "open",
+      "sort_order": 2
+    },
+    {
+      "code": "r3",
+      "title": "Creative and Digital Marketing Instructor",
+      "department": "Teaching",
+      "employment_type": "Part-time",
+      "location": "Awka, in person and hybrid",
+      "summary": "Teach design, video, social media and digital marketing through real campaigns.",
+      "responsibilities": [
+        "Lead practical sessions in design, video or marketing.",
+        "Guide learners to build professional portfolios.",
+        "Share current industry trends and standards."
+      ],
+      "requirements": [
+        "A portfolio of real client or campaign work.",
+        "Confident with tools such as Adobe, Canva and Meta Ads.",
+        "A passion for developing young talent."
+      ],
+      "status": "open",
+      "sort_order": 3
+    },
+    {
+      "code": "r4",
+      "title": "Admissions and Student Support Officer",
+      "department": "Operations",
+      "employment_type": "Full-time",
+      "location": "Awka",
+      "summary": "Be the first point of contact for applicants and support learners throughout their journey.",
+      "responsibilities": [
+        "Respond to enquiries and guide applicants to the right programme.",
+        "Coordinate onboarding and cohort communication.",
+        "Keep accurate learner records."
+      ],
+      "requirements": [
+        "Excellent written and verbal communication.",
+        "Strong organisation and attention to detail.",
+        "Comfortable with spreadsheets and CRM tools."
+      ],
+      "status": "open",
+      "sort_order": 4
+    },
+    {
+      "code": "r5",
+      "title": "Hub Community Manager",
+      "department": "Hub",
+      "employment_type": "Full-time",
+      "location": "Awka",
+      "summary": "Run the day-to-day experience of the TFN Hub and look after its members.",
+      "responsibilities": [
+        "Welcome members and manage space bookings.",
+        "Keep the hub running smoothly, from power and Wi-Fi to cleanliness.",
+        "Organise community events and webinars."
+      ],
+      "requirements": [
+        "Experience in hospitality, facilities or community management.",
+        "Friendly, reliable and proactive.",
+        "Basic knowledge of booking and payment tools."
+      ],
+      "status": "open",
+      "sort_order": 5
+    },
+    {
+      "code": "r6",
+      "title": "Content and Social Media Executive",
+      "department": "Marketing",
+      "employment_type": "Full-time",
+      "location": "Awka or hybrid",
+      "summary": "Tell the TFN Academy story across social media, the blog and video.",
+      "responsibilities": [
+        "Plan and publish content across channels.",
+        "Capture photos and video of classes, events and the hub.",
+        "Report on engagement and growth."
+      ],
+      "requirements": [
+        "Strong writing and visual storytelling skills.",
+        "Experience with Canva, CapCut and scheduling tools.",
+        "A creative eye and consistent delivery."
+      ],
+      "status": "open",
+      "sort_order": 6
+    },
+    {
+      "code": "r7",
+      "title": "Industry Mentor",
+      "department": "Community",
+      "employment_type": "Volunteer",
+      "location": "Hybrid",
+      "summary": "Share your experience with learners through talks, reviews and career guidance.",
+      "responsibilities": [
+        "Host a guest session or review learner projects.",
+        "Offer career advice and feedback.",
+        "Help learners connect with industry opportunities."
+      ],
+      "requirements": [
+        "Professional experience in tech, creative or business fields.",
+        "A willingness to give back.",
+        "Reliable and supportive."
+      ],
+      "status": "open",
+      "sort_order": 7
+    }
+  ]
+}

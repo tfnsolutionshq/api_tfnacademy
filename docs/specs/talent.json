@@ -1,0 +1,178 @@
+{
+  "_note": "Source: TALENT. SAMPLE profiles; real profiles need written consent (OD-07). programme_slug links to programmes.json.",
+  "availability_options": [
+    "Open to full-time",
+    "Open to contract",
+    "Available for projects"
+  ],
+  "profiles": [
+    {
+      "code": "t1",
+      "name": "Chiamaka Obi",
+      "programme_slug": "frontend",
+      "role_title": "Frontend developer",
+      "skills": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS"
+      ],
+      "availability": "Open to full-time",
+      "bio": "Builds fast, accessible interfaces and enjoys turning designs into polished products.",
+      "signature_project": "E-commerce frontend with cart, checkout and authentication."
+    },
+    {
+      "code": "t2",
+      "name": "Tunde Adeyemi",
+      "programme_slug": "cloud",
+      "role_title": "Cloud and DevOps engineer",
+      "skills": [
+        "AWS",
+        "Docker",
+        "Terraform"
+      ],
+      "availability": "Open to contract",
+      "bio": "Automates deployments and keeps cloud costs and uptime under control.",
+      "signature_project": "Auto-scaling web application with a CI/CD pipeline on AWS."
+    },
+    {
+      "code": "t3",
+      "name": "Ifeoma Nwosu",
+      "programme_slug": "data",
+      "role_title": "Data analyst",
+      "skills": [
+        "SQL",
+        "Power BI",
+        "Python"
+      ],
+      "availability": "Available for projects",
+      "bio": "Turns messy data into dashboards and clear recommendations for decision-makers.",
+      "signature_project": "Executive sales dashboard for a retail SME."
+    },
+    {
+      "code": "t4",
+      "name": "Emeka Okafor",
+      "programme_slug": "backend",
+      "role_title": "Backend developer",
+      "skills": [
+        "Python",
+        "Django",
+        "PostgreSQL"
+      ],
+      "availability": "Open to full-time",
+      "bio": "Designs reliable APIs with clean data models and solid authentication.",
+      "signature_project": "Social platform API with JWT authentication, deployed to the cloud."
+    },
+    {
+      "code": "t5",
+      "name": "Zainab Bello",
+      "programme_slug": "marketing",
+      "role_title": "Digital marketer",
+      "skills": [
+        "Meta Ads",
+        "SEO",
+        "Analytics"
+      ],
+      "availability": "Available for projects",
+      "bio": "Plans and runs campaigns that bring in customers and reports on every naira spent.",
+      "signature_project": "30-day multi-channel campaign for a local brand."
+    },
+    {
+      "code": "t6",
+      "name": "Chidi Eze",
+      "programme_slug": "cyber",
+      "role_title": "Security analyst",
+      "skills": [
+        "SOC",
+        "Vulnerability assessment",
+        "Linux hardening"
+      ],
+      "availability": "Open to full-time",
+      "bio": "Monitors threats, tests defences and writes reports that teams act on.",
+      "signature_project": "Network security audit and phishing simulation for a mock company."
+    },
+    {
+      "code": "t7",
+      "name": "Amaka Udeh",
+      "programme_slug": "graphics",
+      "role_title": "Graphic and brand designer",
+      "skills": [
+        "Illustrator",
+        "Photoshop",
+        "Brand identity"
+      ],
+      "availability": "Available for projects",
+      "bio": "Creates consistent visual identities, from logos to packaging.",
+      "signature_project": "Complete brand kit and packaging for a food business."
+    },
+    {
+      "code": "t8",
+      "name": "Seun Ajayi",
+      "programme_slug": "video",
+      "role_title": "Video editor",
+      "skills": [
+        "Premiere Pro",
+        "After Effects",
+        "Colour grading"
+      ],
+      "availability": "Open to contract",
+      "bio": "Edits promos, social series and event films with strong pacing and sound.",
+      "signature_project": "Brand promo with motion graphics and social cut-downs."
+    },
+    {
+      "code": "t9",
+      "name": "Blessing Ekpo",
+      "programme_slug": "project",
+      "role_title": "Project coordinator",
+      "skills": [
+        "Agile & Scrum",
+        "MS Project",
+        "Risk management"
+      ],
+      "availability": "Open to full-time",
+      "bio": "Keeps projects on time and stakeholders informed with clear plans and reporting.",
+      "signature_project": "Full project management plan with schedule, budget and risk register."
+    },
+    {
+      "code": "t10",
+      "name": "Kelechi Onuoha",
+      "programme_slug": "va",
+      "role_title": "Virtual assistant",
+      "skills": [
+        "Executive support",
+        "Zapier",
+        "Customer support"
+      ],
+      "availability": "Available for projects",
+      "bio": "Runs calendars, inboxes and research so busy founders can focus on growth.",
+      "signature_project": "Virtual assistant toolkit with SOPs and an automated workflow."
+    },
+    {
+      "code": "t11",
+      "name": "Ngozi Anyanwu",
+      "programme_slug": "product",
+      "role_title": "Product manager",
+      "skills": [
+        "User research",
+        "Roadmapping",
+        "Figma"
+      ],
+      "availability": "Open to full-time",
+      "bio": "Turns user problems into prioritised roadmaps and well-scoped products.",
+      "signature_project": "Product case study from research to investor-style pitch."
+    },
+    {
+      "code": "t12",
+      "name": "Obinna Nwankwo",
+      "programme_slug": "fullstack",
+      "role_title": "Full-stack developer",
+      "skills": [
+        "Next.js",
+        "Node.js",
+        "PostgreSQL"
+      ],
+      "availability": "Open to contract",
+      "bio": "Ships complete web products, from database design to deployment.",
+      "signature_project": "Booking application with payments and an admin dashboard."
+    }
+  ]
+}

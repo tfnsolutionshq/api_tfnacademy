@@ -1,0 +1,196 @@
+{
+  "_note": "Source: KIDS, KID_AGES, CORP_*. Draft content (OD-06, OD-13).",
+  "kids": {
+    "age_groups": [
+      "Kids (7 to 12)",
+      "Teens (13 to 17)"
+    ],
+    "programmes": [
+      {
+        "name": "Young Coders",
+        "description": "Start with Scratch, then move on to HTML and simple Python. Build games and small websites.",
+        "icon": "code",
+        "tags": [
+          "Scratch",
+          "HTML",
+          "Python"
+        ],
+        "sort_order": 1
+      },
+      {
+        "name": "Creative Studio",
+        "description": "Design posters, edit short videos and bring ideas to life with Canva and CapCut.",
+        "icon": "palette",
+        "tags": [
+          "Canva",
+          "CapCut",
+          "Design"
+        ],
+        "sort_order": 2
+      },
+      {
+        "name": "AI Explorers",
+        "description": "Find out how AI works, use it safely and creatively, and learn to spot what is real online.",
+        "icon": "brain",
+        "tags": [
+          "AI tools",
+          "Safe use",
+          "Creativity"
+        ],
+        "sort_order": 3
+      },
+      {
+        "name": "Digital Skills & Safety",
+        "description": "Typing, computer basics, safe browsing, strong passwords and good online manners.",
+        "icon": "shield-check",
+        "tags": [
+          "Computer basics",
+          "Online safety"
+        ],
+        "sort_order": 4
+      },
+      {
+        "name": "Young Entrepreneurs",
+        "description": "Spot a problem, shape an idea, price it and pitch it like a real founder.",
+        "icon": "lightbulb",
+        "tags": [
+          "Ideas",
+          "Pitching",
+          "Money basics"
+        ],
+        "sort_order": 5
+      },
+      {
+        "name": "App Makers",
+        "description": "Turn an idea into a simple mobile app using beginner-friendly tools.",
+        "icon": "smartphone",
+        "tags": [
+          "App design",
+          "No-code tools"
+        ],
+        "sort_order": 6
+      }
+    ]
+  },
+  "corporate": {
+    "training_areas": [
+      {
+        "name": "Digital Skills Training",
+        "description": "Foundational to advanced digital competencies for modern teams.",
+        "icon": "laptop",
+        "sort_order": 1
+      },
+      {
+        "name": "Cybersecurity Awareness",
+        "description": "Human-layer security, your first and most critical defence.",
+        "icon": "shield-check",
+        "sort_order": 2
+      },
+      {
+        "name": "AI and Productivity",
+        "description": "Use AI tools to do more in less time, practically, not theoretically.",
+        "icon": "bot",
+        "sort_order": 3
+      },
+      {
+        "name": "Technology Upskilling",
+        "description": "Keep your team ahead of the curve as the tech landscape shifts.",
+        "icon": "rocket",
+        "sort_order": 4
+      },
+      {
+        "name": "Data and Analytics for Teams",
+        "description": "Turn spreadsheets and reports into decisions people act on.",
+        "icon": "bar-chart-3",
+        "sort_order": 5
+      },
+      {
+        "name": "Project and Product Management",
+        "description": "Plan, deliver and ship work on time with proven frameworks.",
+        "icon": "folder-kanban",
+        "sort_order": 6
+      },
+      {
+        "name": "Digital Marketing and Communications",
+        "description": "Grow brands, content and customer engagement across channels.",
+        "icon": "megaphone",
+        "sort_order": 7
+      },
+      {
+        "name": "Cloud and IT Operations",
+        "description": "Equip IT teams to run reliable, secure infrastructure.",
+        "icon": "cloud",
+        "sort_order": 8
+      }
+    ],
+    "formats": [
+      {
+        "name": "Workshops",
+        "description": "Focused sessions on a single skill or tool, ideal for getting a team started quickly."
+      },
+      {
+        "name": "Bootcamps",
+        "description": "Intensive, hands-on programmes that take a team from the basics to real project work."
+      },
+      {
+        "name": "Ongoing upskilling",
+        "description": "Regular learning programmes that keep skills fresh as tools and threats change."
+      }
+    ],
+    "customisation": [
+      {
+        "name": "Your industry",
+        "description": "Examples, case studies and scenarios drawn from your sector, from banking and education to government and healthcare."
+      },
+      {
+        "name": "Your tools",
+        "description": "Training on the platforms your team already uses, so new skills apply from the next working day."
+      },
+      {
+        "name": "Your team size",
+        "description": "Small groups or whole departments, with sessions and support scaled to fit."
+      }
+    ],
+    "who_we_train": [
+      "Banks and financial institutions",
+      "Universities and schools",
+      "Government agencies",
+      "NGOs and development organisations",
+      "Healthcare providers",
+      "Growing businesses"
+    ],
+    "process_steps": [
+      {
+        "step": 1,
+        "title": "Consultation",
+        "description": "Tell us about your organisation, goals and team."
+      },
+      {
+        "step": 2,
+        "title": "Needs assessment",
+        "description": "We identify the skills gaps and the tools your people use."
+      },
+      {
+        "step": 3,
+        "title": "Custom proposal",
+        "description": "You receive a tailored programme, format and plan."
+      },
+      {
+        "step": 4,
+        "title": "Delivery and follow-up",
+        "description": "On-site or online training, with a review of the results."
+      }
+    ],
+    "delivery_options": [
+      "on_site",
+      "online"
+    ],
+    "request_statuses": [
+      "new",
+      "contacted",
+      "proposal_sent",
+      "won",
+      "lost"
+    ]
+  }
+}

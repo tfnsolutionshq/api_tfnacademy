@@ -1,0 +1,42 @@
+{
+  "_note": "Source: COURSE_FEE, PAY_WINDOW_MIN, BANK, PROMOS, WA_NUMBER. Bank details and WhatsApp community link are PLACEHOLDERS; never hardcode, load from settings/env. Promo codes are DEMO, seed in non-production only.",
+  "settings": {
+    "course_fee_kobo": 15000000,
+    "currency": "NGN",
+    "payment_window_minutes": 30,
+    "scholarship_decision_working_days": 5,
+    "whatsapp_support_number": "2347120033922",
+    "whatsapp_community_link": "PLACEHOLDER",
+    "bank": {
+      "bank_name": "PLACEHOLDER",
+      "account_name": "TurboFlux Network Solutions Ltd",
+      "account_number": "PLACEHOLDER"
+    },
+    "contact_email": "info@tfnacademy.ng",
+    "contact_phone": "+2347120033922",
+    "hub_address": "Office B31, 4th Floor, Awka Trade Centre Complex, Plot 71 Emeka Anyaoku Boulevard, Aroma Junction, 420110, Awka"
+  },
+  "promo_codes": [
+    {
+      "code": "TFN10",
+      "type": "percent",
+      "value": 10,
+      "label": "10% off your course fee",
+      "seed_only_in_non_production": true
+    },
+    {
+      "code": "EARLYBIRD",
+      "type": "percent",
+      "value": 15,
+      "label": "15% early-bird discount",
+      "seed_only_in_non_production": true
+    },
+    {
+      "code": "WELCOME5000",
+      "type": "flat",
+      "value": 500000,
+      "label": "NGN 5,000 off your course fee",
+      "seed_only_in_non_production": true
+    }
+  ]
+}
