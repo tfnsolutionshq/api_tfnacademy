@@ -65,6 +65,7 @@ class JoinWaitlistRequest extends FormRequest
             'heard_about' => ['nullable', 'string', Rule::in($this->enabledLabels(LookupGroup::HeardAboutOptions))],
             'environment' => ['required', 'string', 'max:30'],
             'consent' => ['required', 'accepted'],
+            'marketing_consent' => ['sometimes', 'boolean'],
         ];
     }
 

@@ -61,6 +61,7 @@ final class JoinWaitlist
                     'consent_at' => now(),
                     'consent_version' => (string) config('tfn.consent_version', 'v1'),
                     'consent_ip' => $ipAddress,
+                    'marketing_consent' => (bool) ($data['marketing_consent'] ?? false),
                 ],
             );
 

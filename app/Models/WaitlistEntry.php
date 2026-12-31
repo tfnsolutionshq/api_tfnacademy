@@ -34,6 +34,7 @@ use Illuminate\Notifications\Notifiable;
  * @property CarbonInterface $consent_at
  * @property string $consent_version
  * @property string|null $consent_ip
+ * @property bool $marketing_consent
  * @property CarbonInterface $created_at
  */
 class WaitlistEntry extends Model
@@ -47,6 +48,7 @@ class WaitlistEntry extends Model
     protected $fillable = [
         'programme_id', 'starting_point', 'name', 'gender', 'dob', 'guardian_name', 'guardian_phone', 'email',
         'phone', 'whatsapp', 'state', 'heard_about', 'environment', 'consent_at', 'consent_version', 'consent_ip',
+        'marketing_consent',
     ];
 
     /**
@@ -59,6 +61,7 @@ class WaitlistEntry extends Model
             'environment' => TrainingEnvironment::class,
             'dob' => 'date',
             'consent_at' => 'datetime',
+            'marketing_consent' => 'boolean',
         ];
     }
 
